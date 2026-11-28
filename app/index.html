@@ -101,18 +101,58 @@
   .svid { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; margin-top:9px; background:#0d1512; border:1px solid #22392d; }
   .pl-media { border-radius:12px; overflow:hidden; margin-bottom:14px; border:1px solid #22392d; background:#0d1512; }
   .pl-media video { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  /* === Polish pass: professional sports-app finish === */
+  html { scroll-behavior:smooth; }
+  body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  header { box-shadow:0 2px 16px rgba(0,0,0,.4); }
+  header h1 { font-weight:800; }
+  section.view.active { animation:viewIn .28s ease both; }
+  @keyframes viewIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .card, .item, .plan, .benefit, .stat { box-shadow:0 2px 10px rgba(0,0,0,.18); }
+  .card, .plan, .btn-play, .btn-pro, .btn-main, .btn-ghost, .btn-small { transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .card:hover, .plan:hover { border-color:#2f5a41; }
+  .item.locked:hover { border-color:#facc1588; }
+  .media { box-shadow:0 4px 18px rgba(0,0,0,.3); }
+  nav { box-shadow:0 -2px 16px rgba(0,0,0,.4); }
+  nav button { transition:color .15s ease; }
+  nav button.active { font-weight:700; }
+  .today-card { margin-bottom:12px; background:linear-gradient(135deg,#0b3d2e,#14532d); border-color:#22c55e55; cursor:default; }
+  .today-card p { color:#c4d8cc; font-size:13px; line-height:1.55; }
+  input[type=number], select.inp { background:#0d1a13; border:1px solid #2f4a3a; color:#eef4f1; border-radius:10px; padding:10px 12px; font-size:15px; font-family:inherit; width:100%; }
+  input[type=number]:focus, select.inp:focus { outline:2px solid #22c55e66; border-color:#22c55e; }
+  .fld { margin-bottom:10px; }
+  .fld label { display:block; font-size:12px; color:#9fc3ae; margin-bottom:4px; font-weight:600; }
+  .btn-small { background:linear-gradient(135deg,#127a4a,#22c55e); color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:700; padding:10px 16px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .btn-small:active { transform:scale(.97); }
+  .btn-small.btn-alt { background:#22392d; color:#eef4f1; border:1px solid #2f4a3a; margin-left:8px; }
+  .row-flex { display:flex; gap:8px; align-items:center; }
+  .row-flex input[type=number] { flex:1; }
+  .week-row { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:#c4d8cc; padding:5px 0; border-bottom:1px solid #1d2f26; }
+  .week-row:last-child { border-bottom:none; }
+  .badges { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .badge-chip { border:1px solid #22392d; border-radius:12px; padding:10px 12px; font-size:13px; background:#0d1a13; color:#7d927f; }
+  .badge-chip.earned { background:linear-gradient(135deg,#241d05,#14211b); border-color:#facc1566; color:#fde68a; font-weight:700; }
+  .meal p strong { color:#eef4f1; }
+  #diet-result { background:#0d1a13; border:1px solid #2f4a3a; border-radius:10px; padding:12px; font-size:13.5px; line-height:1.55; color:#dcebe1; }
 </style>
 </head>
 <body>
 <header>
   <h1>⚽ FitApp</h1>
-  <p>Football training first — plus gym, yoga, dance, cycling, running & cricket</p>
+  <p>Football training first — plus gym, yoga, cycling, running & cricket</p>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
+    <div class="card today-card">
+      <div class="icon">🎯</div>
+      <h3>Today's Session</h3>
+      <p id="today-text">Your plan for today loads here.</p>
+      <button class="btn-small" id="today-btn" onclick="startSession('footballFree')">▶ Start free session</button>
+      <button class="btn-small btn-alt" onclick="show('football')">Football Pro →</button>
+    </div>
     <div class="grid">
       <div class="card hero" onclick="show('football')">
         <div class="icon">⚽</div>
@@ -121,7 +161,6 @@
       </div>
       <div class="card" onclick="show('gym')"><div class="icon">🏋️</div><h3>Gym</h3><p>Strength & muscle plans</p></div>
       <div class="card" onclick="show('yoga')"><div class="icon">🧘</div><h3>Yoga</h3><p>Flexibility & calm</p></div>
-      <div class="card" onclick="show('dance')"><div class="icon">💃</div><h3>Dance</h3><p>Fun cardio workouts</p></div>
       <div class="card" onclick="show('cycling')"><div class="icon">🚴</div><h3>Cycling</h3><p>Endurance & intervals</p></div>
       <div class="card" onclick="show('running')"><div class="icon">🏃</div><h3>Running</h3><p>5K plans & speed work</p></div>
       <div class="card" onclick="show('cricket')"><div class="icon">🏏</div><h3>Cricket</h3><p>Batting, bowling, fielding</p></div>
@@ -129,7 +168,7 @@
     <div class="card pro-banner" onclick="show('pro')">
       <div class="icon">⭐</div>
       <h3>FitApp PRO — from $0.49</h3>
-      <p>Full Pro programs in all 7 sports: the 8-Week Elite Football System, 12-Week Gym Strength & Muscle, 5K→10K, endurance cycling, advanced yoga, choreography & complete cricket. Try it with a 1-day pass for $0.49, go monthly at $5, or yearly at $50 — best value. Tap to see everything inside.</p>
+      <p>Full Pro programs in all 6 sports: the 8-Week Elite Football System, 12-Week Gym Strength & Muscle, 5K→10K, endurance cycling, advanced yoga & complete cricket. Try it with a 1-day pass for $0.49, go monthly at $5, or yearly at $50 — best value. Tap to see everything inside.</p>
     </div>
     <div class="card" style="margin-top:12px" onclick="startSession('quick7')">
       <div class="icon">⏱️</div>
@@ -140,6 +179,11 @@
       <div class="icon">📊</div>
       <h3>My Progress</h3>
       <p id="home-progress-sub">Workouts, streak &amp; weekly goal — saved on this device</p>
+    </div>
+    <div class="card" style="margin-top:12px" onclick="show('diet')">
+      <div class="icon">🥗</div>
+      <h3>Diet &amp; Fuel</h3>
+      <p>Full-day meal plans &amp; a calorie calculator — free for everyone</p>
     </div>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
@@ -424,74 +468,6 @@
       <div class="meta">PRO EXTRA · BASELINE + RE-TEST · TAP TO UNLOCK</div></div>
   </section>
 
-  <!-- DANCE -->
-  <section class="view" id="view-dance">
-    <button class="back" onclick="show('home')">← All sections</button>
-    <h2 class="title">💃 Dance Fitness</h2>
-    <p class="sub">Cardio that doesn't feel like cardio.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5149600/pexels-photo-5149600.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Dancer practising ballet choreography in a studio"><source src="https://videos.pexels.com/video-files/5144829/5144829-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
-    <button class="btn-play" onclick="startSession('danceFree')">▶ Start Guided Workout</button>
-    <div class="item"><h4>20-Minute Dance Cardio</h4><p>Pick 5 favourite upbeat songs. Dance full energy, big arm movements, keep moving between songs. Take 30-second breathers only when needed.</p><div class="meta">ALL LEVELS · 20 MIN</div></div>
-    <div class="item"><h4>Beginner Steps Practice</h4><p>Learn one basic step pattern (side-step, grapevine, box step) at slow tempo for 2 minutes, then at full tempo for 3 minutes. Repeat with a new step.</p><div class="meta">BEGINNER · 15 MIN</div></div>
-
-    <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
-
-    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/5149600/pexels-photo-5149600.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ballerina practising choreography in a spacious studio" loading="lazy" decoding="async"></div><h4>🏆 Choreography Skills Program <span class="badge">PRO</span></h4>
-      <p>Stop just following along — learn to actually dance. Six weeks of musicality, footwork, isolations and style training that end with you performing a full routine.</p>
-      <p><strong>Full map:</strong> Week 1 Groove & Musicality Foundations · Week 2 Footwork Speed & Patterns · Week 3 Isolations, Waves & Body Control · Week 4 Turns & Transitions · Week 5 Style Labs (Hip-Hop · Latin · Bollywood) · Week 6 Full Routine Build & Performance Polish.</p>
-      <p><strong>Outcomes:</strong> pick up new combos in minutes instead of days, move on the beat without thinking, and perform a complete 2-minute routine with confidence.</p>
-      <p><strong>How you progress:</strong> a combo level unlocks when you can perform it on-beat at full tempo twice in a row on film; until then, practise it at 75% speed until it is clean.</p>
-      <div class="meta">6 WEEKS · 4 SESSIONS/WEEK · PRO</div></div>
-
-    <div class="item"><h4>Week 1 — Groove & Musicality Foundations <span class="badge free">FREE PREVIEW</span></h4>
-      <button class="btn-play pro-play" onclick="startSession('dancePro1')">▶ Play Week 1 — Free Preview</button>
-      <p><strong>Session 1 — Find the beat:</strong> bounce on the downbeat to 3 songs at different tempos (90, 105, 120 BPM), 3 min each. Then add a step-touch, then a knee bounce. Goal: your body locks to the beat without counting.</p>
-      <p><strong>Session 2 — Weight shifts & grooves:</strong> side-to-side rock step, forward-back groove, body roll intro — 4×8 counts each, slow then full tempo.</p>
-      <p><strong>Session 3 — Your first 32 counts:</strong> step-touch ×8 → grapevine right + left → box step ×2 → freestyle 8 counts. Repeat the combo 6 times to one song until it feels easy.</p>
-      <p><strong>Session 4 — Film & fix:</strong> record the combo once, watch for stiff arms and looking at the floor, run it 4 more times fixing one thing.</p>
-      <p><strong>Week 1 sessions:</strong> Beat Foundations: bounce work at 90, 105 and 120 BPM · Grooves & Weight Shifts: 4×8 counts · First Combo: your first 32 counts · Film & Fix: 4 recorded runs.</p>
-      <div class="meta">WEEK 1 OF 6 · FULL DETAIL · FREE PREVIEW</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 2 — Footwork Speed & Patterns</h4>
-      <p><strong>Session 1 — Fast-feet drills:</strong> tempo ladder from 90 to 130 BPM, 20 min</p>
-      <p><strong>Session 2 — Pattern library:</strong> 4 new 8-count footwork patterns, 30 min</p>
-      <p><strong>Session 3 — Combo build:</strong> Week 1 combo plus 32 new counts, 30 min</p>
-      <p><strong>Session 4 — Film & fix:</strong> speed check on camera, 20 min</p>
-      <div class="meta">WEEK 2 OF 6 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 3 — Isolations, Waves & Body Control</h4>
-      <p><strong>Session 1 — Chest & hip isolations:</strong> drill grids in 8-count blocks, 25 min</p>
-      <p><strong>Session 2 — Arm waves & body rolls:</strong> technique and timing, 25 min</p>
-      <p><strong>Session 3 — Combo build:</strong> isolation-heavy 32 counts, 30 min</p>
-      <p><strong>Session 4 — Musicality lab:</strong> hitting accents and breaks, 20 min</p>
-      <div class="meta">WEEK 3 OF 6 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 4 — Turns & Transitions</h4>
-      <p><strong>Session 1 — Turn technique:</strong> spotting drills and single turns, 25 min</p>
-      <p><strong>Session 2 — Travelling steps:</strong> across-the-floor combinations, 25 min</p>
-      <p><strong>Session 3 — Combo build:</strong> turns inside the choreography, 30 min</p>
-      <p><strong>Session 4 — Film & fix:</strong> balance and landing check, 20 min</p>
-      <div class="meta">WEEK 4 OF 6 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 5 — Style Labs</h4>
-      <p><strong>Session 1 — Style lab: hip-hop foundations:</strong> bounce, rock and party grooves, 30 min</p>
-      <p><strong>Session 2 — Style lab: house grooves:</strong> loose, fast footwork and jacking, 30 min</p>
-      <p><strong>Session 3 — Full routine build — part 1:</strong> assemble everything so far, 40 min</p>
-      <p><strong>Session 4 — Performance skills:</strong> facials, energy and stage presence, 20 min</p>
-      <div class="meta">WEEK 5 OF 6 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 6 — Full Routine & Showcase</h4>
-      <p><strong>Session 1 — Full routine build — part 2:</strong> finish the routine, 40 min</p>
-      <p><strong>Session 2 — Clean-up session:</strong> drill your trouble spots, 30 min</p>
-      <p><strong>Session 3 — Dress rehearsal:</strong> 3 full runs at performance energy, 30 min</p>
-      <p><strong>Session 4 — Showcase:</strong> film your final routine start to finish</p>
-      <div class="meta">WEEK 6 OF 6 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
-
-    <div class="item locked" onclick="show('pro')"><h4>🔒 📋 Benchmark Scorecard</h4>
-      <p>Longest combo performed on-beat · single-turn success out of 10 · 32-count recall with no prompts · freestyle confidence rating. Filmed in Week 1, re-filmed in Week 6.</p>
-      <div class="meta">PRO EXTRA · BASELINE + RE-TEST · TAP TO UNLOCK</div></div>
-  </section>
-
   <!-- CYCLING -->
   <section class="view" id="view-cycling">
     <button class="back" onclick="show('home')">← All sections</button>
@@ -741,6 +717,75 @@
       <div class="meta">PRO EXTRA · BASELINE + RE-TEST · TAP TO UNLOCK</div></div>
   </section>
 
+  <!-- DIET & FUEL -->
+  <section class="view" id="view-diet">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🥗 Diet &amp; Fuel</h2>
+    <p class="sub">Simple, practical sports nutrition — sample days, a calorie calculator and fuel rules that work with your training.</p>
+
+    <div class="item">
+      <h4>🧮 Calorie Calculator</h4>
+      <div class="fld"><label>Age</label><input type="number" id="dc-age" placeholder="e.g. 25" inputmode="numeric"></div>
+      <div class="fld"><label>Sex</label><select class="inp" id="dc-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+      <div class="fld"><label>Height (cm)</label><input type="number" id="dc-h" placeholder="e.g. 175" inputmode="decimal"></div>
+      <div class="fld"><label>Weight (kg)</label><input type="number" id="dc-w" placeholder="e.g. 70" inputmode="decimal"></div>
+      <div class="fld"><label>Activity level</label><select class="inp" id="dc-act"><option value="1.2">Sedentary — desk job, little exercise</option><option value="1.375">Light — training 1–3 days/week</option><option value="1.55" selected>Moderate — training 3–5 days/week</option><option value="1.725">Very active — training 6–7 days/week</option></select></div>
+      <div class="fld"><label>Goal</label><select class="inp" id="dc-goal"><option value="lose">Lose fat</option><option value="maintain" selected>Maintain</option><option value="gain">Gain muscle</option></select></div>
+      <button class="btn-small" onclick="calcDiet()">Calculate my calories</button>
+      <div id="diet-result" style="display:none;margin-top:12px"></div>
+    </div>
+
+    <div class="item meal">
+      <h4>⚽ Football Performance Day</h4>
+      <p><strong>Breakfast (~650 kcal · 25 g protein):</strong> oats cooked with milk, a banana, a spoon of peanut butter and a drizzle of honey.</p>
+      <p><strong>Snack (~300 kcal · 15 g protein):</strong> Greek yogurt with a small handful of mixed nuts.</p>
+      <p><strong>Lunch (~750 kcal · 45 g protein):</strong> rice, grilled chicken, mixed vegetables and a little olive oil.</p>
+      <p><strong>Pre-workout (~250 kcal · 5 g protein):</strong> a banana and toast with honey, 60–90 minutes before training.</p>
+      <p><strong>Post-workout (~450 kcal · 35 g protein):</strong> a chicken or egg wrap with a glass of chocolate milk, within about an hour of finishing.</p>
+      <p><strong>Dinner (~400 kcal · 25 g protein):</strong> grilled fish or chicken with potatoes and a big salad.</p>
+      <div class="meta">DAY TOTAL ≈ 2,800 KCAL · ≈ 150 G PROTEIN</div>
+    </div>
+
+    <div class="item meal">
+      <h4>💪 Muscle Gain Day</h4>
+      <p><strong>Breakfast (~750 kcal · 35 g protein):</strong> three eggs any style, oats with milk, and a banana.</p>
+      <p><strong>Snack (~350 kcal · 20 g protein):</strong> a smoothie of milk, banana, oats and peanut butter.</p>
+      <p><strong>Lunch (~800 kcal · 50 g protein):</strong> chicken, rice and beans with vegetables.</p>
+      <p><strong>Pre-workout (~300 kcal · 10 g protein):</strong> a bowl of oats with a banana, 60–90 minutes before training.</p>
+      <p><strong>Post-workout (~500 kcal · 40 g protein):</strong> a large chicken wrap and a glass of milk.</p>
+      <p><strong>Dinner (~500 kcal · 15 g protein):</strong> pasta with cheese and vegetables, plus a side salad.</p>
+      <div class="meta">DAY TOTAL ≈ 3,200 KCAL · ≈ 170 G PROTEIN</div>
+    </div>
+
+    <div class="item meal">
+      <h4>🥦 Lean / Fat-Loss Day</h4>
+      <p><strong>Breakfast (~400 kcal · 30 g protein):</strong> an egg and egg-white omelette with vegetables and one slice of toast.</p>
+      <p><strong>Snack (~150 kcal · 15 g protein):</strong> Greek yogurt, plain.</p>
+      <p><strong>Lunch (~500 kcal · 45 g protein):</strong> a big grilled-chicken salad with a light dressing.</p>
+      <p><strong>Pre-workout (~150 kcal · 5 g protein):</strong> a banana and a black coffee, about an hour before training.</p>
+      <p><strong>Post-workout (~300 kcal · 30 g protein):</strong> a small chicken or tuna wrap.</p>
+      <p><strong>Dinner (~300 kcal · 15 g protein):</strong> vegetable soup with a large lentil and mixed-vegetable salad.</p>
+      <div class="meta">DAY TOTAL ≈ 1,800 KCAL · ≈ 140 G PROTEIN</div>
+    </div>
+
+    <div class="item">
+      <h4>⏱️ Pre-Workout Fuel</h4>
+      <p>Eat a carb-rich meal 2–3 hours before hard training, then a small, easy-to-digest snack (banana, toast with honey) 30–90 minutes before. Keep fat and fibre low right before you train — they slow digestion. Arrive hydrated: drink water steadily through the day, not a huge amount at once.</p>
+    </div>
+    <div class="item">
+      <h4>🔋 Post-Workout Recovery</h4>
+      <p>Within about an hour of a hard session, take in protein (roughly 25–40 g — chicken, eggs, fish, yogurt or milk) plus carbs to refill your energy stores. Then eat normally at your next meal, keep sipping water, and protect your sleep — most adaptation happens overnight.</p>
+    </div>
+    <div class="item">
+      <h4>💧 Hydration</h4>
+      <p>A simple rule: drink to thirst, keep a bottle with you, and check that your urine stays pale yellow. On long, sweaty sessions, add a pinch of salt to food or water afterwards. Track your daily glasses in <strong>My Progress → Water Tracker</strong> — tap to open it.</p>
+      <button class="btn-small" style="margin-top:10px" onclick="show('progress')">Open My Progress</button>
+    </div>
+
+    <p class="fineprint">These plans and numbers are general educational guidance for healthy adults — not medical advice. If you have a health condition, or before starting a strict diet, talk to a doctor or a registered dietitian.</p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
   <!-- PRO / PAYWALL -->
   <section class="view" id="view-pro">
     <button class="back" onclick="show('home')">← All sections</button>
@@ -768,9 +813,8 @@
     <div class="benefit"><span class="tick">✓</span><p><strong>5K → 10K Running Progression</strong> — 8 weeks of intervals, tempo and long-run builds ending in a 10K test.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Cycling Endurance Builder</strong> — zone-based training, threshold work and climbing power over 8 weeks.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Advanced Yoga Flow Series</strong> — power vinyasa, arm balances, backbends and safe inversions across 6 weeks.</p></div>
-    <div class="benefit"><span class="tick">✓</span><p><strong>Dance Choreography Skills Program</strong> — musicality, footwork, isolations and style labs, ending in a full routine.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Complete Cricketer Program</strong> — batting vs pace & spin, stock-ball consistency, variations, elite fielding and match fitness.</p></div>
-    <div class="benefit"><span class="tick">✓</span><p><strong>220 Pro sessions, fully written out</strong> — every week of every program, day by day: exact sessions, sets, reps and progressions, plus benchmark scorecards and progression rules. No filler, no guessing what to do today.</p></div>
+    <div class="benefit"><span class="tick">✓</span><p><strong>196 Pro sessions, fully written out</strong> — every week of every program, day by day: exact sessions, sets, reps and progressions, plus benchmark scorecards and progression rules. No filler, no guessing what to do today.</p></div>
 
     <div class="item"><h4>🧰 Pro Extra — Recovery &amp; Fuel Basics Guide <span class="badge">PRO</span></h4>
       <p><strong>Sleep:</strong> the cheapest performance upgrade there is — 7–9 hours, with the same wake time every day.</p>
@@ -784,7 +828,7 @@
 
     <div class="note" id="pro-note">
       <h4>Pro is coming with our Google Play launch 🚀</h4>
-      <p>FitApp Pro unlocks the moment FitApp goes live on Google Play. At launch you'll be able to pick your plan through Google Play — 1-Day Pass for $0.49, Monthly for $5/month, or Yearly for $50/year — and every Pro program in all 7 sections unlocks instantly.</p>
+      <p>FitApp Pro unlocks the moment FitApp goes live on Google Play. At launch you'll be able to pick your plan through Google Play — 1-Day Pass for $0.49, Monthly for $5/month, or Yearly for $50/year — and every Pro program in all 6 sections unlocks instantly.</p>
       <p style="margin-top:8px">No payment is taken today, and we never ask for card details inside this web app. Until launch, Week 1 of every Pro program is free to preview right here — start with the Elite Football System.</p>
     </div>
 
@@ -851,6 +895,51 @@
       <h4>Recent sessions</h4>
       <div id="recent-list"><p>No sessions logged yet — finish a guided workout and it will appear here.</p></div>
     </div>
+    <div class="item">
+      <h4>👣 Steps</h4>
+      <p>Log today's steps — this is <strong>manual entry</strong>. A web app can't read your phone's step counter automatically; automatic Health counting arrives with the native app later.</p>
+      <p id="steps-text" style="margin-top:8px;font-weight:700;color:#eef4f1">0 of 10,000 steps today</p>
+      <div class="pbar" style="margin:8px 0"><div class="pbar-fill" id="steps-bar"></div></div>
+      <div class="row-flex">
+        <input type="number" id="steps-input" placeholder="e.g. 8500" min="0" inputmode="numeric">
+        <button class="btn-small" onclick="saveSteps()">Save</button>
+      </div>
+      <p style="margin-top:10px">Daily goal:
+        <button class="goal-btn" onclick="stepGoalChange(-1000)">−</button>
+        <span id="stepgoal-lab" style="margin:0 8px;font-weight:700">10,000 / day</span>
+        <button class="goal-btn" onclick="stepGoalChange(1000)">+</button>
+      </p>
+      <h4 style="margin-top:12px;font-size:13px">Last 7 days</h4>
+      <div id="steps-week"></div>
+    </div>
+    <div class="item">
+      <h4>💧 Water Tracker</h4>
+      <p id="water-text" style="font-weight:700;color:#eef4f1">0 of 8 glasses today</p>
+      <div class="pbar" style="margin:8px 0"><div class="pbar-fill" id="water-bar" style="background:linear-gradient(90deg,#38bdf8,#60a5fa)"></div></div>
+      <div class="row-flex">
+        <button class="btn-small" onclick="waterAdd(1)">+ Add a glass</button>
+        <button class="goal-btn" onclick="waterAdd(-1)">−</button>
+        <span style="margin-left:auto">Goal:
+          <button class="goal-btn" onclick="waterGoalChange(-1)">−</button>
+          <span id="watergoal-lab" style="margin:0 6px;font-weight:700">8 / day</span>
+          <button class="goal-btn" onclick="waterGoalChange(1)">+</button>
+        </span>
+      </div>
+      <h4 style="margin-top:12px;font-size:13px">Last 7 days</h4>
+      <div id="water-week"></div>
+    </div>
+    <div class="item">
+      <h4>⚖️ BMI Calculator</h4>
+      <div class="fld"><label>Height (cm)</label><input type="number" id="bmi-h" placeholder="e.g. 175" inputmode="decimal"></div>
+      <div class="fld"><label>Weight (kg)</label><input type="number" id="bmi-w" placeholder="e.g. 70" inputmode="decimal"></div>
+      <button class="btn-small" onclick="calcBMI()">Calculate BMI</button>
+      <p id="bmi-result" style="margin-top:10px"></p>
+    </div>
+    <div class="item">
+      <h4>🏆 Achievements</h4>
+      <div class="badges" id="badges"></div>
+      <p style="margin-top:8px">Badges unlock automatically from your saved workouts, streaks, steps and water.</p>
+    </div>
     <button class="btn-ghost" style="width:100%" onclick="resetProgress()">Reset progress data</button>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
@@ -861,6 +950,7 @@
   <button id="nav-football" onclick="show('football')"><span>⚽</span>Football</button>
   <button id="nav-gym" onclick="show('gym')"><span>🏋️</span>Gym</button>
   <button id="nav-running" onclick="show('running')"><span>🏃</span>Running</button>
+  <button id="nav-diet" onclick="show('diet')"><span>🥗</span>Diet</button>
   <button id="nav-progress" onclick="show('progress')"><span>📊</span>Progress</button>
   <button id="nav-pro" class="pro-nav" onclick="show('pro')"><span>⭐</span>PRO</button>
 </nav>
@@ -874,7 +964,7 @@
     if (nb) nb.classList.add('active');
     window.scrollTo(0, 0);
     if (name === 'progress') renderProgress();
-    if (name === 'home') refreshHomeStats();
+    if (name === 'home') { refreshHomeStats(); renderToday(); }
   }
   function proInfo() {
     document.getElementById('pro-note').classList.add('show');
@@ -913,16 +1003,6 @@
       { n: "Seated Forward Fold", d: "90 sec", s: 90, tip: "Fold from the hips with a long back; reaching your toes is optional." },
       { n: "Supine Twist — Both Sides", d: "1 min", s: 60, tip: "Drop both knees to one side and let gravity do the work." },
       { n: "Savasana", d: "2 min", s: 120, tip: "Do nothing on purpose — this is where the practice settles in." }
-    ]},
-    danceFree: { title: "Dance Cardio Starter", home: "dance", mins: 22, kcalMin: 8, steps: [
-      { n: "Warm-Up Groove", d: "2 min", s: 120, tip: "Bounce on the downbeat and shake out your shoulders — loose dancers look better than stiff ones." },
-      { n: "Side-Step Basics", d: "2 min", s: 120, tip: "Step wide, close, and let your arms swing naturally — rhythm first, style later." },
-      { n: "Grapevine", d: "2 min", s: 120, tip: "Cross front, step side, cross back, step side — say it in your head until your feet know it." },
-      { n: "Box Step", d: "2 min", s: 120, tip: "Trace a clean square on the floor; small and tidy beats big and messy." },
-      { n: "Dance Cardio — Song 1", d: "4 min", s: 240, tip: "Go full energy on the chorus and cruise on the verses." },
-      { n: "Dance Cardio — Song 2", d: "4 min", s: 240, tip: "Add big arm movements — they raise your heart rate and the fun at the same time." },
-      { n: "Freestyle Finish", d: "3 min", s: 180, tip: "No wrong moves here — pick your favourite song and just move." },
-      { n: "Cool-Down & Stretch", d: "3 min", s: 180, tip: "Slow the tempo down gradually, then stretch calves, quads and hips." }
     ]},
     cyclingFree: { title: "Starter + Interval Ride", home: "cycling", mins: 42, kcalMin: 8, steps: [
       { n: "Easy Warm-Up", d: "10 min", s: 600, tip: "Spin a light gear at a pace where you can chat in full sentences." },
@@ -1024,16 +1104,6 @@
       { n: "Boat Pose", d: "3 × 30 sec", s: 90, tip: "Chest tall and shins parallel — bend your knees rather than rounding your back." , v: "https://assets.mixkit.co/videos/5064/5064-720.mp4", p: "https://assets.mixkit.co/videos/5064/5064-thumb-360-0.jpg" },
       { n: "Pigeon — Both Sides", d: "2 min per side", s: 240, tip: "Stay for the full two minutes; hips open slowly, not suddenly." , v: "https://assets.mixkit.co/videos/52120/52120-720.mp4", p: "https://assets.mixkit.co/videos/52120/52120-thumb-360-0.jpg" },
       { n: "Savasana", d: "3 min", s: 180, tip: "Let the practice land — scan from toes to crown and soften everything." , v: "https://assets.mixkit.co/videos/44518/44518-720.mp4", p: "https://assets.mixkit.co/videos/44518/44518-thumb-360-0.jpg" }
-    ]},
-    dancePro1: { title: "Choreography Skills — Week 1", home: "dance", mins: 30, kcalMin: 8, steps: [
-      { n: "Warm-Up — Bounce & Loosen Up", d: "2 min", s: 120, tip: "Start with a simple bounce and shake out any stiffness." },
-      { n: "Find the Beat — 90 BPM", d: "3 min", s: 180, tip: "Just bounce on the downbeat — your body should lock to the beat without counting." },
-      { n: "Find the Beat — 105 & 120 BPM", d: "6 min", s: 360, tip: "Add a step-touch as the tempo rises; if you lose the beat, go back to the bounce." },
-      { n: "Weight Shifts & Rock Step", d: "4 × 8 counts", s: 0, tip: "Commit your weight fully to each foot — half-weight looks unsure." },
-      { n: "Body Roll Intro", d: "4 × 8 counts", s: 0, tip: "Start the roll from your chest, not your head — think wave, not nod." },
-      { n: "Your First 32 Counts — Build the Combo", d: "About 8 min", s: 480, tip: "Step-touch ×8, grapevine both ways, box step ×2, freestyle 8 — layer one piece at a time." },
-      { n: "Film & Fix", d: "4 runs of the combo", s: 0, tip: "Record once and pick ONE thing to fix — stiff arms or eyes on the floor are the usual suspects." },
-      { n: "Cool-Down — Slow Groove & Stretch", d: "3 min", s: 180, tip: "Dance the tempo down, then stretch calves, hips and back." }
     ]},
     cyclingPro1: { title: "Endurance Builder — Week 1, Ride 1", home: "cycling", mins: 60, kcalMin: 8, steps: [
       { n: "Roll Out Easy", d: "10 min", s: 600, tip: "Start embarrassingly easy — the first ten minutes set up the whole ride." , v: "https://assets.mixkit.co/videos/40891/40891-720.mp4", p: "https://assets.mixkit.co/videos/40891/40891-thumb-360-0.jpg" },
@@ -1145,8 +1215,13 @@
   /* ---------- Progress tracking (localStorage only — nothing leaves the device) ---------- */
   var PKEY = "fitapp_progress_v1";
   function loadProgress() {
-    try { var d = JSON.parse(localStorage.getItem(PKEY)); if (d && d.logs) return d; } catch (e) {}
-    return { logs: [], goal: 150 };
+    try { var d = JSON.parse(localStorage.getItem(PKEY)); if (d && d.logs) {
+      d.steps = d.steps || {}; d.stepGoal = d.stepGoal || 10000;
+      d.water = d.water || {}; d.waterGoal = d.waterGoal || 8;
+      if (d.bmi === undefined) d.bmi = null;
+      return d;
+    } } catch (e) {}
+    return { logs: [], goal: 150, steps: {}, stepGoal: 10000, water: {}, waterGoal: 8, bmi: null };
   }
   function saveProgress(d) { try { localStorage.setItem(PKEY, JSON.stringify(d)); } catch (e) {} }
   function dayStr(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -1180,6 +1255,12 @@
     document.getElementById('ring-pct').textContent = pct + "%";
     document.getElementById('wk-text').textContent = wk + " of " + data.goal + " minutes this week";
     document.getElementById('goal-lab').textContent = data.goal + " min / week";
+    renderSteps(data); renderWater(data); renderBadges(data);
+    if (data.bmi) {
+      document.getElementById('bmi-h').value = data.bmi.h;
+      document.getElementById('bmi-w').value = data.bmi.w;
+      document.getElementById('bmi-result').innerHTML = "Last saved result: BMI <strong>" + data.bmi.bmi + "</strong> (stored only on this device).";
+    }
     var rl = document.getElementById('recent-list');
     if (!logs.length) { rl.innerHTML = "<p>No sessions logged yet — finish a guided workout and it will appear here.</p>"; return; }
     var html = "", i, l;
@@ -1222,6 +1303,131 @@
     else if (v.dataset.src) v.src = v.dataset.src;
   });
 
+  /* ---------- Today's Session (home) ---------- */
+  var TODAY_PLAN = [
+    { pro: "Rest day — recovery is training too. Mobility, a walk and an early night.", free: "yogaFree" },
+    { pro: "Football Pro · Week 1 — Ball Mastery Circuit (Mon)", free: "footballFree" },
+    { pro: "Football Pro · Week 1 — Wall Work: first touch & passing (Tue)", free: "gymFree" },
+    { pro: "Light day — technical top-up at low load, or full rest.", free: "yogaFree" },
+    { pro: "Football Pro · Week 1 — Dribbling Progression (Thu)", free: "runningFree" },
+    { pro: "Football Pro · Week 1 — Touch Ladder (Fri)", free: "cyclingFree" },
+    { pro: "Football Pro · Week 1 — Play: small-sided game, two-touch maximum (Sat)", free: "cricketFree" }
+  ];
+  function renderToday() {
+    var el = document.getElementById('today-text'); if (!el) return;
+    var t = TODAY_PLAN[new Date().getDay()];
+    el.innerHTML = "<strong>Pro plan:</strong> " + t.pro + "<br><strong>Free pick:</strong> " + SESSIONS[t.free].title + " — guided, with timers and coach tips.";
+    document.getElementById('today-btn').setAttribute('onclick', "startSession('" + t.free + "')");
+  }
+
+  /* ---------- Steps, water, BMI, achievements (all stored on-device) ---------- */
+  function lastDays(n) {
+    var arr = [];
+    for (var i = n - 1; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); arr.push(dayStr(d)); }
+    return arr;
+  }
+  function dayLabel(ds) {
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(ds + "T12:00:00").getDay()];
+  }
+  function renderSteps(data) {
+    var today = dayStr(new Date()), cur = data.steps[today] || 0;
+    document.getElementById('steps-text').textContent = cur.toLocaleString() + " of " + data.stepGoal.toLocaleString() + " steps today";
+    document.getElementById('steps-bar').style.width = Math.min(100, Math.round(cur / data.stepGoal * 100)) + "%";
+    document.getElementById('stepgoal-lab').textContent = data.stepGoal.toLocaleString() + " / day";
+    var html = "";
+    lastDays(7).forEach(function (ds) {
+      var v = data.steps[ds] || 0;
+      html += '<div class="week-row"><span>' + (ds === today ? "Today" : dayLabel(ds) + " " + ds.slice(5)) + '</span><span>' + v.toLocaleString() + (v >= data.stepGoal ? " ✓ goal" : "") + '</span></div>';
+    });
+    document.getElementById('steps-week').innerHTML = html;
+  }
+  function saveSteps() {
+    var v = parseInt(document.getElementById('steps-input').value, 10);
+    if (isNaN(v) || v < 0) return;
+    var data = loadProgress();
+    data.steps[dayStr(new Date())] = v;
+    saveProgress(data); renderProgress();
+  }
+  function stepGoalChange(d) {
+    var data = loadProgress();
+    data.stepGoal = Math.max(2000, Math.min(30000, data.stepGoal + d));
+    saveProgress(data); renderProgress();
+  }
+  function renderWater(data) {
+    var today = dayStr(new Date()), cur = data.water[today] || 0;
+    document.getElementById('water-text').textContent = cur + " of " + data.waterGoal + " glasses today";
+    document.getElementById('water-bar').style.width = Math.min(100, Math.round(cur / data.waterGoal * 100)) + "%";
+    document.getElementById('watergoal-lab').textContent = data.waterGoal + " / day";
+    var html = "";
+    lastDays(7).forEach(function (ds) {
+      var v = data.water[ds] || 0;
+      html += '<div class="week-row"><span>' + (ds === today ? "Today" : dayLabel(ds) + " " + ds.slice(5)) + '</span><span>' + v + " glasses" + (v >= data.waterGoal ? " ✓ goal" : "") + '</span></div>';
+    });
+    document.getElementById('water-week').innerHTML = html;
+  }
+  function waterAdd(d) {
+    var data = loadProgress(), today = dayStr(new Date());
+    data.water[today] = Math.max(0, Math.min(30, (data.water[today] || 0) + d));
+    saveProgress(data); renderProgress();
+  }
+  function waterGoalChange(d) {
+    var data = loadProgress();
+    data.waterGoal = Math.max(4, Math.min(16, data.waterGoal + d));
+    saveProgress(data); renderProgress();
+  }
+  function calcBMI() {
+    var h = parseFloat(document.getElementById('bmi-h').value), w = parseFloat(document.getElementById('bmi-w').value);
+    var out = document.getElementById('bmi-result');
+    if (!h || !w || h < 100 || h > 250 || w < 25 || w > 400) { out.textContent = "Please enter a valid height (cm) and weight (kg)."; return; }
+    var m = h / 100, bmi = w / (m * m), r = Math.round(bmi * 10) / 10;
+    var cat = bmi < 18.5 ? "Underweight (below 18.5)" : bmi < 25 ? "Healthy range (18.5–24.9)" : bmi < 30 ? "Overweight (25–29.9)" : "Obese (30 or above)";
+    out.innerHTML = "Your BMI is <strong>" + r + "</strong> — " + cat + ". BMI is a rough guide only, not a diagnosis; muscle, age and build all affect it.";
+    var data = loadProgress(); data.bmi = { h: h, w: w, bmi: r }; saveProgress(data);
+  }
+  function renderBadges(data) {
+    var streak = calcStreak(data.logs), stepHit = false, waterHit = false, k;
+    for (k in data.steps) if (data.steps[k] >= data.stepGoal) stepHit = true;
+    for (k in data.water) if (data.water[k] >= data.waterGoal) waterHit = true;
+    var defs = [
+      ["🥇 First Workout", data.logs.length >= 1],
+      ["🔥 3-Day Streak", streak >= 3],
+      ["⚡ 7-Day Streak", streak >= 7],
+      ["💪 10 Workouts", data.logs.length >= 10],
+      ["🏆 25 Workouts", data.logs.length >= 25],
+      ["👣 Step Goal Hit", stepHit],
+      ["💧 Hydration Hero", waterHit]
+    ];
+    var html = "";
+    defs.forEach(function (b) {
+      html += '<div class="badge-chip' + (b[1] ? ' earned' : '') + '">' + (b[1] ? '✓ ' : '🔒 ') + b[0] + '</div>';
+    });
+    document.getElementById('badges').innerHTML = html;
+  }
+
+  /* ---------- Diet & Fuel: calorie calculator (Mifflin-St Jeor estimate) ---------- */
+  function calcDiet() {
+    var age = parseFloat(document.getElementById('dc-age').value);
+    var sex = document.getElementById('dc-sex').value;
+    var h = parseFloat(document.getElementById('dc-h').value);
+    var w = parseFloat(document.getElementById('dc-w').value);
+    var act = parseFloat(document.getElementById('dc-act').value);
+    var goal = document.getElementById('dc-goal').value;
+    var out = document.getElementById('diet-result');
+    out.style.display = 'block';
+    if (!age || !h || !w || age < 10 || age > 100 || h < 100 || h > 250 || w < 30 || w > 300) {
+      out.innerHTML = "<p>Please enter a valid age, height and weight.</p>";
+      return;
+    }
+    var bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161);
+    var tdee = bmr * act;
+    var target = tdee + (goal === 'lose' ? -500 : goal === 'gain' ? 300 : 0);
+    var protein = Math.round(w * (goal === 'gain' ? 1.8 : goal === 'lose' ? 2.0 : 1.6));
+    out.innerHTML = "<p>Your estimated maintenance is about <strong>" + Math.round(tdee).toLocaleString() + " kcal/day</strong> (resting burn / BMR ≈ " + Math.round(bmr).toLocaleString() + ").</p>"
+      + "<p style='margin-top:6px'>For your goal, aim for about <strong>" + Math.round(target).toLocaleString() + " kcal/day</strong> and about <strong>" + protein + " g of protein/day</strong>.</p>"
+      + "<p style='margin-top:6px'>This is an estimate (Mifflin-St Jeor formula). Adjust by how your weight actually moves over 2–3 weeks.</p>";
+  }
+
+  renderToday();
   refreshHomeStats();
 </script>
 </body>
