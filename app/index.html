@@ -68,6 +68,30 @@
   .media { border-radius:16px; overflow:hidden; margin:0 0 14px; border:1px solid #22392d; background:#0d1512; }
   .media video, .media img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
   .media.in-item { margin:-13px -14px 12px; border:none; border-bottom:1px solid #facc1544; border-radius:13px 13px 0 0; }
+
+  .btn-play { display:block; width:100%; background:linear-gradient(135deg,#127a4a,#22c55e); color:#fff; border:none; border-radius:14px; font-size:16px; font-weight:800; padding:14px; margin:0 0 12px; cursor:pointer; font-family:inherit; }
+  .btn-play.pro-play { background:linear-gradient(135deg,#166534,#15803d); margin:10px 0 4px; }
+  .pbar { height:8px; background:#1d2f26; border-radius:99px; overflow:hidden; margin-bottom:14px; }
+  .pbar-fill { height:100%; background:linear-gradient(90deg,#22c55e,#4ade80); width:0%; transition:width .3s; }
+  .pl-card { background:#14211b; border:1px solid #22392d; border-radius:16px; padding:20px 16px; margin-bottom:12px; }
+  .pl-name { font-size:21px; font-weight:800; line-height:1.25; }
+  .pl-detail { font-size:15px; color:#facc15; font-weight:700; margin-top:6px; }
+  .pl-timer { font-size:44px; font-weight:800; text-align:center; margin:14px 0 4px; font-variant-numeric:tabular-nums; }
+  .btn-timer { display:block; margin:8px auto 0; background:#22392d; color:#eef4f1; border:1px solid #2f4a3a; border-radius:99px; padding:9px 22px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .pl-tip { background:#0d1a13; border-left:3px solid #facc15; border-radius:8px; padding:11px 12px; font-size:13.5px; color:#dcebe1; line-height:1.5; margin-top:14px; }
+  .pl-tip strong { color:#fde68a; }
+  .pl-next { font-size:12.5px; color:#7fb08f; margin-top:12px; }
+  .pl-nav { display:flex; gap:10px; }
+  .btn-main { flex:1; background:linear-gradient(135deg,#127a4a,#22c55e); color:#fff; border:none; border-radius:14px; font-size:16px; font-weight:800; padding:14px; cursor:pointer; font-family:inherit; }
+  .btn-ghost { flex:1; background:#14211b; color:#9fc3ae; border:1px solid #22392d; border-radius:14px; font-size:15px; font-weight:700; padding:14px; cursor:pointer; font-family:inherit; }
+  .pl-card .btn-main, .pl-card .btn-ghost { width:100%; margin-top:10px; flex:none; display:block; }
+  .stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:12px; }
+  .stat { background:#14211b; border:1px solid #22392d; border-radius:14px; padding:14px 6px; text-align:center; }
+  .stat-num { font-size:24px; font-weight:800; color:#4ade80; }
+  .stat-lab { font-size:11px; color:#9fc3ae; margin-top:3px; }
+  .goal-btn { background:#22392d; color:#eef4f1; border:1px solid #2f4a3a; border-radius:99px; width:34px; height:34px; font-size:18px; font-weight:800; cursor:pointer; font-family:inherit; vertical-align:middle; }
+  .recent-row { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#c4d8cc; padding:6px 0; border-bottom:1px solid #1d2f26; }
+  .recent-row:last-child { border-bottom:none; }
   nav { position:fixed; bottom:0; left:0; right:0; background:#0d1512; border-top:1px solid #22392d; display:flex; }
   nav button { flex:1; background:none; border:none; color:#9fc3ae; font-size:11px; padding:10px 0 14px; cursor:pointer; }
   nav button.active { color:#4ade80; }
@@ -103,6 +127,16 @@
       <h3>FitApp PRO — from $0.49</h3>
       <p>Full Pro programs in all 7 sports: the 8-Week Elite Football System, 12-Week Gym Strength & Muscle, 5K→10K, endurance cycling, advanced yoga, choreography & complete cricket. Try it with a 1-day pass for $0.49, go monthly at $5, or yearly at $50 — best value. Tap to see everything inside.</p>
     </div>
+    <div class="card" style="margin-top:12px" onclick="startSession('quick7')">
+      <div class="icon">⏱️</div>
+      <h3>7-Minute Quick Workout</h3>
+      <p>Full-body blast — 12 moves, guided step by step with timers and coach tips</p>
+    </div>
+    <div class="card" style="margin-top:12px" onclick="show('progress')">
+      <div class="icon">📊</div>
+      <h3>My Progress</h3>
+      <p id="home-progress-sub">Workouts, streak &amp; weekly goal — saved on this device</p>
+    </div>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
@@ -113,6 +147,7 @@
     <p class="sub">Start with these core drills. Train 4–5 days a week, rest at least 1 full day.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
 
+    <button class="btn-play" onclick="startSession('footballFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Cone Dribbling — Close Control</h4>
       <p>Set 6 cones in a line, 1 metre apart. Dribble through using both feet, only the inside and outside of the foot. Turn at the end and come back faster.</p>
       <div class="meta">BEGINNER · 10 MIN · 6 SETS</div></div>
@@ -146,6 +181,7 @@
       <div class="meta">8 WEEKS · 5 DAYS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Foundation & Ball Mastery <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('footballPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Baseline tests (Day 1, write them down):</strong> 30 m sprint time · juggling record · 10 first-time shots — count how many hit the corners.</p>
       <p><strong>Mon — Ball mastery circuit ×3 rounds:</strong> toe taps ×30, sole rolls ×20 each foot, inside-outside touches ×20, pull-push turns ×10 each foot. Rest 60 sec between rounds.</p>
       <p><strong>Tue — Wall work:</strong> 1-touch passing 4×2 min, 2-touch control-and-pass 4×2 min, first touch out of the air (throw, control, pass) 3×10 each foot.</p>
@@ -189,6 +225,7 @@
     <h2 class="title">🏋️ Gym</h2>
     <p class="sub">Simple starter split. Add weight only when your form is perfect.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Man lifting a heavy barbell in the gym"><source src="https://videos.pexels.com/video-files/5319089/5319089-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
+    <button class="btn-play" onclick="startSession('gymFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Day 1 — Push</h4><p>Push-ups or bench press, shoulder press, triceps dips. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 2 — Pull</h4><p>Rows, pull-ups or lat pulldown, biceps curls. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 3 — Legs & Core</h4><p>Squats, lunges, Romanian deadlift, plank 3 × 45 seconds.</p><div class="meta">50 MIN</div></div>
@@ -202,6 +239,7 @@
       <div class="meta">12 WEEKS · 4–6 DAYS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Foundation: Your Starting Loads <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('gymPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Day 1 — Push:</strong> Barbell bench press 4×6 · Incline dumbbell press 3×10 · Overhead press 3×8 · Lateral raises 3×15 · Rope pushdowns 3×12.</p>
       <p><strong>Day 2 — Pull:</strong> Deadlift 3×5 · Pull-ups or lat pulldown 4×8 · Barbell row 3×10 · Face pulls 3×15 · Barbell curls 3×10.</p>
       <p><strong>Day 3 — Legs:</strong> Back squat 4×6 · Romanian deadlift 3×8 · Walking lunges 3×10 each leg · Calf raises 4×12 · Plank 3×60 sec.</p>
@@ -232,6 +270,7 @@
     <h2 class="title">🧘 Yoga</h2>
     <p class="sub">A gentle 15-minute morning flow. Breathe slowly through the nose.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Woman doing a morning yoga and stretching flow outdoors"><source src="https://videos.pexels.com/video-files/4112417/4112417-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
+    <button class="btn-play" onclick="startSession('yogaFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Morning Flow</h4><p>Child's pose → cat-cow ×6 → downward dog → warrior I & II each side → seated forward fold. Hold each pose 5 slow breaths.</p><div class="meta">BEGINNER · 15 MIN</div></div>
     <div class="item"><h4>Flexibility for Athletes</h4><p>Pigeon pose, hamstring stretch, hip openers and spinal twist — 1 minute each side. Ideal after football or running.</p><div class="meta">ALL LEVELS · 12 MIN</div></div>
 
@@ -244,6 +283,7 @@
       <div class="meta">6 WEEKS · 4–5 SESSIONS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Power Vinyasa Foundations <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('yogaPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>The flow (30 min, 4× this week):</strong> 3 rounds Sun Salutation A → 2 rounds Sun Salutation B → Warrior I → Warrior II → Reverse Warrior → Triangle, each side → Chair pose with 5-breath hold → Standing balance: Tree → Warrior III transitions ×3 each side → Core: boat pose 3×30 sec → Pigeon 2 min each side → Savasana 3 min.</p>
       <p><strong>Breath rule:</strong> one movement per breath in the salutations; 5 full breaths in every held pose. If the breath rushes, slow the flow — breath leads, body follows.</p>
       <p><strong>Technique focus:</strong> chaturanga alignment (elbows over wrists, body in one line) — film one round from the side and check.</p>
@@ -272,6 +312,7 @@
     <h2 class="title">💃 Dance Fitness</h2>
     <p class="sub">Cardio that doesn't feel like cardio.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5149600/pexels-photo-5149600.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Dancer practising ballet choreography in a studio"><source src="https://videos.pexels.com/video-files/5144829/5144829-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
+    <button class="btn-play" onclick="startSession('danceFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>20-Minute Dance Cardio</h4><p>Pick 5 favourite upbeat songs. Dance full energy, big arm movements, keep moving between songs. Take 30-second breathers only when needed.</p><div class="meta">ALL LEVELS · 20 MIN</div></div>
     <div class="item"><h4>Beginner Steps Practice</h4><p>Learn one basic step pattern (side-step, grapevine, box step) at slow tempo for 2 minutes, then at full tempo for 3 minutes. Repeat with a new step.</p><div class="meta">BEGINNER · 15 MIN</div></div>
 
@@ -284,6 +325,7 @@
       <div class="meta">6 WEEKS · 4 SESSIONS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Groove & Musicality Foundations <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('dancePro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Session 1 — Find the beat:</strong> bounce on the downbeat to 3 songs at different tempos (90, 105, 120 BPM), 3 min each. Then add a step-touch, then a knee bounce. Goal: your body locks to the beat without counting.</p>
       <p><strong>Session 2 — Weight shifts & grooves:</strong> side-to-side rock step, forward-back groove, body roll intro — 4×8 counts each, slow then full tempo.</p>
       <p><strong>Session 3 — Your first 32 counts:</strong> step-touch ×8 → grapevine right + left → box step ×2 → freestyle 8 counts. Repeat the combo 6 times to one song until it feels easy.</p>
@@ -313,6 +355,7 @@
     <h2 class="title">🚴 Cycling</h2>
     <p class="sub">Build endurance week by week.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Cyclist riding fast on a forest road"><source src="https://videos.pexels.com/video-files/5789979/5789979-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
+    <button class="btn-play" onclick="startSession('cyclingFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Starter Ride</h4><p>Easy pace, flat route, 30 minutes. You should be able to talk while riding. Add 5 minutes each week.</p><div class="meta">BEGINNER · 30 MIN</div></div>
     <div class="item"><h4>Interval Ride</h4><p>Warm up 10 min → 1 min fast / 2 min easy × 6 → cool down 10 min.</p><div class="meta">INTERMEDIATE · 40 MIN</div></div>
 
@@ -325,6 +368,7 @@
       <div class="meta">8 WEEKS · 3–4 RIDES/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Zones & Base Setup <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('cyclingPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Your zones (no power meter needed):</strong> Zone 2 = you can speak full sentences. Sweet spot = short phrases only. Threshold = a few words at a time. Note your heart rate at each if you have a watch.</p>
       <p><strong>Ride 1 — Endurance (60 min):</strong> all Zone 2, flat route, cadence 85–95 rpm. Boring is correct — this builds the engine.</p>
       <p><strong>Ride 2 — Sweet spot intro (50 min):</strong> 15 min easy → 2×10 min sweet spot with 5 min easy between → 10 min easy.</p>
@@ -355,6 +399,7 @@
     <h2 class="title">🏃 Running</h2>
     <p class="sub">From first run to 5K.</p>
     <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Athlete running on an outdoor track"><source src="https://videos.pexels.com/video-files/8533454/8533454-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
+    <button class="btn-play" onclick="startSession('runningFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Week 1 — Run/Walk</h4><p>Run 1 minute, walk 2 minutes, repeat × 8. Three sessions this week, never on back-to-back days.</p><div class="meta">BEGINNER · 24 MIN</div></div>
     <div class="item"><h4>Tempo Run</h4><p>10 min easy → 10 min at a comfortably hard pace → 5 min easy. Once a week.</p><div class="meta">INTERMEDIATE · 25 MIN</div></div>
 
@@ -367,6 +412,7 @@
       <div class="meta">8 WEEKS · 4 RUNS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Base + Intervals Intro <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('runningPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Run 1 — Easy (30 min):</strong> conversational pace the whole way. If you can't talk, slow down — easy days build the engine.</p>
       <p><strong>Run 2 — Intervals:</strong> 10 min easy → 6×400 m (about 2 min) at your 5K effort with 90 sec jog recoveries → 10 min easy.</p>
       <p><strong>Run 3 — Easy (25 min)</strong> plus 4×20 sec relaxed strides at the end.</p>
@@ -397,6 +443,7 @@
     <h2 class="title">🏏 Cricket</h2>
     <p class="sub">Fitness and drills for batsmen, bowlers and fielders.</p>
     <div class="media"><img src="https://images.pexels.com/photos/30671897/pexels-photo-30671897.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cricket batsman facing the bowler during an outdoor match" loading="lazy" decoding="async"></div>
+    <button class="btn-play" onclick="startSession('cricketFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Fielding Agility</h4><p>Short sprints to a cone, pick up a ball, throw at a target. 10 reps, rest 30 seconds between reps.</p><div class="meta">ALL LEVELS · 15 MIN</div></div>
     <div class="item"><h4>Bowler's Run-Up Rhythm</h4><p>Mark your run-up. Bowl 6-ball overs at 80% pace focusing on a smooth, repeatable action. 4 overs total.</p><div class="meta">INTERMEDIATE · 20 MIN</div></div>
     <div class="item"><h4>Batting Footwork</h4><p>Shadow batting: front-foot drive and back-foot defence steps, 20 reps each, checking balance after every step.</p><div class="meta">BEGINNER · 10 MIN</div></div>
@@ -410,6 +457,7 @@
       <div class="meta">8 WEEKS · 4 SESSIONS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Athletic Base & Skills Audit <span class="badge free">FREE PREVIEW</span></h4>
+      <button class="btn-play pro-play" onclick="startSession('cricketPro1')">▶ Play Week 1 — Free Preview</button>
       <p><strong>Session 1 — Batting audit:</strong> 30 throwdowns — score yourself: front-foot shots ×10, back-foot ×10, and note which balls trouble you. That weakness list drives Weeks 2–3.</p>
       <p><strong>Session 2 — Bowling audit:</strong> 4 overs at a target cone on a length. Count how many land within a ball's width of the spot — that's your stock-ball score out of 24.</p>
       <p><strong>Session 3 — Fielding & speed:</strong> pick-up-and-throw ×10 each side, plus time a quick single (22 yards, bat in hand) — record both.</p>
@@ -479,6 +527,68 @@
     <p class="fineprint">Prices at Google Play launch: 1-Day Pass $0.49 · Monthly $5/month · Yearly $50/year. Subscriptions cancel anytime in Google Play. Free content stays free forever.</p>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
+
+  <!-- WORKOUT PLAYER -->
+  <section class="view" id="view-player">
+    <button class="back" onclick="exitPlayer()">← Exit workout</button>
+    <h2 class="title" id="pl-title">Workout</h2>
+    <p class="sub" id="pl-count">Step 1 of 1</p>
+    <div class="pbar"><div class="pbar-fill" id="pl-bar"></div></div>
+    <div class="pl-card" id="pl-main">
+      <div class="pl-name" id="pl-name"></div>
+      <div class="pl-detail" id="pl-detail"></div>
+      <div class="pl-timer" id="pl-timer" style="display:none">0:00</div>
+      <button class="btn-timer" id="pl-timer-btn" style="display:none" onclick="toggleTimer()">▶ Start timer</button>
+      <div class="pl-tip" id="pl-tip"></div>
+      <div class="pl-next" id="pl-next"></div>
+    </div>
+    <div class="pl-nav" id="pl-nav">
+      <button class="btn-ghost" id="pl-back" onclick="stepMove(-1)">← Back</button>
+      <button class="btn-main" id="pl-next-btn" onclick="stepMove(1)">Next →</button>
+    </div>
+    <div class="pl-card" id="pl-done" style="display:none">
+      <div class="pl-name">🎉 Workout complete!</div>
+      <p id="pl-summary" style="margin-top:8px"></p>
+      <button class="btn-main" onclick="show('progress')">See My Progress</button>
+      <button class="btn-ghost" onclick="show('home')">Back to Home</button>
+    </div>
+  </section>
+
+  <!-- MY PROGRESS -->
+  <section class="view" id="view-progress">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">📊 My Progress</h2>
+    <p class="sub">Saved only on this device — no account, and nothing ever leaves your phone.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="st-workouts">0</div><div class="stat-lab">Workouts done</div></div>
+      <div class="stat"><div class="stat-num" id="st-streak">0</div><div class="stat-lab">Day streak</div></div>
+      <div class="stat"><div class="stat-num" id="st-minutes">0</div><div class="stat-lab">Total minutes</div></div>
+    </div>
+    <div class="item" style="text-align:center">
+      <h4 style="text-align:left">Weekly goal</h4>
+      <svg width="130" height="130" viewBox="0 0 130 130" style="margin:8px auto;display:block">
+        <circle cx="65" cy="65" r="52" fill="none" stroke="#1d2f26" stroke-width="11"></circle>
+        <circle id="ring-fg" cx="65" cy="65" r="52" fill="none" stroke="#22c55e" stroke-width="11" stroke-linecap="round" transform="rotate(-90 65 65)" style="transition:stroke-dashoffset .4s"></circle>
+        <text id="ring-pct" x="65" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#eef4f1">0%</text>
+      </svg>
+      <p id="wk-text">0 of 150 minutes this week</p>
+      <p style="margin-top:10px">
+        <button class="goal-btn" onclick="goalChange(-30)">−</button>
+        <span id="goal-lab" style="margin:0 10px;font-weight:700">150 min / week</span>
+        <button class="goal-btn" onclick="goalChange(30)">+</button>
+      </p>
+    </div>
+    <div class="item">
+      <h4>Calories burned</h4>
+      <p><strong id="st-kcal" style="font-size:20px;color:#4ade80">0</strong> kcal — a rough <strong>estimate</strong> based on each session's type and length.</p>
+    </div>
+    <div class="item">
+      <h4>Recent sessions</h4>
+      <div id="recent-list"><p>No sessions logged yet — finish a guided workout and it will appear here.</p></div>
+    </div>
+    <button class="btn-ghost" style="width:100%" onclick="resetProgress()">Reset progress data</button>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
 </main>
 
 <nav>
@@ -486,6 +596,7 @@
   <button id="nav-football" onclick="show('football')"><span>⚽</span>Football</button>
   <button id="nav-gym" onclick="show('gym')"><span>🏋️</span>Gym</button>
   <button id="nav-running" onclick="show('running')"><span>🏃</span>Running</button>
+  <button id="nav-progress" onclick="show('progress')"><span>📊</span>Progress</button>
   <button id="nav-pro" class="pro-nav" onclick="show('pro')"><span>⭐</span>PRO</button>
 </nav>
 
@@ -497,11 +608,334 @@
     var nb = document.getElementById('nav-' + name);
     if (nb) nb.classList.add('active');
     window.scrollTo(0, 0);
+    if (name === 'progress') renderProgress();
+    if (name === 'home') refreshHomeStats();
   }
   function proInfo() {
     document.getElementById('pro-note').classList.add('show');
     document.getElementById('pro-note').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
+  /* ---------- Guided workout sessions (all copy original to FitApp) ---------- */
+  var SESSIONS = {
+    footballFree: { title: "Football Core Drills", home: "football", mins: 34, kcalMin: 9, steps: [
+      { n: "Warm-Up — Light Jog & Mobility", d: "3 min", s: 180, tip: "Start at half pace and loosen your ankles, knees and hips — cold muscles learn slowly." },
+      { n: "Cone Dribbling — Close Control", d: "6 sets · about 10 min", s: 600, tip: "Keep the ball within one step of your foot. If you have to chase it, slow down until every touch is soft." },
+      { n: "Wall First Touch", d: "About 8 min", s: 480, tip: "Lock your ankle and cushion the rebound — the ball should die at your feet, not bounce away." },
+      { n: "Sprint Intervals — Match Speed", d: "8 reps × 30 m", s: 0, tip: "Explode through the first three steps, then walk back slowly — full recovery makes the next rep fast." },
+      { n: "1-Touch Passing Square", d: "3 rounds · about 12 min", s: 720, tip: "Scan over your shoulder before the ball arrives, so your one touch goes somewhere useful." },
+      { n: "Finishing — First-Time Shots", d: "20 shots", s: 0, tip: "Aim for the corners and strike through the ball — placement beats power at this range." },
+      { n: "Cool-Down — Walk & Stretch", d: "4 min", s: 240, tip: "Slow your breathing first, then stretch calves, quads and hips while your muscles are warm." }
+    ]},
+    gymFree: { title: "Gym Starter Strength", home: "gym", mins: 45, kcalMin: 6, steps: [
+      { n: "Warm-Up — Bike or Row + Arm Circles", d: "5 min", s: 300, tip: "Get warm and slightly out of breath before you touch a weight." },
+      { n: "Bench Press or Push-Ups", d: "3 sets × 8–12 reps", s: 0, tip: "Control the way down for two seconds — the lowering half builds as much muscle as the lift." },
+      { n: "Overhead Press", d: "3 sets × 8 reps", s: 0, tip: "Squeeze your glutes and brace your core so your lower back never arches." },
+      { n: "Bent-Over Rows", d: "3 sets × 10 reps", s: 0, tip: "Pull the bar to your lower ribs and squeeze your shoulder blades together at the top." },
+      { n: "Squats", d: "3 sets × 10 reps", s: 0, tip: "Push the floor away and keep your whole foot planted — heels lifting means the weight sits too far forward." },
+      { n: "Romanian Deadlift", d: "3 sets × 8 reps", s: 0, tip: "Hinge at the hips and slide the bar down your thighs until you feel your hamstrings load." },
+      { n: "Plank", d: "3 × 45 sec", s: 0, tip: "Breathe steadily behind a braced stomach — a shaky plank is a working plank." },
+      { n: "Cool-Down — Full-Body Stretch", d: "4 min", s: 240, tip: "Stretch the muscles you trained while they are warm, and never bounce into a stretch." }
+    ]},
+    yogaFree: { title: "Morning Flow & Flexibility", home: "yoga", mins: 20, kcalMin: 4, steps: [
+      { n: "Centering Breath", d: "2 min", s: 120, tip: "Breathe in for four counts and out for six — the long exhale tells your body it is safe to open up." },
+      { n: "Child's Pose", d: "1 min", s: 60, tip: "Rest your forehead down and send each breath into your back." },
+      { n: "Cat-Cow Flow", d: "1 min", s: 60, tip: "Move one vertebra at a time, matching the movement to your breath." },
+      { n: "Downward Dog", d: "1 min", s: 60, tip: "Bend your knees as much as you need — a long spine matters more than straight legs." },
+      { n: "Warrior I — Both Sides", d: "45 sec per side", s: 90, tip: "Square your hips forward and press through the outer edge of your back foot." },
+      { n: "Warrior II — Both Sides", d: "45 sec per side", s: 90, tip: "Gaze over your front middle finger and keep your front knee tracking over the ankle." },
+      { n: "Pigeon Pose — Both Sides", d: "1 min per side", s: 120, tip: "If your hip shouts, back off — stretching should feel like a deep conversation, not an argument." },
+      { n: "Seated Forward Fold", d: "90 sec", s: 90, tip: "Fold from the hips with a long back; reaching your toes is optional." },
+      { n: "Supine Twist — Both Sides", d: "1 min", s: 60, tip: "Drop both knees to one side and let gravity do the work." },
+      { n: "Savasana", d: "2 min", s: 120, tip: "Do nothing on purpose — this is where the practice settles in." }
+    ]},
+    danceFree: { title: "Dance Cardio Starter", home: "dance", mins: 22, kcalMin: 8, steps: [
+      { n: "Warm-Up Groove", d: "2 min", s: 120, tip: "Bounce on the downbeat and shake out your shoulders — loose dancers look better than stiff ones." },
+      { n: "Side-Step Basics", d: "2 min", s: 120, tip: "Step wide, close, and let your arms swing naturally — rhythm first, style later." },
+      { n: "Grapevine", d: "2 min", s: 120, tip: "Cross front, step side, cross back, step side — say it in your head until your feet know it." },
+      { n: "Box Step", d: "2 min", s: 120, tip: "Trace a clean square on the floor; small and tidy beats big and messy." },
+      { n: "Dance Cardio — Song 1", d: "4 min", s: 240, tip: "Go full energy on the chorus and cruise on the verses." },
+      { n: "Dance Cardio — Song 2", d: "4 min", s: 240, tip: "Add big arm movements — they raise your heart rate and the fun at the same time." },
+      { n: "Freestyle Finish", d: "3 min", s: 180, tip: "No wrong moves here — pick your favourite song and just move." },
+      { n: "Cool-Down & Stretch", d: "3 min", s: 180, tip: "Slow the tempo down gradually, then stretch calves, quads and hips." }
+    ]},
+    cyclingFree: { title: "Starter + Interval Ride", home: "cycling", mins: 42, kcalMin: 8, steps: [
+      { n: "Easy Warm-Up", d: "10 min", s: 600, tip: "Spin a light gear at a pace where you can chat in full sentences." },
+      { n: "Fast Interval 1", d: "1 min", s: 60, tip: "Push hard but stay seated and smooth — no rocking side to side." },
+      { n: "Easy Recovery", d: "2 min", s: 120, tip: "Drop the gear and let your legs flush out; the next interval depends on this rest." },
+      { n: "Fast Interval 2", d: "1 min", s: 60, tip: "Match the effort of the first interval — consistency is the workout." },
+      { n: "Easy Recovery", d: "2 min", s: 120, tip: "Sip water now, while the pace is easy." },
+      { n: "Fast Interval 3", d: "1 min", s: 60, tip: "Drive through the whole pedal stroke, not just the push down." },
+      { n: "Easy Recovery", d: "2 min", s: 120, tip: "Shake out your hands and relax your shoulders." },
+      { n: "Fast Intervals 4–6", d: "3 × (1 min fast / 2 min easy)", s: 540, tip: "Same pattern three more times. If your speed fades a little, that is normal — keep the effort honest." },
+      { n: "Cool-Down Spin", d: "10 min", s: 600, tip: "Finish easier than you started, so tomorrow's legs say thank you." }
+    ]},
+    runningFree: { title: "Run/Walk — Week 1", home: "running", mins: 35, kcalMin: 10, steps: [
+      { n: "Brisk Warm-Up Walk", d: "5 min", s: 300, tip: "Walk tall and swing your arms — you are waking your legs up, not racing yet." },
+      { n: "Run 1 — Easy Jog", d: "1 min", s: 60, tip: "Run tall with short, quick steps — land under your hips, not in front of them." },
+      { n: "Walk 1 — Recover", d: "2 min", s: 120, tip: "Walk briskly, do not stop — keep the blood moving while your breathing settles." },
+      { n: "Run 2 — Easy Jog", d: "1 min", s: 60, tip: "Keep your shoulders down and your hands loose, like you are holding crisps you do not want to crush." },
+      { n: "Walk 2 — Recover", d: "2 min", s: 120, tip: "Let your breathing slow right down before the next run." },
+      { n: "Run 3 — Easy Jog", d: "1 min", s: 60, tip: "Breathe in for three steps and out for two — rhythm makes it easier." },
+      { n: "Walk 3 — Recover", d: "2 min", s: 120, tip: "Shake out your arms and roll your shoulders." },
+      { n: "Run 4 — Easy Jog", d: "1 min", s: 60, tip: "If you cannot speak a few words, slow down — easy means easy." },
+      { n: "Walk 4 — Recover", d: "2 min", s: 120, tip: "Halfway there. Stay patient — the walk breaks are part of the training." },
+      { n: "Run 5 — Easy Jog", d: "1 min", s: 60, tip: "Lift your knees just a little and let your arms drive the rhythm." },
+      { n: "Walk 5 — Recover", d: "2 min", s: 120, tip: "Keep the walk brisk so your legs stay warm." },
+      { n: "Run 6 — Easy Jog", d: "1 min", s: 60, tip: "Look 20 metres ahead, not down at your feet." },
+      { n: "Walk 6 — Recover", d: "2 min", s: 120, tip: "Two runs left — you have got this." },
+      { n: "Run 7 — Easy Jog", d: "1 min", s: 60, tip: "Relax your jaw and unclench your fists — tension wastes energy." },
+      { n: "Walk 7 — Recover", d: "2 min", s: 120, tip: "Nearly home. Let your heart rate drift down." },
+      { n: "Run 8 — Easy Jog", d: "1 min", s: 60, tip: "Finish smooth and strong — this is the minute that counts." },
+      { n: "Walk 8 — Recover", d: "2 min", s: 120, tip: "Well done — all eight runs complete." },
+      { n: "Cool-Down Walk & Stretch", d: "5 min", s: 300, tip: "Slow right down, then gently stretch calves, quads and hamstrings." }
+    ]},
+    cricketFree: { title: "Cricket Skills Circuit", home: "cricket", mins: 30, kcalMin: 7, steps: [
+      { n: "Warm-Up — Jog, Throws & Mobility", d: "4 min", s: 240, tip: "Warm up your throwing shoulder gradually — start with soft, short throws." },
+      { n: "Fielding Agility — Pick-Up & Throw", d: "10 reps", s: 0, tip: "Attack the ball, pick up inside your front foot and throw in one motion." },
+      { n: "Bowler's Run-Up Rhythm", d: "4 overs at 80% pace", s: 0, tip: "Same run-up, same rhythm every ball — accuracy is built on repeatability, not effort." },
+      { n: "Batting Footwork — Front-Foot Drive", d: "20 reps", s: 0, tip: "Big stride, head over the ball, and hold your balance for two seconds after each step." },
+      { n: "Batting Footwork — Back-Foot Defence", d: "20 reps", s: 0, tip: "Back and across, bat close to the pad, soft hands so the ball drops dead." },
+      { n: "Cool-Down — Shoulder & Hip Stretch", d: "4 min", s: 240, tip: "Stretch your throwing shoulder across your body and open up your hips." }
+    ]},
+    quick7: { title: "7-Minute Quick Workout", home: "home", mins: 9, kcalMin: 9, steps: [
+      { n: "Warm-Up — March & Arm Swings", d: "30 sec", s: 30, tip: "March on the spot and swing your arms — wake everything up." },
+      { n: "Jumping Jacks", d: "30 sec", s: 30, tip: "Land soft and quiet — light feet, fast hands." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Wall Sit. Shake your legs out." },
+      { n: "Wall Sit", d: "30 sec", s: 30, tip: "Back flat on the wall, knees at 90 degrees — and breathe, do not hold your breath." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Push-Ups." },
+      { n: "Push-Ups", d: "30 sec", s: 30, tip: "Body in one straight line; drop to your knees if your form breaks." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Ab Crunches." },
+      { n: "Ab Crunches", d: "30 sec", s: 30, tip: "Lift your shoulders, not your neck — exhale as you curl up." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Step-Ups. Find a sturdy step or chair." },
+      { n: "Step-Ups", d: "30 sec", s: 30, tip: "Whole foot on the step, drive through the heel, alternate legs." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Squats." },
+      { n: "Squats", d: "30 sec", s: 30, tip: "Hips back and down, chest tall, knees tracking over your toes." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Triceps Dips." },
+      { n: "Triceps Dips", d: "30 sec", s: 30, tip: "Elbows point backwards and shoulders stay away from your ears." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Plank." },
+      { n: "Plank", d: "30 sec", s: 30, tip: "Squeeze your glutes and brace like you are about to be tickled." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: High Knees." },
+      { n: "High Knees", d: "30 sec", s: 30, tip: "Fast and light — drive your knees up to hip height." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Lunges." },
+      { n: "Lunges", d: "30 sec", s: 30, tip: "Long step, torso tall, alternate legs on every rep." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Next up: Push-Up & Rotation." },
+      { n: "Push-Up & Rotation", d: "30 sec", s: 30, tip: "After each push-up, open one arm to the ceiling and stack your hips." },
+      { n: "Rest", d: "10 sec", s: 10, tip: "Last one: Side Plank." },
+      { n: "Side Plank", d: "30 sec (15 sec per side)", s: 30, tip: "Hips high and your body in one long line." },
+      { n: "Cool-Down — Breathe & Stretch", d: "1 min", s: 60, tip: "Slow breathing and gentle stretches — you earned this minute." }
+    ]},
+    footballPro1: { title: "Elite Football System — Week 1", home: "football", mins: 50, kcalMin: 9, steps: [
+      { n: "Warm-Up — Jog, Mobility & Ball Familiarity", d: "5 min", s: 300, tip: "Build the pace gradually and finish with light touches on the ball." },
+      { n: "Baseline Test — Juggling Record", d: "About 5 min", s: 300, tip: "Count your best juggle run and write it down — Week 8 tests it again." },
+      { n: "Baseline Test — 10 First-Time Shots", d: "10 shots", s: 0, tip: "Count how many hit the corners; that is your finishing baseline." },
+      { n: "Ball Mastery Circuit — Round 1", d: "Toe taps ×30 · sole rolls ×20 each foot · inside-outside ×20 · pull-push ×10 each foot", s: 0, tip: "Eyes up between touches — the ball should be felt, not watched." },
+      { n: "Ball Mastery Circuit — Round 2", d: "Same circuit, faster", s: 0, tip: "Add speed only where Round 1 stayed clean." },
+      { n: "Ball Mastery Circuit — Round 3", d: "Same circuit, max clean speed", s: 0, tip: "If touches get scrappy, drop the speed by 10% and finish tidy." },
+      { n: "Wall Work — 1-Touch Passing", d: "4 × 2 min", s: 480, tip: "Strike through the middle of the ball and recover your balance instantly." },
+      { n: "Wall Work — Control, Pass & Air Touches", d: "About 12 min", s: 720, tip: "Cushion the ball out of the air so your second touch is a simple pass." },
+      { n: "Dribbling Progression — Cone Weave", d: "6 runs, 60% → 80% → full speed", s: 0, tip: "Finish every run with a shot — dribbling should always end somewhere dangerous." },
+      { n: "Touch Ladder — Thigh, Chest, Half-Volley", d: "5 × 6 at each height", s: 0, tip: "Let the ball drop onto your foot — never stab at it." },
+      { n: "Small-Sided Play — Two-Touch Maximum", d: "20 min", s: 1200, tip: "The two-touch rule forces your first touch and your scanning to do the work." },
+      { n: "Cool-Down — Walk, Stretch & Note Your Scores", d: "4 min", s: 240, tip: "Write your test scores down somewhere safe — they are your Week 8 target." }
+    ]},
+    gymPro1: { title: "Strength & Muscle System — Week 1 Push", home: "gym", mins: 50, kcalMin: 6, steps: [
+      { n: "Warm-Up — Bike or Row + Shoulder Prep", d: "5 min", s: 300, tip: "Warm your shoulders well — today's pressing depends on them." },
+      { n: "Barbell Bench Press", d: "4 sets × 6 reps", s: 0, tip: "Leave two good reps in the tank — Week 1 is about honest starting weights." },
+      { n: "Incline Dumbbell Press", d: "3 sets × 10 reps", s: 0, tip: "Lower the dumbbells slowly into a deep, controlled stretch." },
+      { n: "Overhead Press", d: "3 sets × 8 reps", s: 0, tip: "Finish with your biceps by your ears and your ribs down." },
+      { n: "Lateral Raises", d: "3 sets × 15 reps", s: 0, tip: "Lead with your elbows and stop at shoulder height — swinging means too heavy." },
+      { n: "Rope Pushdowns", d: "3 sets × 12 reps", s: 0, tip: "Pin your elbows to your sides; only your forearms move." },
+      { n: "Cool-Down — Chest & Shoulder Stretch", d: "4 min", s: 240, tip: "Remember the rule: when every set tops out with clean form, add 2.5 kg next session." }
+    ]},
+    yogaPro1: { title: "Advanced Flow Series — Week 1", home: "yoga", mins: 30, kcalMin: 4, steps: [
+      { n: "Warm-Up — Breath & Gentle Mobility", d: "2 min", s: 120, tip: "Settle your breath first; the whole practice follows it." },
+      { n: "Sun Salutation A", d: "3 rounds · about 5 min", s: 300, tip: "One movement per breath — if the breath rushes, slow the flow down." },
+      { n: "Sun Salutation B", d: "2 rounds · about 5 min", s: 300, tip: "Check your chaturanga: elbows over wrists, body in one line." },
+      { n: "Warrior I → II → Reverse Warrior", d: "About 4 min", s: 240, tip: "Flow between the warriors without resetting your feet." },
+      { n: "Triangle — Both Sides", d: "2 min", s: 120, tip: "Lengthen both sides of your waist before you tilt." },
+      { n: "Chair Pose Holds", d: "5 breaths × 3", s: 90, tip: "Sit deeper only while your breath stays smooth." },
+      { n: "Tree → Warrior III Transitions", d: "3 per side · about 3 min", s: 180, tip: "Fix your eyes on one still point — balance starts with your gaze." },
+      { n: "Boat Pose", d: "3 × 30 sec", s: 90, tip: "Chest tall and shins parallel — bend your knees rather than rounding your back." },
+      { n: "Pigeon — Both Sides", d: "2 min per side", s: 240, tip: "Stay for the full two minutes; hips open slowly, not suddenly." },
+      { n: "Savasana", d: "3 min", s: 180, tip: "Let the practice land — scan from toes to crown and soften everything." }
+    ]},
+    dancePro1: { title: "Choreography Skills — Week 1", home: "dance", mins: 30, kcalMin: 8, steps: [
+      { n: "Warm-Up — Bounce & Loosen Up", d: "2 min", s: 120, tip: "Start with a simple bounce and shake out any stiffness." },
+      { n: "Find the Beat — 90 BPM", d: "3 min", s: 180, tip: "Just bounce on the downbeat — your body should lock to the beat without counting." },
+      { n: "Find the Beat — 105 & 120 BPM", d: "6 min", s: 360, tip: "Add a step-touch as the tempo rises; if you lose the beat, go back to the bounce." },
+      { n: "Weight Shifts & Rock Step", d: "4 × 8 counts", s: 0, tip: "Commit your weight fully to each foot — half-weight looks unsure." },
+      { n: "Body Roll Intro", d: "4 × 8 counts", s: 0, tip: "Start the roll from your chest, not your head — think wave, not nod." },
+      { n: "Your First 32 Counts — Build the Combo", d: "About 8 min", s: 480, tip: "Step-touch ×8, grapevine both ways, box step ×2, freestyle 8 — layer one piece at a time." },
+      { n: "Film & Fix", d: "4 runs of the combo", s: 0, tip: "Record once and pick ONE thing to fix — stiff arms or eyes on the floor are the usual suspects." },
+      { n: "Cool-Down — Slow Groove & Stretch", d: "3 min", s: 180, tip: "Dance the tempo down, then stretch calves, hips and back." }
+    ]},
+    cyclingPro1: { title: "Endurance Builder — Week 1, Ride 1", home: "cycling", mins: 60, kcalMin: 8, steps: [
+      { n: "Roll Out Easy", d: "10 min", s: 600, tip: "Start embarrassingly easy — the first ten minutes set up the whole ride." },
+      { n: "Zone 2 Endurance", d: "40 min", s: 2400, tip: "You should be able to speak in full sentences the whole time — boring is correct." },
+      { n: "Cadence Spin-Ups", d: "5 × 20 sec inside 5 min", s: 300, tip: "Spin up to your fastest smooth cadence, then settle back down — five times." },
+      { n: "Cool-Down & Record Your Ride", d: "5 min", s: 300, tip: "Finish with an easy spin and note your distance — Week 8 compares against today." }
+    ]},
+    runningPro1: { title: "5K → 10K — Week 1 Intervals", home: "running", mins: 40, kcalMin: 10, steps: [
+      { n: "Easy Warm-Up Run", d: "10 min", s: 600, tip: "Conversational pace — if you cannot talk, you are not warming up, you are racing." },
+      { n: "Intervals 1–2", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "Run them at the effort of your best 5K — fast, but never a sprint." },
+      { n: "Intervals 3–4", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "Stay relaxed in your shoulders even as your legs load up." },
+      { n: "Intervals 5–6", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "The last two should match the first two — even pacing is the skill." },
+      { n: "Easy Cool-Down Run", d: "10 min", s: 600, tip: "Jog it out slowly and finish feeling like you could do one more interval." },
+      { n: "Strides", d: "4 × 20 sec", s: 0, tip: "Tall, quick and relaxed — strides teach speed without strain." },
+      { n: "Stretch & Note Your 5K Time", d: "4 min", s: 240, tip: "Stretch calves, quads and hips, and write down your current 5K time — Week 8 re-tests it." }
+    ]},
+    cricketPro1: { title: "Complete Cricketer — Week 1 Audit", home: "cricket", mins: 40, kcalMin: 7, steps: [
+      { n: "Warm-Up — Jog & Throwing Build-Up", d: "4 min", s: 240, tip: "Build your throwing distance gradually — cold shoulders tear." },
+      { n: "Batting Audit — Front-Foot Shots", d: "10 throwdowns", s: 0, tip: "Score yourself honestly: balance and contact quality, not power." },
+      { n: "Batting Audit — Back-Foot Shots", d: "10 throwdowns", s: 0, tip: "Note which balls trouble you — that list drives Weeks 2 and 3." },
+      { n: "Bowling Audit — Target Overs", d: "4 overs at a length target", s: 0, tip: "Count how many land within a ball's width of the spot — that is your stock-ball score out of 24." },
+      { n: "Fielding — Pick-Up & Throw + Quick Single", d: "10 reps each side", s: 0, tip: "Time one quick single too — 22 yards, bat in hand — and record both numbers." },
+      { n: "Athletic Base Circuit", d: "3 rounds: squats, lunges, core", s: 0, tip: "Cricket fitness is repeat speed — move crisply and rest fully between rounds." },
+      { n: "Sprints", d: "6 × 20 m", s: 0, tip: "Full recovery between sprints; quality drops when you rush the rest." },
+      { n: "Cool-Down — Shoulder & Hip Stretch", d: "4 min", s: 240, tip: "Save your audit scores — Week 8 is measured against them." }
+    ]}
+  };
+
+  /* ---------- Workout player ---------- */
+  var cur = null, idx = 0, timerInt = null, remain = 0, timerRunning = false, finished = false;
+
+  function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } timerRunning = false; }
+
+  function startSession(id) {
+    cur = SESSIONS[id]; if (!cur) return;
+    idx = 0; stopTimer(); finished = false;
+    document.getElementById('pl-done').style.display = 'none';
+    document.getElementById('pl-main').style.display = 'block';
+    document.getElementById('pl-nav').style.display = 'flex';
+    show('player');
+    renderStep();
+  }
+  function renderStep() {
+    stopTimer();
+    var st = cur.steps[idx], total = cur.steps.length;
+    document.getElementById('pl-title').textContent = cur.title;
+    document.getElementById('pl-count').textContent = "Step " + (idx + 1) + " of " + total;
+    document.getElementById('pl-bar').style.width = Math.round((idx / total) * 100) + "%";
+    document.getElementById('pl-name').textContent = st.n;
+    document.getElementById('pl-detail').textContent = st.d;
+    document.getElementById('pl-tip').innerHTML = "<strong>Coach tip:</strong> " + st.tip;
+    var tEl = document.getElementById('pl-timer'), bEl = document.getElementById('pl-timer-btn');
+    if (st.s > 0) {
+      remain = st.s;
+      tEl.style.display = 'block'; bEl.style.display = 'block';
+      tEl.textContent = fmt(remain); bEl.textContent = "▶ Start timer";
+    } else { tEl.style.display = 'none'; bEl.style.display = 'none'; }
+    document.getElementById('pl-next').textContent = (idx < total - 1) ? ("Next up: " + cur.steps[idx + 1].n) : "Last step — finish strong!";
+    document.getElementById('pl-back').style.visibility = (idx === 0) ? 'hidden' : 'visible';
+    document.getElementById('pl-next-btn').textContent = (idx === total - 1) ? "Finish workout ✓" : "Next →";
+    window.scrollTo(0, 0);
+  }
+  function toggleTimer() {
+    var bEl = document.getElementById('pl-timer-btn');
+    if (timerRunning) { stopTimer(); bEl.textContent = "▶ Resume timer"; return; }
+    if (remain <= 0) remain = cur.steps[idx].s;
+    timerRunning = true; bEl.textContent = "⏸ Pause timer";
+    timerInt = setInterval(function () {
+      remain--;
+      document.getElementById('pl-timer').textContent = fmt(Math.max(remain, 0));
+      if (remain <= 0) {
+        stopTimer();
+        bEl.textContent = "✓ Time!";
+        if (navigator.vibrate) navigator.vibrate(200);
+        setTimeout(function () { if (idx < cur.steps.length - 1) stepMove(1); }, 900);
+      }
+    }, 1000);
+  }
+  function stepMove(dir) {
+    if (dir > 0 && idx === cur.steps.length - 1) { completeWorkout(); return; }
+    idx = Math.max(0, Math.min(cur.steps.length - 1, idx + dir));
+    renderStep();
+  }
+  function exitPlayer() { stopTimer(); show(cur ? cur.home : 'home'); }
+  function completeWorkout() {
+    stopTimer();
+    if (finished) return; finished = true;
+    var kcal = Math.round(cur.mins * cur.kcalMin);
+    var data = loadProgress();
+    data.logs.push({ d: dayStr(new Date()), t: cur.title, mins: cur.mins, kcal: kcal });
+    saveProgress(data);
+    document.getElementById('pl-bar').style.width = "100%";
+    document.getElementById('pl-main').style.display = 'none';
+    document.getElementById('pl-nav').style.display = 'none';
+    document.getElementById('pl-done').style.display = 'block';
+    document.getElementById('pl-summary').textContent = cur.title + " — " + cur.mins + " minutes logged. Estimated burn: about " + kcal + " kcal (rough estimate). It is saved in My Progress on this device.";
+    refreshHomeStats();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Progress tracking (localStorage only — nothing leaves the device) ---------- */
+  var PKEY = "fitapp_progress_v1";
+  function loadProgress() {
+    try { var d = JSON.parse(localStorage.getItem(PKEY)); if (d && d.logs) return d; } catch (e) {}
+    return { logs: [], goal: 150 };
+  }
+  function saveProgress(d) { try { localStorage.setItem(PKEY, JSON.stringify(d)); } catch (e) {} }
+  function dayStr(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function calcStreak(logs) {
+    var days = {}; logs.forEach(function (l) { days[l.d] = 1; });
+    var d = new Date(), streak = 0;
+    if (!days[dayStr(d)]) { d.setDate(d.getDate() - 1); if (!days[dayStr(d)]) return 0; }
+    while (days[dayStr(d)]) { streak++; d.setDate(d.getDate() - 1); }
+    return streak;
+  }
+  function weekMinutes(logs) {
+    var now = new Date(), back = (now.getDay() + 6) % 7, mon = new Date(now);
+    mon.setDate(now.getDate() - back); mon.setHours(0, 0, 0, 0);
+    var sum = 0;
+    logs.forEach(function (l) { var t = new Date(l.d + "T12:00:00"); if (t >= mon) sum += l.mins; });
+    return sum;
+  }
+  function renderProgress() {
+    var data = loadProgress(), logs = data.logs;
+    var totalMins = 0, totalKcal = 0;
+    logs.forEach(function (l) { totalMins += l.mins; totalKcal += l.kcal; });
+    document.getElementById('st-workouts').textContent = logs.length;
+    document.getElementById('st-streak').textContent = calcStreak(logs);
+    document.getElementById('st-minutes').textContent = totalMins;
+    document.getElementById('st-kcal').textContent = totalKcal;
+    var wk = weekMinutes(logs), pct = Math.min(100, Math.round((wk / data.goal) * 100));
+    var C = 2 * Math.PI * 52;
+    var fg = document.getElementById('ring-fg');
+    fg.style.strokeDasharray = C;
+    fg.style.strokeDashoffset = C - (C * pct / 100);
+    document.getElementById('ring-pct').textContent = pct + "%";
+    document.getElementById('wk-text').textContent = wk + " of " + data.goal + " minutes this week";
+    document.getElementById('goal-lab').textContent = data.goal + " min / week";
+    var rl = document.getElementById('recent-list');
+    if (!logs.length) { rl.innerHTML = "<p>No sessions logged yet — finish a guided workout and it will appear here.</p>"; return; }
+    var html = "", i, l;
+    for (i = logs.length - 1; i >= Math.max(0, logs.length - 5); i--) {
+      l = logs[i];
+      html += '<div class="recent-row"><span>' + l.t + '</span><span>' + l.mins + ' min · ' + l.d + '</span></div>';
+    }
+    rl.innerHTML = html;
+  }
+  function goalChange(delta) {
+    var data = loadProgress();
+    data.goal = Math.max(30, Math.min(600, data.goal + delta));
+    saveProgress(data); renderProgress();
+  }
+  function resetProgress() {
+    if (confirm("Delete all saved progress on this device?")) {
+      try { localStorage.removeItem(PKEY); } catch (e) {}
+      renderProgress(); refreshHomeStats();
+    }
+  }
+  function refreshHomeStats() {
+    var el = document.getElementById('home-progress-sub'); if (!el) return;
+    var data = loadProgress();
+    if (!data.logs.length) { el.textContent = "Workouts, streak & weekly goal — saved on this device"; return; }
+    var totalMins = 0; data.logs.forEach(function (l) { totalMins += l.mins; });
+    el.textContent = data.logs.length + " workouts · " + calcStreak(data.logs) + "-day streak · " + totalMins + " minutes total";
+  }
+  refreshHomeStats();
 </script>
 </body>
 </html>
