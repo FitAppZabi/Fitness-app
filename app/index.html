@@ -200,6 +200,11 @@
       <h3>Face Exercises</h3>
       <p>Gentle guided sessions for jaw, cheeks, eyes, forehead &amp; neck — free</p>
     </div>
+    <div class="card" style="margin-top:12px" onclick="show('hand')">
+      <div class="icon">🖐️</div>
+      <h3>Hand &amp; Finger Care</h3>
+      <p>Mobility &amp; recovery for hard-working hands — desk, gaming, gym &amp; cricket — free</p>
+    </div>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
@@ -927,6 +932,31 @@
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
+  <!-- HAND & FINGER CARE -->
+  <section class="view" id="view-hand">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🖐️ Hand &amp; Finger Care</h2>
+    <p class="sub">Short guided sessions for hand mobility and recovery — for desk workers, gamers, and anyone whose hands work hard gripping bars, bats, balls and keyboards. Gentle movements with a timer for every move. This is mobility and relaxation guidance, nothing medical: if you have pain, numbness or an injury, see a doctor or physiotherapist instead.</p>
+
+    <div class="item"><h4>Hand Mobility &amp; Recovery <span class="badge free">FREE</span></h4>
+      <p>The full routine: finger massage for both hands, wrist circles in both directions, spreads, fist-and-release, thumb mobility and a gentle finger stretch.</p>
+      <button class="btn-play pro-play" onclick="startSession('handMobility')">▶ Play Hand Mobility &amp; Recovery</button>
+      <div class="meta">ABOUT 10 MIN · 8 MOVES, ALL TIMED · FREE</div></div>
+
+    <div class="item"><h4>Desk Worker Hand Reset <span class="badge free">FREE</span></h4>
+      <p>A seven-minute break for typing hands: shake-out, wrist circles, prayer stretches and finger work to undo hours at the keyboard.</p>
+      <button class="btn-play pro-play" onclick="startSession('handDesk')">▶ Play Desk Worker Hand Reset</button>
+      <div class="meta">ABOUT 7 MIN · 6 MOVES, ALL TIMED · FREE</div></div>
+
+    <div class="item"><h4>Grip Recovery — Gym &amp; Cricket <span class="badge free">FREE</span></h4>
+      <p>For after lifting, batting or bowling: full-range fist work, finger extensions, thumb mobility and forearm stretches for both sides of the grip.</p>
+      <button class="btn-play pro-play" onclick="startSession('handGrip')">▶ Play Grip Recovery</button>
+      <div class="meta">ABOUT 8 MIN · 7 MOVES, ALL TIMED · FREE</div></div>
+
+    <p class="fineprint">Keep every movement gentle and inside a comfortable range — mobility work should never hurt. A little moisturizer can help a massage glide more smoothly; that is the whole skincare secret here.</p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
   <!-- PRO / PAYWALL -->
   <section class="view" id="view-pro">
     <button class="back" onclick="show('home')">← All sections</button>
@@ -1392,6 +1422,33 @@
       { n: "Standing Forward Fold", d: "1 min", s: 60, tip: "Hinge from the hips with soft knees and let your head hang heavy. Sway gently side to side." },
       { n: "Deep Squat Hold", d: "45 sec", s: 45, tip: "Heels down if you can — hold a door frame for help. Chest up, elbows pressing your knees gently out." },
       { n: "Chest Opener & Deep Breathing", d: "1 min", s: 60, tip: "Clasp your hands behind your back, open your chest and take five slow, deep breaths." }
+    ]},
+    handMobility: { title: "Hand Mobility & Recovery", home: "hand", mins: 10, kcalMin: 1, steps: [
+      { n: "Finger Massage — Right Hand", d: "30 sec", s: 30, tip: "Use the other hand's thumb to make small, slow circles over the back of the hand and along each finger. A little moisturizer helps the massage glide — plain guidance, any kind you already own." },
+      { n: "Finger Massage — Left Hand", d: "30 sec", s: 30, tip: "Same slow circles on this side. Keep the pressure comfortable — you are easing tension out, not pushing it around." },
+      { n: "Wrist Circles — Inward", d: "30 sec per hand", s: 60, tip: "Slow, full circles with the wrist. Smooth and controlled — you are oiling the joint, not winning a race." },
+      { n: "Wrist Circles — Outward", d: "30 sec per hand", s: 60, tip: "Reverse the direction. If one spot feels stiff, slow down there and let it loosen gradually." },
+      { n: "Finger Spreads", d: "40 sec", s: 40, tip: "Spread all five fingers as wide as they go, hold 3 seconds, relax. Repeat — feel the small muscles between the fingers wake up." },
+      { n: "Fist & Release", d: "40 sec", s: 40, tip: "Squeeze a firm fist for 3 seconds, then open your hand completely flat. Blood flow is the point — pump it, don't strain it." },
+      { n: "Thumb Circles & Opposition", d: "40 sec", s: 40, tip: "Circle each thumb slowly both ways, then touch the thumb to each fingertip in turn, pressing lightly at each meeting." },
+      { n: "Finger Stretch — Gentle Pull-Back", d: "30 sec per hand", s: 60, tip: "With fingers pointing down, press the fingertips gently against the other palm to stretch the fingers and wrist flexors. Gentle tension only — never force a joint backward." }
+    ]},
+    handDesk: { title: "Desk Worker Hand Reset", home: "hand", mins: 7, kcalMin: 1, steps: [
+      { n: "Shake-Out & Finger Wiggles", d: "30 sec", s: 30, tip: "Shake both hands loosely like you are flicking off water, then wiggle every finger. Reset complete — now we stretch." },
+      { n: "Wrist Circles — Both Directions", d: "30 sec each way", s: 60, tip: "Big, slow circles. Typing holds your wrists still for hours; this gives them their full range back." },
+      { n: "Prayer Stretch", d: "30 sec", s: 30, tip: "Palms together in front of your chest, fingers up. Lower your hands slowly until you feel the stretch along the inner wrists and forearms." },
+      { n: "Reverse Prayer — Wrist Extensor Stretch", d: "30 sec", s: 30, tip: "Backs of the hands together, fingers pointing down. Ease in gently — this stretches the top of the forearms, where mouse and keyboard tension lives." },
+      { n: "Finger Spreads & Table Taps", d: "40 sec", s: 40, tip: "Spread wide and hold, then tap each fingertip down in sequence like playing a piano — thumb to little finger and back." },
+      { n: "Fist & Release Pumps", d: "30 sec", s: 30, tip: "Ten firm fist squeezes with full, flat opens between. Shake your hands out to finish." }
+    ]},
+    handGrip: { title: "Grip Recovery — Gym & Cricket", home: "hand", mins: 8, kcalMin: 1, steps: [
+      { n: "Warm-Up — Wrist Circles", d: "30 sec each way", s: 60, tip: "After gripping bars, bats and balls, your forearms have earned this. Slow circles, both directions, both wrists." },
+      { n: "Fist & Release — Full Range", d: "40 sec", s: 40, tip: "Squeeze hard for 3 seconds, then open wider than feels natural. Grip strength recovers through full-range movement, not just rest." },
+      { n: "Finger Extensions — Spread & Hold", d: "40 sec", s: 40, tip: "Spread your fingers as wide as possible against the air and hold 5 seconds. This balances all the closing work your hands did in training." },
+      { n: "Thumb Mobility — Circles & Sweeps", d: "40 sec", s: 40, tip: "Slow thumb circles both ways, then sweep the thumb across your palm to the base of the little finger and back." },
+      { n: "Forearm Flexor Stretch", d: "30 sec per side", s: 60, tip: "Arm straight out, palm up; use the other hand to draw the fingers gently down and back. You will feel this along the inner forearm — the grip engine." },
+      { n: "Forearm Extensor Stretch", d: "30 sec per side", s: 60, tip: "Same arm, palm down; gently press the back of the hand toward you. Ease in — the top of the forearm is delicate." },
+      { n: "Finger-by-Finger Gentle Stretch", d: "40 sec", s: 40, tip: "One at a time, gently straighten and extend each finger with the other hand. Light tension, 5 seconds each — recovery, not a contest." }
     ]}
   };
 
