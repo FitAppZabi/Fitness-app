@@ -65,6 +65,9 @@
   .fineprint { text-align:center; font-size:11.5px; color:#7d927f; margin-top:10px; line-height:1.5; }
   .credit { text-align:center; font-size:12px; color:#7fb08f; margin-top:18px; letter-spacing:.4px; }
   .credit strong { color:#c4d8cc; }
+  .media { border-radius:16px; overflow:hidden; margin:0 0 14px; border:1px solid #22392d; background:#0d1512; }
+  .media video, .media img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  .media.in-item { margin:-13px -14px 12px; border:none; border-bottom:1px solid #facc1544; border-radius:13px 13px 0 0; }
   nav { position:fixed; bottom:0; left:0; right:0; background:#0d1512; border-top:1px solid #22392d; display:flex; }
   nav button { flex:1; background:none; border:none; color:#9fc3ae; font-size:11px; padding:10px 0 14px; cursor:pointer; }
   nav button.active { color:#4ade80; }
@@ -81,6 +84,7 @@
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
     <div class="grid">
       <div class="card hero" onclick="show('football')">
         <div class="icon">⚽</div>
@@ -99,7 +103,7 @@
       <h3>FitApp PRO — from $0.49</h3>
       <p>Full Pro programs in all 7 sports: the 8-Week Elite Football System, 12-Week Gym Strength & Muscle, 5K→10K, endurance cycling, advanced yoga, choreography & complete cricket. Try it with a 1-day pass for $0.49, go monthly at $5, or yearly at $50 — best value. Tap to see everything inside.</p>
     </div>
-    <p class="credit">FitApp — <strong>by Zabi</strong></p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
   <!-- FOOTBALL -->
@@ -107,6 +111,7 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">⚽ Football Training</h2>
     <p class="sub">Start with these core drills. Train 4–5 days a week, rest at least 1 full day.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
 
     <div class="item"><h4>Cone Dribbling — Close Control</h4>
       <p>Set 6 cones in a line, 1 metre apart. Dribble through using both feet, only the inside and outside of the foot. Turn at the end and come back faster.</p>
@@ -134,7 +139,7 @@
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 Elite Football System <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player juggling and controlling the ball"><source src="https://videos.pexels.com/video-files/6078265/6078265-sd_960_540_25fps.mp4" type="video/mp4"></video></div><h4>🏆 Elite Football System <span class="badge">PRO</span></h4>
       <p>Our deepest program: 8 weeks, 5 sessions a week, built like a pro academy block. Every week has one clear mission, exact sessions and a test at the end so you can measure the jump.</p>
       <p><strong>Full map:</strong> Week 1 Foundation & Ball Mastery · Week 2 Explosive Speed · Week 3 Agility & Change of Direction · Week 4 First Touch & Passing Under Pressure · Week 5 Finishing School · Week 6 Match Engine · Week 7 Strength & Power · Week 8 Match Week & Peak.</p>
       <p><strong>Outcomes:</strong> faster first step, clean first touch with both feet, more first-time finishes on target, and the engine to still be sprinting in the 90th minute.</p>
@@ -183,13 +188,14 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🏋️ Gym</h2>
     <p class="sub">Simple starter split. Add weight only when your form is perfect.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Man lifting a heavy barbell in the gym"><source src="https://videos.pexels.com/video-files/5319089/5319089-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
     <div class="item"><h4>Day 1 — Push</h4><p>Push-ups or bench press, shoulder press, triceps dips. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 2 — Pull</h4><p>Rows, pull-ups or lat pulldown, biceps curls. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 3 — Legs & Core</h4><p>Squats, lunges, Romanian deadlift, plank 3 × 45 seconds.</p><div class="meta">50 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 12-Week Strength & Muscle System <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Man holding a loaded barbell in the gym" loading="lazy" decoding="async"></div><h4>🏆 12-Week Strength & Muscle System <span class="badge">PRO</span></h4>
       <p>A proper progressive program — Push / Pull / Legs twice a week (or a 4-day version), with the exact sets, reps and the rule for when to add weight. No guessing, no random workouts.</p>
       <p><strong>Full map:</strong> Weeks 1–4 Foundation Strength (technique + base loads) · Weeks 5–8 Hypertrophy Block (volume & muscle) · Weeks 9–12 Strength Peak (heavy work + test week).</p>
       <p><strong>Outcomes:</strong> measurable jumps on bench, squat and deadlift, visible muscle gain, and a repeatable system you can run again heavier.</p>
@@ -225,12 +231,13 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🧘 Yoga</h2>
     <p class="sub">A gentle 15-minute morning flow. Breathe slowly through the nose.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Woman doing a morning yoga and stretching flow outdoors"><source src="https://videos.pexels.com/video-files/4112417/4112417-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
     <div class="item"><h4>Morning Flow</h4><p>Child's pose → cat-cow ×6 → downward dog → warrior I & II each side → seated forward fold. Hold each pose 5 slow breaths.</p><div class="meta">BEGINNER · 15 MIN</div></div>
     <div class="item"><h4>Flexibility for Athletes</h4><p>Pigeon pose, hamstring stretch, hip openers and spinal twist — 1 minute each side. Ideal after football or running.</p><div class="meta">ALL LEVELS · 12 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 Advanced Flow Series <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Women practising yoga warrior poses in a class" loading="lazy" decoding="async"></div><h4>🏆 Advanced Flow Series <span class="badge">PRO</span></h4>
       <p>Six weeks from strong basics to a full 60-minute advanced practice — power vinyasa, arm balances, backbends and safe inversion progressions, sequenced step by step.</p>
       <p><strong>Full map:</strong> Week 1 Power Vinyasa Foundations · Week 2 Strength Flows & Arm-Balance Prep · Week 3 Deep Hips & Backbend Progression · Week 4 Inversions, Safely · Week 5 The 60-Minute Peak Flow · Week 6 Integration, Breathwork & Mastery.</p>
       <p><strong>Outcomes:</strong> a confident crow pose, real progress toward headstand, open hips and shoulders, and one complete advanced flow you own.</p>
@@ -264,12 +271,13 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">💃 Dance Fitness</h2>
     <p class="sub">Cardio that doesn't feel like cardio.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5149600/pexels-photo-5149600.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Dancer practising ballet choreography in a studio"><source src="https://videos.pexels.com/video-files/5144829/5144829-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
     <div class="item"><h4>20-Minute Dance Cardio</h4><p>Pick 5 favourite upbeat songs. Dance full energy, big arm movements, keep moving between songs. Take 30-second breathers only when needed.</p><div class="meta">ALL LEVELS · 20 MIN</div></div>
     <div class="item"><h4>Beginner Steps Practice</h4><p>Learn one basic step pattern (side-step, grapevine, box step) at slow tempo for 2 minutes, then at full tempo for 3 minutes. Repeat with a new step.</p><div class="meta">BEGINNER · 15 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 Choreography Skills Program <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/5149600/pexels-photo-5149600.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ballerina practising choreography in a spacious studio" loading="lazy" decoding="async"></div><h4>🏆 Choreography Skills Program <span class="badge">PRO</span></h4>
       <p>Stop just following along — learn to actually dance. Six weeks of musicality, footwork, isolations and style training that end with you performing a full routine.</p>
       <p><strong>Full map:</strong> Week 1 Groove & Musicality Foundations · Week 2 Footwork Speed & Patterns · Week 3 Isolations, Waves & Body Control · Week 4 Turns & Transitions · Week 5 Style Labs (Hip-Hop · Latin · Bollywood) · Week 6 Full Routine Build & Performance Polish.</p>
       <p><strong>Outcomes:</strong> pick up new combos in minutes instead of days, move on the beat without thinking, and perform a complete 2-minute routine with confidence.</p>
@@ -304,12 +312,13 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🚴 Cycling</h2>
     <p class="sub">Build endurance week by week.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Cyclist riding fast on a forest road"><source src="https://videos.pexels.com/video-files/5789979/5789979-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
     <div class="item"><h4>Starter Ride</h4><p>Easy pace, flat route, 30 minutes. You should be able to talk while riding. Add 5 minutes each week.</p><div class="meta">BEGINNER · 30 MIN</div></div>
     <div class="item"><h4>Interval Ride</h4><p>Warm up 10 min → 1 min fast / 2 min easy × 6 → cool down 10 min.</p><div class="meta">INTERMEDIATE · 40 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 Endurance Builder <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Two cyclists racing on an open road through a forest" loading="lazy" decoding="async"></div><h4>🏆 Endurance Builder <span class="badge">PRO</span></h4>
       <p>Eight structured weeks that take you from casual rides to a genuine endurance engine — zone-based training, threshold work and climbing strength, with a test at the end.</p>
       <p><strong>Full map:</strong> Week 1 Zones & Base Setup · Weeks 2–4 Aerobic Base Build (long ride grows to 2 hours) · Weeks 5–6 Threshold & Hill Power · Week 7 Over-Unders & Ride Skills · Week 8 Test Week.</p>
       <p><strong>Outcomes:</strong> ride 3 hours comfortably, climb without blowing up, and hold a higher pace for longer — measured by the Week 8 test.</p>
@@ -345,12 +354,13 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🏃 Running</h2>
     <p class="sub">From first run to 5K.</p>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Athlete running on an outdoor track"><source src="https://videos.pexels.com/video-files/8533454/8533454-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
     <div class="item"><h4>Week 1 — Run/Walk</h4><p>Run 1 minute, walk 2 minutes, repeat × 8. Three sessions this week, never on back-to-back days.</p><div class="meta">BEGINNER · 24 MIN</div></div>
     <div class="item"><h4>Tempo Run</h4><p>10 min easy → 10 min at a comfortably hard pace → 5 min easy. Once a week.</p><div class="meta">INTERMEDIATE · 25 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 5K → 10K Progression <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Runner jogging on a tree-lined path at sunrise" loading="lazy" decoding="async"></div><h4>🏆 5K → 10K Progression <span class="badge">PRO</span></h4>
       <p>Already running 5K? This 8-week plan doubles your distance the smart way — structured intervals, tempo work and a long-run build, finishing with a 10K test.</p>
       <p><strong>Full map:</strong> Week 1 Base + Intervals Intro · Weeks 2–3 Build (volume up, strides added) · Week 4 Cutback & Speed · Weeks 5–6 Tempo & Threshold · Week 7 Peak Week (75-min long run) · Week 8 Taper & 10K Test.</p>
       <p><strong>Outcomes:</strong> a confident 10K finish, a faster 5K along the way, and the training structure to aim at a half marathon next.</p>
@@ -386,13 +396,14 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🏏 Cricket</h2>
     <p class="sub">Fitness and drills for batsmen, bowlers and fielders.</p>
+    <div class="media"><img src="https://images.pexels.com/photos/30671897/pexels-photo-30671897.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cricket batsman facing the bowler during an outdoor match" loading="lazy" decoding="async"></div>
     <div class="item"><h4>Fielding Agility</h4><p>Short sprints to a cone, pick up a ball, throw at a target. 10 reps, rest 30 seconds between reps.</p><div class="meta">ALL LEVELS · 15 MIN</div></div>
     <div class="item"><h4>Bowler's Run-Up Rhythm</h4><p>Mark your run-up. Bowl 6-ball overs at 80% pace focusing on a smooth, repeatable action. 4 overs total.</p><div class="meta">INTERMEDIATE · 20 MIN</div></div>
     <div class="item"><h4>Batting Footwork</h4><p>Shadow batting: front-foot drive and back-foot defence steps, 20 reps each, checking balance after every step.</p><div class="meta">BEGINNER · 10 MIN</div></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><h4>🏆 Complete Cricketer Program <span class="badge">PRO</span></h4>
+    <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/28697945/pexels-photo-28697945.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cricket batsman swinging the bat in an outdoor match" loading="lazy" decoding="async"></div><h4>🏆 Complete Cricketer Program <span class="badge">PRO</span></h4>
       <p>Eight weeks covering the whole game: batting against pace and spin, a stock ball you can land on a coin, elite fielding and the fitness to perform in the last over like the first.</p>
       <p><strong>Full map:</strong> Week 1 Athletic Base & Skills Audit · Week 2 Batting vs Pace · Week 3 Batting vs Spin · Week 4 Stock-Ball Consistency · Week 5 Variations, Death Bowling & Powerplay Batting · Week 6 Elite Fielding · Week 7 Match Fitness · Week 8 Match Simulation & Test Week.</p>
       <p><strong>Outcomes:</strong> a repeatable stock ball, a scoring option against every bowling type, faster running between wickets, and fielding that saves runs every match.</p>
@@ -466,7 +477,7 @@
     </div>
 
     <p class="fineprint">Prices at Google Play launch: 1-Day Pass $0.49 · Monthly $5/month · Yearly $50/year. Subscriptions cancel anytime in Google Play. Free content stays free forever.</p>
-    <p class="credit">FitApp — <strong>by Zabi</strong></p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 </main>
 
