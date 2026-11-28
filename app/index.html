@@ -185,6 +185,21 @@
       <h3>Diet &amp; Fuel</h3>
       <p>Full-day meal plans &amp; a calorie calculator — free for everyone</p>
     </div>
+    <div class="card" style="margin-top:12px" onclick="show('homeworkouts')">
+      <div class="icon">🏠</div>
+      <h3>Home Workouts</h3>
+      <p>No-equipment bodyweight routines in the guided player — 2 free, more in Pro</p>
+    </div>
+    <div class="card" style="margin-top:12px" onclick="show('stretching')">
+      <div class="icon">🤸</div>
+      <h3>Stretching &amp; Cool-Down</h3>
+      <p>Guided cool-downs for every section, with hold timers — stretch like a pro</p>
+    </div>
+    <div class="card" style="margin-top:12px" onclick="show('face')">
+      <div class="icon">🪞</div>
+      <h3>Face Exercises</h3>
+      <p>Gentle guided sessions for jaw, cheeks, eyes, forehead &amp; neck — free</p>
+    </div>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
@@ -786,6 +801,132 @@
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
+  <!-- HOME WORKOUTS -->
+  <section class="view" id="view-homeworkouts">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🏠 Home Workouts</h2>
+    <p class="sub">Complete bodyweight routines — no equipment, no gym, just you and a little floor space. Every routine runs in the guided player with steps, coach tips and timers.</p>
+
+    <div class="item"><h4>Full-Body No Equipment <span class="badge free">FREE</span></h4>
+      <p>Squats, push-ups, lunges, bridge, climbers and plank — the whole body in one session.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwFull')">▶ Play Full-Body No Equipment</button>
+      <div class="meta">ABOUT 28 MIN · ALL LEVELS · FREE</div></div>
+
+    <div class="item"><h4>Morning Mobility <span class="badge free">FREE</span></h4>
+      <p>A gentle wake-up flow for neck, spine, hips and shoulders — perfect first thing or on rest days.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwMobility')">▶ Play Morning Mobility</button>
+      <div class="meta">ABOUT 12 MIN · GENTLE · FREE</div></div>
+
+    <div class="pro-divider"><span>⭐ PRO ROUTINES — FREE PREVIEWS</span></div>
+
+    <div class="item"><h4>Core at Home <span class="badge">PRO</span></h4>
+      <p><strong>Full routine:</strong> Dead Bug 3×8 per side · Bicycle Crunches 3×40 sec · Leg Raises 3×12 · Forearm Plank 3×45 sec · Side Plank 3×30 sec per side · Russian Twist 3×16 · Hollow Hold 3×30 sec.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwCorePrev')">▶ Play Free Preview</button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;padding:10px" onclick="show('pro')">See FitApp Pro →</button>
+      <div class="meta">FULL ROUTINE IN PRO · FREE PREVIEW ABOVE</div></div>
+
+    <div class="item"><h4>HIIT at Home <span class="badge">PRO</span></h4>
+      <p><strong>Full routine:</strong> 4 rounds of 40 sec work / 20 sec rest — Burpees · High Knees · Squat Jumps · Mountain Climbers · Skater Jumps · Push-Up Shoulder Taps. About 24 minutes, maximum sweat, zero kit.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwHiitPrev')">▶ Play Free Preview</button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;padding:10px" onclick="show('pro')">See FitApp Pro →</button>
+      <div class="meta">FULL ROUTINE IN PRO · FREE PREVIEW ABOVE</div></div>
+
+    <div class="item"><h4>Legs at Home <span class="badge">PRO</span></h4>
+      <p><strong>Full routine:</strong> Squats 4×15 · Walking Lunges 3×12 per leg · Glute Bridge 3×15 · Wall Sit 3×45 sec · Calf Raises 3×20 · Sumo Squats 3×12 · Single-Leg Balance Reach 3×8 per side.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwLegsPrev')">▶ Play Free Preview</button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;padding:10px" onclick="show('pro')">See FitApp Pro →</button>
+      <div class="meta">FULL ROUTINE IN PRO · FREE PREVIEW ABOVE</div></div>
+
+    <div class="item"><h4>Upper-Body Push at Home <span class="badge">PRO</span></h4>
+      <p><strong>Full routine:</strong> Push-Ups 4×12 · Pike Push-Ups 3×8 · Diamond Push-Ups 3×8 · Chair Tricep Dips 3×12 · Shoulder Taps 3×16 · Inchworm to Push-Up 3×6.</p>
+      <button class="btn-play pro-play" onclick="startSession('hwUpperPrev')">▶ Play Free Preview</button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;padding:10px" onclick="show('pro')">See FitApp Pro →</button>
+      <div class="meta">FULL ROUTINE IN PRO · FREE PREVIEW ABOVE</div></div>
+
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
+  <!-- STRETCHING & COOL-DOWN -->
+  <section class="view" id="view-stretching">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🤸 Stretching &amp; Cool-Down</h2>
+    <p class="sub">Post-workout stretching done properly — guided sequences with a hold timer for every stretch, matched to the training you just did.</p>
+
+    <div class="item"><h4>⚠️ Stretch safely — the three rules</h4>
+      <p><strong>1.</strong> Stretch to a feeling of tension, never pain. <strong>2.</strong> No bouncing — ease in, hold, breathe out as you settle deeper. <strong>3.</strong> Warm muscles stretch best: do these right after training, or after a short walk on rest days.</p>
+      <div class="meta">APPLIES TO EVERY ROUTINE BELOW</div></div>
+
+    <div class="item"><h4>General Full-Body Stretch <span class="badge free">FREE</span></h4>
+      <p>Neck, shoulders, chest, hamstrings, quads, hip flexors and glutes — the complete head-to-toe reset for any day.</p>
+      <button class="btn-play pro-play" onclick="startSession('stGeneral')">▶ Play General Full-Body Stretch</button>
+      <div class="meta">ABOUT 10 MIN · 8 STRETCHES WITH HOLD TIMERS · FREE</div></div>
+
+    <div class="item"><h4>Football Cool-Down Stretch <span class="badge free">FREE</span></h4>
+      <p>The cool-down partner to Football Training: calves, quads, hamstrings, hip flexors, glutes and adductors — the muscles football loads hardest.</p>
+      <button class="btn-play pro-play" onclick="startSession('stFootball')">▶ Play Football Cool-Down Stretch</button>
+      <div class="meta">ABOUT 9 MIN · AFTER ANY FOOTBALL SESSION · FREE</div></div>
+
+    <div class="item"><h4>Morning Mobility <span class="badge free">FREE</span></h4>
+      <p>The same gentle wake-up flow as in Home Workouts — neck, spine, hips and shoulders to start the day loose.</p>
+      <button class="btn-play pro-play" onclick="startSession('stMobility')">▶ Play Morning Mobility</button>
+      <div class="meta">ABOUT 12 MIN · GENTLE · FREE</div></div>
+
+    <div class="pro-divider"><span>⭐ PRO COOL-DOWNS</span></div>
+
+    <div class="item locked" onclick="show('pro')"><h4>🔒 Gym / Full-Body Stretch</h4>
+      <p><strong>The sequence:</strong> Chest doorway stretch 2×30 sec · Cross-body shoulder 2×30 sec per side · Overhead triceps stretch 2×30 sec per side · Standing forward fold 2×45 sec · Standing quad stretch 2×30 sec per side · Pigeon pose 2×60 sec per side · Seated spinal twist 2×30 sec per side · 90/90 hip switches ×8.</p>
+      <div class="meta">GUIDED VERSION WITH TIMERS IN PRO · TAP TO UNLOCK</div></div>
+
+    <div class="item locked" onclick="show('pro')"><h4>🔒 Runner's Stretch</h4>
+      <p><strong>The sequence:</strong> Calf wall stretch 2×30 sec per side · Bent-knee soleus stretch 2×30 sec per side · Standing quad stretch 2×30 sec per side · Hamstring fold 2×45 sec · Hip flexor lunge stretch 2×30 sec per side · Figure-4 glute stretch 2×40 sec per side · IT-band side lean 2×30 sec per side.</p>
+      <div class="meta">GUIDED VERSION WITH TIMERS IN PRO · TAP TO UNLOCK</div></div>
+
+    <div class="item locked" onclick="show('pro')"><h4>🔒 Cyclist Stretch</h4>
+      <p><strong>The sequence:</strong> Chest opener 2×40 sec · Neck side stretch 2×30 sec per side · Forearm flexor stretch 2×30 sec per side · Standing quad stretch 2×30 sec per side · Hip flexor lunge stretch 2×40 sec per side · Figure-4 glute stretch 2×40 sec per side · Cat-cow ×8 · Child's pose 60 sec.</p>
+      <div class="meta">GUIDED VERSION WITH TIMERS IN PRO · TAP TO UNLOCK</div></div>
+
+    <div class="item locked" onclick="show('pro')"><h4>🔒 Cricket Stretch</h4>
+      <p><strong>The sequence:</strong> Cross-body shoulder 2×30 sec per side · Sleeper stretch for the throwing arm 2×30 sec per side · Chest opener 2×40 sec · Forearm stretch 2×30 sec per side · Hamstring fold 2×45 sec · Standing quad stretch 2×30 sec per side · Hip flexor lunge stretch 2×30 sec per side · Seated spinal twist 2×30 sec per side.</p>
+      <div class="meta">GUIDED VERSION WITH TIMERS IN PRO · TAP TO UNLOCK</div></div>
+
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
+  <!-- FACE EXERCISES -->
+  <section class="view" id="view-face">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🪞 Face Exercises</h2>
+    <p class="sub">Gentle guided exercises for the muscles of your jaw, cheeks, eyes, forehead and neck — for relaxation, posture and everyday muscle tone. General wellness guidance only: no miracles promised, just a few calm minutes for the face you train least. Use clean hands, keep every movement gentle, and stop if anything hurts.</p>
+
+    <div class="item"><h4>Jawline &amp; Chin <span class="badge free">FREE</span></h4>
+      <p>Chin lifts, kiss-the-ceiling reaches, gentle jaw release and light resistance work for the jaw and under-chin area.</p>
+      <button class="btn-play pro-play" onclick="startSession('faceJaw')">▶ Play Jawline &amp; Chin</button>
+      <div class="meta">ABOUT 8 MIN · 6 EXERCISES · FREE</div></div>
+
+    <div class="item"><h4>Cheeks &amp; Smile Lines <span class="badge free">FREE</span></h4>
+      <p>Cheek puffs, smile smoothers, fish-face holds and cheek lifts — a light workout for the middle of the face.</p>
+      <button class="btn-play pro-play" onclick="startSession('faceCheeks')">▶ Play Cheeks &amp; Smile Lines</button>
+      <div class="meta">ABOUT 8 MIN · 6 EXERCISES · FREE</div></div>
+
+    <div class="item"><h4>Forehead &amp; Eyes <span class="badge free">FREE</span></h4>
+      <p>Brow smoothers, surprise-eye holds, gentle resistance presses and eye movements — kind to screen-tired eyes.</p>
+      <button class="btn-play pro-play" onclick="startSession('faceForehead')">▶ Play Forehead &amp; Eyes</button>
+      <div class="meta">ABOUT 8 MIN · 6 EXERCISES · FREE</div></div>
+
+    <div class="item"><h4>Neck &amp; Posture <span class="badge free">FREE</span></h4>
+      <p>Chin tucks, neck tilts, shoulder rolls and a wall posture reset — the antidote to phone neck.</p>
+      <button class="btn-play pro-play" onclick="startSession('faceNeck')">▶ Play Neck &amp; Posture</button>
+      <div class="meta">ABOUT 10 MIN · 6 EXERCISES · FREE</div></div>
+
+    <div class="item"><h4>Full Face Routine <span class="badge free">FREE</span></h4>
+      <p>All four areas in one flowing session — jaw, cheeks, forehead, eyes and neck. The complete routine, about 15 minutes.</p>
+      <button class="btn-play pro-play" onclick="startSession('faceFull')">▶ Play Full Face Routine</button>
+      <div class="meta">ABOUT 15 MIN · 9 EXERCISES · FREE</div></div>
+
+    <p class="fineprint">Face exercises are general wellness and relaxation guidance. They are not medical treatment and results vary from person to person — consistency and gentleness matter more than force. If you have jaw (TMJ), neck or skin problems, check with a doctor or dentist before starting.</p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
   <!-- PRO / PAYWALL -->
   <section class="view" id="view-pro">
     <button class="back" onclick="show('home')">← All sections</button>
@@ -814,6 +955,7 @@
     <div class="benefit"><span class="tick">✓</span><p><strong>Cycling Endurance Builder</strong> — zone-based training, threshold work and climbing power over 8 weeks.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Advanced Yoga Flow Series</strong> — power vinyasa, arm balances, backbends and safe inversions across 6 weeks.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Complete Cricketer Program</strong> — batting vs pace & spin, stock-ball consistency, variations, elite fielding and match fitness.</p></div>
+    <div class="benefit"><span class="tick">✓</span><p><strong>Home Workout Pro Routines</strong> — Core, HIIT, Legs &amp; Upper-Body Push programs with free previews, plus guided Pro cool-down stretches for gym, running, cycling and cricket. No equipment needed.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>196 Pro sessions, fully written out</strong> — every week of every program, day by day: exact sessions, sets, reps and progressions, plus benchmark scorecards and progression rules. No filler, no guessing what to do today.</p></div>
 
     <div class="item"><h4>🧰 Pro Extra — Recovery &amp; Fuel Basics Guide <span class="badge">PRO</span></h4>
@@ -1129,6 +1271,127 @@
       { n: "Athletic Base Circuit", d: "3 rounds: squats, lunges, core", s: 0, tip: "Cricket fitness is repeat speed — move crisply and rest fully between rounds." , v: "https://assets.mixkit.co/videos/5048/5048-720.mp4", p: "https://assets.mixkit.co/videos/5048/5048-thumb-360-0.jpg" },
       { n: "Sprints", d: "6 × 20 m", s: 0, tip: "Full recovery between sprints; quality drops when you rush the rest." , v: "https://assets.mixkit.co/videos/32796/32796-720.mp4", p: "https://assets.mixkit.co/videos/32796/32796-thumb-360-0.jpg" },
       { n: "Cool-Down — Shoulder & Hip Stretch", d: "4 min", s: 240, tip: "Save your audit scores — Week 8 is measured against them." , v: "https://assets.mixkit.co/videos/21267/21267-720.mp4", p: "https://assets.mixkit.co/videos/21267/21267-thumb-360-0.jpg" }
+    ]},
+    hwFull: { title: "Full-Body No Equipment", home: "homeworkouts", mins: 28, kcalMin: 8, steps: [
+      { n: "Warm-Up — March, Arm Swings & Hip Circles", d: "2 min", s: 120, tip: "Start gentle and build — you should feel warm, not tired, when this ends." },
+      { n: "Jumping Jacks", d: "45 sec", s: 45, tip: "Land soft and quiet on the balls of your feet; step side to side instead if jumping bothers your knees." },
+      { n: "Bodyweight Squats", d: "15 reps", s: 0, tip: "Hips back and down, chest tall, knees tracking over your toes. Push the floor away to stand.", v: "https://assets.mixkit.co/videos/21273/21273-720.mp4", p: "https://assets.mixkit.co/videos/21273/21273-thumb-360-0.jpg" },
+      { n: "Push-Ups", d: "10 reps", s: 0, tip: "Body in one straight line from head to heels. Drop to your knees if your hips start to sag.", v: "https://assets.mixkit.co/videos/42898/42898-720.mp4", p: "https://assets.mixkit.co/videos/42898/42898-thumb-360-0.jpg" },
+      { n: "Alternating Reverse Lunges", d: "10 reps per leg", s: 0, tip: "Step back into a long lunge, torso tall, then push through the front heel to stand.", v: "https://assets.mixkit.co/videos/52112/52112-720.mp4", p: "https://assets.mixkit.co/videos/52112/52112-thumb-360-0.jpg" },
+      { n: "Glute Bridge", d: "15 reps", s: 0, tip: "Squeeze your glutes hard at the top for a full second — do not just bounce up and down." },
+      { n: "Mountain Climbers", d: "30 sec", s: 30, tip: "Hips level, shoulders over wrists. Fast feet, quiet hips." },
+      { n: "Forearm Plank", d: "40 sec", s: 40, tip: "Elbows under shoulders, ribs down, glutes tight. Breathe steadily — a shaky plank is a working plank.", v: "https://assets.mixkit.co/videos/36813/36813-720.mp4", p: "https://assets.mixkit.co/videos/36813/36813-thumb-360-0.jpg" },
+      { n: "Cool-Down — Breathe & Full-Body Stretch", d: "3 min", s: 180, tip: "Slow your breathing first, then stretch calves, quads, hips and shoulders while you are warm." }
+    ]},
+    hwMobility: { title: "Morning Mobility", home: "homeworkouts", mins: 12, kcalMin: 3, steps: [
+      { n: "Neck & Shoulder Rolls", d: "1 min", s: 60, tip: "Small, slow circles. Never force your neck — let the movement stay easy and smooth." },
+      { n: "Cat-Cow Flow", d: "1 min", s: 60, tip: "On all fours: round your back up as you breathe out, then let it sink as you breathe in. Move with the breath." },
+      { n: "World's Greatest Stretch", d: "90 sec", s: 90, tip: "From a lunge, drop the same-side elbow toward the floor, then rotate and reach that arm to the sky. Swap sides halfway." },
+      { n: "Hip Circles & Leg Swings", d: "1 min", s: 60, tip: "Big slow hip circles both ways, then swing each leg front-to-back like a pendulum — hold a wall if you need balance." },
+      { n: "Standing Forward Fold", d: "1 min", s: 60, tip: "Hinge from the hips with soft knees and let your head hang heavy. Sway gently side to side." },
+      { n: "Deep Squat Hold", d: "45 sec", s: 45, tip: "Heels down if you can — hold a door frame for help. Chest up, elbows pressing your knees gently out." },
+      { n: "Chest Opener & Deep Breathing", d: "1 min", s: 60, tip: "Clasp your hands behind your back, open your chest and take five slow, deep breaths." }
+    ]},
+    hwCorePrev: { title: "Core at Home — Free Preview", home: "homeworkouts", mins: 10, kcalMin: 6, steps: [
+      { n: "Warm-Up — March & Torso Twists", d: "1 min", s: 60, tip: "March on the spot and rotate your torso gently side to side — wake the middle up first." },
+      { n: "Dead Bug", d: "8 reps per side", s: 0, tip: "Lower back pressed into the floor the whole time. Move the opposite arm and leg slowly — if your back arches, shrink the movement." },
+      { n: "Crunches", d: "15 reps", s: 0, tip: "Lift your shoulders, not your neck. Exhale as you curl up and keep a fist's gap between chin and chest.", v: "https://assets.mixkit.co/videos/4591/4591-720.mp4", p: "https://assets.mixkit.co/videos/4591/4591-thumb-360-0.jpg" },
+      { n: "Forearm Plank", d: "40 sec", s: 40, tip: "One long line, glutes tight, breathe behind a braced stomach.", v: "https://assets.mixkit.co/videos/36813/36813-720.mp4", p: "https://assets.mixkit.co/videos/36813/36813-thumb-360-0.jpg" },
+      { n: "Cool-Down — Cobra & Child's Pose", d: "2 min", s: 120, tip: "Alternate gently between the two — press up only as high as your lower back enjoys." }
+    ]},
+    hwHiitPrev: { title: "HIIT at Home — Free Preview", home: "homeworkouts", mins: 12, kcalMin: 11, steps: [
+      { n: "Warm-Up — Jog in Place & Arm Swings", d: "2 min", s: 120, tip: "Build the pace gradually — the first interval should not be a shock." },
+      { n: "Burpees", d: "40 sec", s: 40, tip: "Chest to floor, jump tall at the top. Step back and step up instead of jumping if you need the kinder version." },
+      { n: "Rest & Breathe", d: "20 sec", s: 20, tip: "Walk it off and slow your breathing — the next interval is better for this rest." },
+      { n: "High Knees", d: "40 sec", s: 40, tip: "Drive your knees to hip height, fast and light, pumping your arms." },
+      { n: "Rest & Breathe", d: "20 sec", s: 20, tip: "Shake your legs out. Nearly there." },
+      { n: "Squat Jumps", d: "40 sec", s: 40, tip: "Sit into a quarter squat and explode up. Land soft and go straight into the next rep." },
+      { n: "Cool-Down — Walk & Stretch", d: "2 min", s: 120, tip: "Walk slowly until your breathing settles, then stretch calves, quads and hips." }
+    ]},
+    hwLegsPrev: { title: "Legs at Home — Free Preview", home: "homeworkouts", mins: 12, kcalMin: 7, steps: [
+      { n: "Warm-Up — Leg Swings & Hip Circles", d: "90 sec", s: 90, tip: "Swing each leg front-to-back and side-to-side, then big hip circles both ways." },
+      { n: "Bodyweight Squats", d: "15 reps", s: 0, tip: "Full foot on the floor, hips back, stand tall and squeeze at the top.", v: "https://assets.mixkit.co/videos/21273/21273-720.mp4", p: "https://assets.mixkit.co/videos/21273/21273-thumb-360-0.jpg" },
+      { n: "Forward Lunges", d: "10 reps per leg", s: 0, tip: "Long step, torso tall, front knee tracking over the toes. Push through the front heel to return.", v: "https://assets.mixkit.co/videos/52101/52101-720.mp4", p: "https://assets.mixkit.co/videos/52101/52101-thumb-360-0.jpg" },
+      { n: "Wall Sit", d: "40 sec", s: 40, tip: "Back flat on the wall, knees at 90 degrees, hands off your thighs. Breathe — do not hold your breath." },
+      { n: "Cool-Down — Quad & Calf Stretch", d: "2 min", s: 120, tip: "Hold each stretch 30 seconds per side, easing into tension — never pain." }
+    ]},
+    hwUpperPrev: { title: "Upper-Body Push at Home — Free Preview", home: "homeworkouts", mins: 11, kcalMin: 6, steps: [
+      { n: "Warm-Up — Arm Circles & Shoulder Rolls", d: "90 sec", s: 90, tip: "Small circles growing bigger, then reverse. Finish with big shoulder rolls both ways." },
+      { n: "Push-Ups", d: "12 reps", s: 0, tip: "Straight line from head to heels; lower for a slow two-count, press up strong.", v: "https://assets.mixkit.co/videos/731/731-720.mp4", p: "https://assets.mixkit.co/videos/731/731-thumb-360-0.jpg" },
+      { n: "Pike Push-Ups", d: "8 reps", s: 0, tip: "Hips high in an upside-down V. Lower the top of your head toward the floor — this one targets your shoulders." },
+      { n: "Chair Tricep Dips", d: "10 reps", s: 0, tip: "Use a sturdy chair or sofa edge. Elbows point backwards, shoulders away from your ears." },
+      { n: "Cool-Down — Chest & Shoulder Stretch", d: "2 min", s: 120, tip: "Clasp your hands behind your back and open your chest; then cross each arm over for the shoulders." }
+    ]},
+    faceJaw: { title: "Jawline & Chin", home: "face", mins: 8, kcalMin: 1, steps: [
+      { n: "Warm-Up — Gentle Jaw Circles", d: "30 sec", s: 30, tip: "Move your jaw in small, slow circles, five each way. Everything in this session stays gentle — no forcing, ever." },
+      { n: "Chin Lifts", d: "10 reps", s: 0, tip: "Tilt your head back slightly, push your lower jaw forward and lift your chin toward the ceiling. Feel the stretch under the chin, hold 3 seconds, release." },
+      { n: "Kiss the Ceiling", d: "10 reps", s: 0, tip: "Pucker your lips and reach them toward the ceiling as if blowing a kiss upward. Hold each reach for 3 seconds." },
+      { n: "Jaw Release — Open & Relax", d: "8 reps", s: 0, tip: "Open your mouth wide like a big yawn, then let everything go completely soft. Shake the tension out between reps." },
+      { n: "Resistance Chin Press", d: "8 reps", s: 0, tip: "Make a fist under your chin and press up gently while your jaw resists — light pressure only, about 30% effort, 3 seconds each." },
+      { n: "Neck Stretch — Side to Side", d: "30 sec per side", s: 60, tip: "Drop your ear toward your shoulder until you feel a gentle stretch along the neck. Breathe and let it melt — never pull your head down." }
+    ]},
+    faceCheeks: { title: "Cheeks & Smile Lines", home: "face", mins: 8, kcalMin: 1, steps: [
+      { n: "Cheek Puffs — Air Side to Side", d: "30 sec", s: 30, tip: "Fill both cheeks with air, then move the air from one cheek to the other, slowly, like rinsing with water." },
+      { n: "Big Smile Smoother", d: "10 reps", s: 0, tip: "Smile as wide as you comfortably can, hold 3 seconds, then relax your whole face. Smooth and slow beats hard and fast." },
+      { n: "Fish Face Hold", d: "10 sec × 5", s: 50, tip: "Suck your cheeks in gently and purse your lips like a fish. Hold, breathe, release. Keep it playful, not strained." },
+      { n: "Cheek Lifts", d: "12 reps", s: 0, tip: "Smile with one side at a time, lifting the cheek toward the eye. Alternate sides and keep your forehead relaxed." },
+      { n: "Puff & Hold — Both Cheeks", d: "20 sec", s: 20, tip: "Puff both cheeks full of air and hold, pressing your lips closed. Release with a long sigh." },
+      { n: "Relax & Light Tap-Out", d: "30 sec", s: 30, tip: "Tap your cheeks and jaw very lightly with your fingertips all over — this wakes up circulation and lets the muscles let go." }
+    ]},
+    faceForehead: { title: "Forehead & Eyes", home: "face", mins: 8, kcalMin: 1, steps: [
+      { n: "Brow Smoother", d: "10 reps", s: 0, tip: "Place your fingertips just above your brows and smooth upward gently as you try to raise your brows — light resistance, slow movement." },
+      { n: "Surprise Eyes — Brow Raise Hold", d: "10 sec × 5", s: 50, tip: "Raise your eyebrows and open your eyes wide like you are surprised. Hold, breathe, then soften everything." },
+      { n: "Forehead Resistance Press", d: "8 reps", s: 0, tip: "Rest your palm flat on your forehead and press gently while your brows push up against it — about 30% effort, 3 seconds each." },
+      { n: "Eye Squeeze & Release", d: "10 reps", s: 0, tip: "Squeeze your eyes shut for 2 seconds, then open them wide and soft. Great after long screen time." },
+      { n: "Look Up-Down, Left-Right", d: "40 sec", s: 40, tip: "Keeping your head still, move only your eyes: up, down, left, right, then slow circles. Smooth and unhurried." },
+      { n: "Palm Warm & Rest Over Eyes", d: "30 sec", s: 30, tip: "Rub your palms together until warm, then cup them over your closed eyes. Enjoy the dark and the warmth." }
+    ]},
+    faceNeck: { title: "Neck & Posture", home: "face", mins: 10, kcalMin: 1, steps: [
+      { n: "Chin Tucks", d: "10 reps", s: 0, tip: "Sit or stand tall and draw your chin straight back, making a gentle double chin. Hold 3 seconds — this is the classic posture reset." },
+      { n: "Neck Tilts — Ear to Shoulder", d: "30 sec per side", s: 60, tip: "Tilt slowly until you feel a stretch along the side of the neck. Shoulders stay down and heavy." },
+      { n: "Neck Half-Circles", d: "40 sec", s: 40, tip: "Roll your chin slowly from one shoulder to the other in a half-circle, front only — never roll your head all the way back." },
+      { n: "Shoulder Rolls", d: "40 sec", s: 40, tip: "Big, slow rolls — up, back and down — then reverse. Let your shoulders drop a little lower with every roll." },
+      { n: "Chest Opener Stretch", d: "40 sec", s: 40, tip: "Clasp your hands behind your back, straighten your arms gently and lift your chest. Breathe into the openness." },
+      { n: "Wall Posture Reset", d: "60 sec", s: 60, tip: "Stand with your back, head and heels against a wall. Breathe slowly and memorise how 'tall' feels — that is your posture target for the day." }
+    ]},
+    faceFull: { title: "Full Face Routine", home: "face", mins: 15, kcalMin: 1, steps: [
+      { n: "Warm-Up — Face & Neck Wake-Up", d: "1 min", s: 60, tip: "Gentle jaw circles, a few big yawns, and slow neck tilts. Clean hands, relaxed shoulders." },
+      { n: "Chin Lifts", d: "10 reps", s: 0, tip: "Head back slightly, jaw forward, chin reaching up. Three seconds each." },
+      { n: "Kiss the Ceiling", d: "10 reps", s: 0, tip: "Pucker and reach your lips to the ceiling, hold 3 seconds, release fully between reps." },
+      { n: "Cheek Puffs & Smile Smoother", d: "1 min", s: 60, tip: "Thirty seconds moving air cheek to cheek, then thirty seconds of wide smiles with full relaxes between." },
+      { n: "Fish Face Hold", d: "10 sec × 3", s: 30, tip: "Cheeks gently in, lips pursed. Hold, breathe, soften." },
+      { n: "Brow Smoother & Surprise Eyes", d: "1 min", s: 60, tip: "Alternate gentle upward smoothing with wide, surprised brow raises. Forehead stays as smooth as you can keep it." },
+      { n: "Eye Squeeze & Release", d: "10 reps", s: 0, tip: "Two seconds squeezed shut, then wide and soft. Blink slowly a few times to finish." },
+      { n: "Chin Tucks & Neck Tilts", d: "90 sec", s: 90, tip: "Five chin tucks, then 30 seconds of neck tilt each side. Tall spine throughout." },
+      { n: "Relax — Deep Breaths, Soft Face", d: "1 min", s: 60, tip: "Let every muscle in your face go completely soft. Jaw loose, forehead smooth, slow breathing. Done." }
+    ]},
+    stGeneral: { title: "General Full-Body Stretch", home: "stretching", mins: 10, kcalMin: 2, steps: [
+      { n: "Neck Stretch — Each Side", d: "30 sec per side", s: 60, tip: "Ear toward shoulder, opposite shoulder heavy. Stretch to gentle tension — never pain, and never pull with your hand." },
+      { n: "Cross-Body Shoulder Stretch", d: "30 sec per side", s: 60, tip: "Draw one arm across your chest and hug it in with the other. Keep the shoulder down, away from your ear." },
+      { n: "Standing Chest Opener", d: "40 sec", s: 40, tip: "Clasp your hands behind your back and lift your chest open. Breathe into the stretch." },
+      { n: "Standing Forward Fold — Hamstrings", d: "45 sec", s: 45, tip: "Hinge from the hips, soft knees, head hanging heavy. Let gravity do the work — no bouncing." },
+      { n: "Standing Quad Stretch", d: "30 sec per side", s: 60, tip: "Heel toward your glute, knees together, standing tall. Hold a wall for balance if you need it." },
+      { n: "Hip Flexor Lunge Stretch", d: "30 sec per side", s: 60, tip: "In a lunge position, tuck your pelvis slightly and lean in until the front of the back hip stretches." },
+      { n: "Seated Figure-4 — Glutes", d: "40 sec per side", s: 80, tip: "Ankle on the opposite knee, sit tall and lean in gently until the outer hip and glute stretch." },
+      { n: "Child's Pose & Deep Breathing", d: "60 sec", s: 60, tip: "Knees wide, hips to heels, forehead down. Send every breath into your back and finish fully relaxed." }
+    ]},
+    stFootball: { title: "Football Cool-Down Stretch", home: "stretching", mins: 9, kcalMin: 2, steps: [
+      { n: "Walk Down & Gentle Stretch", d: "1 min", s: 60, tip: "Keep walking slowly and shake your legs out — never go straight from sprinting to standing still.", v: "https://assets.mixkit.co/videos/40764/40764-720.mp4", p: "https://assets.mixkit.co/videos/40764/40764-thumb-360-0.jpg" },
+      { n: "Standing Calf Stretch", d: "30 sec per side", s: 60, tip: "Back leg straight, heel pressed down, lean into the wall until the calf stretches. Then bend the back knee slightly for the deeper soleus." },
+      { n: "Standing Quad Stretch", d: "30 sec per side", s: 60, tip: "Heel to glute, knees together, tall chest. Your quads did the sprinting — give them the full 30 seconds." },
+      { n: "Hamstring Fold", d: "45 sec", s: 45, tip: "One heel forward, hinge from the hips with a flat back until the back of the thigh stretches. Swap halfway if you like." },
+      { n: "Hip Flexor Lunge Stretch", d: "30 sec per side", s: 60, tip: "Tuck the pelvis and lean in — tight hip flexors are a footballer's tax, pay it daily." },
+      { n: "Figure-4 Glute Stretch", d: "40 sec per side", s: 80, tip: "Lying or seated, ankle on opposite knee, draw the leg in until the outer hip lets go." },
+      { n: "Adductor Rock-Backs", d: "40 sec", s: 40, tip: "On all fours with knees wide, rock your hips back slowly — the groin stretch every footballer skips and shouldn't." }
+    ]},
+    stMobility: { title: "Morning Mobility", home: "stretching", mins: 12, kcalMin: 3, steps: [
+      { n: "Neck & Shoulder Rolls", d: "1 min", s: 60, tip: "Small, slow circles. Never force your neck — let the movement stay easy and smooth." },
+      { n: "Cat-Cow Flow", d: "1 min", s: 60, tip: "On all fours: round your back up as you breathe out, then let it sink as you breathe in. Move with the breath." },
+      { n: "World's Greatest Stretch", d: "90 sec", s: 90, tip: "From a lunge, drop the same-side elbow toward the floor, then rotate and reach that arm to the sky. Swap sides halfway." },
+      { n: "Hip Circles & Leg Swings", d: "1 min", s: 60, tip: "Big slow hip circles both ways, then swing each leg front-to-back like a pendulum — hold a wall if you need balance." },
+      { n: "Standing Forward Fold", d: "1 min", s: 60, tip: "Hinge from the hips with soft knees and let your head hang heavy. Sway gently side to side." },
+      { n: "Deep Squat Hold", d: "45 sec", s: 45, tip: "Heels down if you can — hold a door frame for help. Chest up, elbows pressing your knees gently out." },
+      { n: "Chest Opener & Deep Breathing", d: "1 min", s: 60, tip: "Clasp your hands behind your back, open your chest and take five slow, deep breaths." }
     ]}
   };
 
