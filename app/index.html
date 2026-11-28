@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FitApp — Football Training & Fitness</title>
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#0a0f0d; color:#eef4f1; }
+  header { background:linear-gradient(135deg,#0b3d2e,#127a4a); padding:20px 16px 16px; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:22px; letter-spacing:.3px; }
+  header p { font-size:13px; opacity:.85; margin-top:2px; }
+  main { padding:14px 14px 90px; max-width:640px; margin:0 auto; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card { background:#14211b; border:1px solid #22392d; border-radius:16px; padding:16px 14px; cursor:pointer; }
+  .card:active { transform:scale(.98); }
+  .card .icon { font-size:28px; }
+  .card h3 { font-size:16px; margin-top:8px; }
+  .card p { font-size:12px; color:#9fc3ae; margin-top:3px; }
+  .card.hero { grid-column:1 / -1; background:linear-gradient(135deg,#14532d,#166534); border-color:#22c55e55; }
+  .card.hero h3 { font-size:19px; }
+  .badge { display:inline-block; background:#facc15; color:#1a1a1a; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; margin-left:6px; vertical-align:middle; }
+  section.view { display:none; }
+  section.view.active { display:block; }
+  .back { background:none; border:none; color:#4ade80; font-size:15px; padding:6px 0 10px; cursor:pointer; }
+  h2.title { font-size:20px; margin-bottom:4px; }
+  p.sub { color:#9fc3ae; font-size:13px; margin-bottom:14px; }
+  .item { background:#14211b; border:1px solid #22392d; border-radius:14px; padding:13px 14px; margin-bottom:10px; }
+  .item h4 { font-size:15px; }
+  .item p { font-size:13px; color:#c4d8cc; margin-top:4px; line-height:1.45; }
+  .meta { font-size:11px; color:#7fb08f; margin-top:6px; font-weight:600; letter-spacing:.3px; }
+  nav { position:fixed; bottom:0; left:0; right:0; background:#0d1512; border-top:1px solid #22392d; display:flex; }
+  nav button { flex:1; background:none; border:none; color:#9fc3ae; font-size:11px; padding:10px 0 14px; cursor:pointer; }
+  nav button.active { color:#4ade80; }
+  nav button span { display:block; font-size:19px; margin-bottom:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ FitApp</h1>
+  <p>Football training first — plus gym, yoga, dance, cycling, running & cricket</p>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="grid">
+      <div class="card hero" onclick="show('football')">
+        <div class="icon">⚽</div>
+        <h3>Football Training <span class="badge">MAIN FOCUS</span></h3>
+        <p>Drills, speed, stamina & weekly plans</p>
+      </div>
+      <div class="card" onclick="show('gym')"><div class="icon">🏋️</div><h3>Gym</h3><p>Strength & muscle plans</p></div>
+      <div class="card" onclick="show('yoga')"><div class="icon">🧘</div><h3>Yoga</h3><p>Flexibility & calm</p></div>
+      <div class="card" onclick="show('dance')"><div class="icon">💃</div><h3>Dance</h3><p>Fun cardio workouts</p></div>
+      <div class="card" onclick="show('cycling')"><div class="icon">🚴</div><h3>Cycling</h3><p>Endurance & intervals</p></div>
+      <div class="card" onclick="show('running')"><div class="icon">🏃</div><h3>Running</h3><p>5K plans & speed work</p></div>
+      <div class="card" onclick="show('cricket')"><div class="icon">🏏</div><h3>Cricket</h3><p>Batting, bowling, fielding</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTBALL -->
+  <section class="view" id="view-football">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">⚽ Football Training</h2>
+    <p class="sub">Start with these core drills. Train 4–5 days a week, rest at least 1 full day.</p>
+
+    <div class="item"><h4>Cone Dribbling — Close Control</h4>
+      <p>Set 6 cones in a line, 1 metre apart. Dribble through using both feet, only the inside and outside of the foot. Turn at the end and come back faster.</p>
+      <div class="meta">BEGINNER · 10 MIN · 6 SETS</div></div>
+
+    <div class="item"><h4>Wall First Touch</h4>
+      <p>Pass against a wall, control the rebound with one touch and pass again. Alternate feet. Move closer to the wall as you improve.</p>
+      <div class="meta">BEGINNER · 8 MIN · 4 SETS</div></div>
+
+    <div class="item"><h4>Sprint Intervals — Match Speed</h4>
+      <p>Sprint 30 metres at full speed, walk back slowly. That is one rep. Focus on a powerful first 3 steps.</p>
+      <div class="meta">ALL LEVELS · 15 MIN · 8 REPS</div></div>
+
+    <div class="item"><h4>1-Touch Passing Square</h4>
+      <p>Mark a 5×5 m square. Move around it passing one-touch against a wall or with a partner, calling for the ball each time.</p>
+      <div class="meta">INTERMEDIATE · 12 MIN · 3 ROUNDS</div></div>
+
+    <div class="item"><h4>Finishing — First-Time Shots</h4>
+      <p>Place the ball 12–16 metres out. Strike first-time at the corners, alternating feet. Quality over power: hit the target every time.</p>
+      <div class="meta">INTERMEDIATE · 15 MIN · 20 SHOTS</div></div>
+
+    <div class="item"><h4>Sample Training Week</h4>
+      <p>Mon: Skills + dribbling · Tue: Speed & sprints · Wed: Rest or light yoga · Thu: Passing + finishing · Fri: Strength (legs & core) · Sat: Match or small-sided game · Sun: Full rest.</p>
+      <div class="meta">WEEKLY PLAN</div></div>
+  </section>
+
+  <!-- GYM -->
+  <section class="view" id="view-gym">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🏋️ Gym</h2>
+    <p class="sub">Simple starter split. Add weight only when your form is perfect.</p>
+    <div class="item"><h4>Day 1 — Push</h4><p>Push-ups or bench press, shoulder press, triceps dips. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
+    <div class="item"><h4>Day 2 — Pull</h4><p>Rows, pull-ups or lat pulldown, biceps curls. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
+    <div class="item"><h4>Day 3 — Legs & Core</h4><p>Squats, lunges, Romanian deadlift, plank 3 × 45 seconds.</p><div class="meta">50 MIN</div></div>
+  </section>
+
+  <!-- YOGA -->
+  <section class="view" id="view-yoga">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🧘 Yoga</h2>
+    <p class="sub">A gentle 15-minute morning flow. Breathe slowly through the nose.</p>
+    <div class="item"><h4>Morning Flow</h4><p>Child's pose → cat-cow ×6 → downward dog → warrior I & II each side → seated forward fold. Hold each pose 5 slow breaths.</p><div class="meta">BEGINNER · 15 MIN</div></div>
+    <div class="item"><h4>Flexibility for Athletes</h4><p>Pigeon pose, hamstring stretch, hip openers and spinal twist — 1 minute each side. Ideal after football or running.</p><div class="meta">ALL LEVELS · 12 MIN</div></div>
+  </section>
+
+  <!-- DANCE -->
+  <section class="view" id="view-dance">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">💃 Dance Fitness</h2>
+    <p class="sub">Cardio that doesn't feel like cardio.</p>
+    <div class="item"><h4>20-Minute Dance Cardio</h4><p>Pick 5 favourite upbeat songs. Dance full energy, big arm movements, keep moving between songs. Take 30-second breathers only when needed.</p><div class="meta">ALL LEVELS · 20 MIN</div></div>
+    <div class="item"><h4>Beginner Steps Practice</h4><p>Learn one basic step pattern (side-step, grapevine, box step) at slow tempo for 2 minutes, then at full tempo for 3 minutes. Repeat with a new step.</p><div class="meta">BEGINNER · 15 MIN</div></div>
+  </section>
+
+  <!-- CYCLING -->
+  <section class="view" id="view-cycling">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🚴 Cycling</h2>
+    <p class="sub">Build endurance week by week.</p>
+    <div class="item"><h4>Starter Ride</h4><p>Easy pace, flat route, 30 minutes. You should be able to talk while riding. Add 5 minutes each week.</p><div class="meta">BEGINNER · 30 MIN</div></div>
+    <div class="item"><h4>Interval Ride</h4><p>Warm up 10 min → 1 min fast / 2 min easy × 6 → cool down 10 min.</p><div class="meta">INTERMEDIATE · 40 MIN</div></div>
+  </section>
+
+  <!-- RUNNING -->
+  <section class="view" id="view-running">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🏃 Running</h2>
+    <p class="sub">From first run to 5K.</p>
+    <div class="item"><h4>Week 1 — Run/Walk</h4><p>Run 1 minute, walk 2 minutes, repeat × 8. Three sessions this week, never on back-to-back days.</p><div class="meta">BEGINNER · 24 MIN</div></div>
+    <div class="item"><h4>Tempo Run</h4><p>10 min easy → 10 min at a comfortably hard pace → 5 min easy. Once a week.</p><div class="meta">INTERMEDIATE · 25 MIN</div></div>
+  </section>
+
+  <!-- CRICKET -->
+  <section class="view" id="view-cricket">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🏏 Cricket</h2>
+    <p class="sub">Fitness and drills for batsmen, bowlers and fielders.</p>
+    <div class="item"><h4>Fielding Agility</h4><p>Short sprints to a cone, pick up a ball, throw at a target. 10 reps, rest 30 seconds between reps.</p><div class="meta">ALL LEVELS · 15 MIN</div></div>
+    <div class="item"><h4>Bowler's Run-Up Rhythm</h4><p>Mark your run-up. Bowl 6-ball overs at 80% pace focusing on a smooth, repeatable action. 4 overs total.</p><div class="meta">INTERMEDIATE · 20 MIN</div></div>
+    <div class="item"><h4>Batting Footwork</h4><p>Shadow batting: front-foot drive and back-foot defence steps, 20 reps each, checking balance after every step.</p><div class="meta">BEGINNER · 10 MIN</div></div>
+  </section>
+</main>
+
+<nav>
+  <button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
+  <button id="nav-football" onclick="show('football')"><span>⚽</span>Football</button>
+  <button id="nav-gym" onclick="show('gym')"><span>🏋️</span>Gym</button>
+  <button id="nav-running" onclick="show('running')"><span>🏃</span>Running</button>
+</nav>
+
+<script>
+  function show(name) {
+    document.querySelectorAll('section.view').forEach(s => s.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    var nb = document.getElementById('nav-' + name);
+    if (nb) nb.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>

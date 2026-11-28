@@ -17,10 +17,13 @@ All seven categories are required — "ye sab fitness mein hona chahiye."
 - GitHub account: created Nov 28, 2026 (trust28493-dot), free Copilot ready.
 - GitHub ↔ Muse connection: DONE (verified Nov 28 evening).
 - Repository selection for the Muse GitHub App: Zabi completed the install step Nov 29 ~00:00 Dubai ("ho gaya").
-- ⚠️ Creating a brand-new repository through the connector FAILED (GitHub App permission: "Resource not accessible by integration") — GitHub does not let the app create repos. Workaround: Zabi creates the empty repo "fitness-app" himself at github.com/new; with All-repositories access it is covered automatically, then Muse pushes the full scaffold via the connector.
-- Next step: Zabi creates empty repo "fitness-app" → Muse verifies access and pushes the project structure with the 7 category sections (football training first).
+- ⚠️ Creating a brand-new repository through the connector FAILED (GitHub App permission: "Resource not accessible by integration") — GitHub does not let the app create repos. Workaround used: Zabi created the empty repo himself at github.com/new.
+- ✅ **Repository LIVE: https://github.com/trust28493-dot/fitness-app** — Zabi created it Nov 29 ~00:02 Dubai; Muse verified it empty + accessible, then pushed the initial scaffold (commit 3b76f5b63c6721905127269c8c7aec938a8528ac, branch main): README.md, APP-PLAN.md and content/ folders for all 7 sections (football training first, with training areas + build list). Push verified by reading the football file back from GitHub.
+- Next step: decide platform (phone app vs Windows first) and UI language, then build the football training content/code.
+
+## Platform decision
+- **Mobile first** (Zabi, 2026-11-29: "Mobile ka liya bano"). First version: a mobile web app in `app/` (opens on the phone like an app, can be added to the home screen). A store APK via GitHub Actions/Capacitor is a later step.
+- UI language: English (working default for a wide audience — not yet explicitly confirmed by Zabi).
 
 ## Open questions (to settle with Zabi)
-- Phone app (Android/iPhone) or Windows app first?
-- Language of the app UI (English for a wide audience?)
 - Per category: plans only, or also activity tracking (distance/time/calories)?
