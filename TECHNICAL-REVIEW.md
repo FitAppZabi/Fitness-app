@@ -305,3 +305,98 @@ Delivered in two staged commits so the colour change was visible early:
 - File size after redesign: 258,192 bytes (was 246,057 before stage 1).
 - Still no live-device visual test in this environment — a phone check of
   MyNewBranch (preview link) is recommended before merging to `main`.
+
+## 13. Stage 7 preparation — Supabase sign-in, cloud sync & ads (2026-11-29, MyNewBranch only)
+
+Prepared at Zabi's approval ("add sign-in" + "add ads"). Everything in this
+stage is **built but inactive**: Zabi has no Supabase project and no AdSense
+account yet, and no credentials were invented. The app behaves exactly as
+before until he supplies the values listed at the end of this section.
+
+### What was built
+
+**Supabase readiness (Part A)**
+- `supabase/migrations/001_init.sql` — versioned migration creating
+  `profiles` (PK = auth user id), `workout_logs`, `weight_logs`,
+  `personal_records`, `water_logs` (unique user+day, for upserts), indexes
+  on user/date columns, and **RLS enabled on all five tables** with
+  select/insert/update/delete policies restricted to the owner's rows
+  (`user_id = auth.uid()`; `id = auth.uid()` for profiles). Header comments
+  explain how to run it in the Supabase SQL Editor and warn never to expose
+  the service-role key.
+- CONFIG block at the top of the app script: `SUPABASE_URL`,
+  `SUPABASE_ANON_KEY`, `ADSENSE_CLIENT` — all empty strings, with plain
+  comments (anon key is public-by-design; service-role key must never go
+  in the app or GitHub).
+- **Account card** on the My Profile view (email + password, Register /
+  Log in / Log out / Forgot password, message line with `aria-live`).
+  - Unconfigured (current state): the card shows only an honest
+    "Cloud sign-in is coming soon — your data stays on this device for
+    now" note; the form is hidden. There is no fake login.
+  - Configured: `supabase-js` v2 is lazy-loaded from the official jsDelivr
+    CDN **only when the Profile view is opened**, then real auth calls are
+    wired (`signUp`, `signInWithPassword`, `signOut`,
+    `resetPasswordForEmail`) and every API success/error is shown to the
+    user. Session restore uses `getSession` + `onAuthStateChange`.
+- **Opt-in sync, default OFF**, stored under a separate localStorage key
+  (`fitapp_sync_v1`) so the progress schema (`fitapp_progress_v1`, v:1)
+  is untouched. The toggle is only reachable when signed in. When ON and
+  signed in, **new** entries also go to Supabase: workout completion →
+  `workout_logs` insert; weight save → `weight_logs` insert; water change
+  → `water_logs` upsert of the day's total; PR save → `personal_records`
+  insert. Uploads are fire-and-forget; a failure writes a visible note in
+  the Account card ("data is safe on this device"). Local storage remains
+  the source of truth; **no existing local data is ever uploaded**, and
+  sync uploads only happen while an account session is active (restored
+  when the Account area is opened).
+- Privacy Policy updated to match reality: "by default nothing leaves
+  your device", a bullet describing the optional account + Supabase sync,
+  and an advertising bullet stating the web version currently shows no
+  advertising (future ads would be Google AdSense). The Profile intro line
+  no longer claims "no account" absolutely.
+
+**Ads readiness (Part B)**
+- Two `.ad-slot` containers (Home below the hero/weekly/rings block, and
+  Diet & Fuel). CSS keeps them `display:none` (zero footprint) while
+  `ADSENSE_CLIENT` is empty. When a client ID is configured, `initAds()`
+  loads the AdSense script once and fills each slot with a standard
+  responsive unit (`data-ad-format="auto"`, full-width responsive) under a
+  visible "Advertisement" label. No fake or placeholder ad creative
+  exists anywhere.
+- `MONETIZATION.md` (repo root): how AdSense approval works (Zabi's
+  action, not guaranteed), the **ads.txt limitation** of GitHub Pages
+  project sites (a root ads.txt cannot be served from this repo;
+  workarounds: user-site repo or a custom domain), honest traffic-first
+  income framing with the $100 payout threshold, AdMob as the future
+  in-app route (needs the Play Console app first), and exactly what to
+  send Muse (the `ca-pub-…` ID) vs never send (passwords, keys).
+
+**Setup doc (Part C)**
+- `SUPABASE-SETUP.md` (repo root): step-by-step for Zabi — create the
+  project (name, strong DB password he saves himself, Singapore/Mumbai
+  region), copy Project URL + anon public key from Settings → API, run
+  migration 001 in the SQL Editor, plus explicit never-share warnings for
+  the service-role key and database password.
+
+### Verification
+- Pre-edit backup: `review/index-before-supabase-ads.html` (258,192 B).
+- `node --check` PASS. Previous headless suite: **29/29 PASS** (no
+  regressions; handlers/views/sessions/localStorage cases intact).
+- New stage-7 headless suite: **39/39 PASS** — static checks (CONFIG
+  consts empty, no hardcoded project URL or `ca-pub` ID, official CDN
+  only, exactly 2 ad slots, account-card ids, legal wording, schema keys
+  untouched) and runtime checks with empty config (boots clean, **zero**
+  external scripts created at boot or by any local flow, account card in
+  coming-soon state, ad slots never activated, sync calls safe no-ops
+  writing nothing, toggle writes only `fitapp_sync_v1`, weight/PR/water
+  local saves unchanged).
+- NOT tested (cannot be, yet): real Supabase auth/sync and real AdSense
+  fill — both require Zabi's accounts. No live-device visual test in this
+  environment, as throughout.
+
+### Exactly what Zabi must supply to activate
+1. **Supabase Project URL** + **anon public key** (per SUPABASE-SETUP.md)
+   → Muse fills CONFIG, he runs migration 001, sign-in + sync go live.
+2. **AdSense publisher ID** (`ca-pub-…`), only if/when Google approves
+   his account → Muse fills CONFIG and the two slots start serving real
+   ads. Never send: service-role key, database password, any password.

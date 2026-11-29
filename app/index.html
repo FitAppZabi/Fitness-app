@@ -129,6 +129,13 @@
   .today-card p { color:#C4D8CC; font-size:13px; line-height:1.55; }
   input[type=number], input[type=text], select.inp { background:var(--surface2); border:1px solid #3D6B4F; color:var(--text); border-radius:12px; padding:12px; font-size:15px; font-family:inherit; width:100%; }
   input[type=number]:focus, input[type=text]:focus, select.inp:focus { outline:2px solid var(--neon); border-color:var(--neon); }
+  input[type=email], input[type=password] { background:var(--surface2); border:1px solid #3D6B4F; color:var(--text); border-radius:12px; padding:12px; font-size:15px; font-family:inherit; width:100%; }
+  input[type=email]:focus, input[type=password]:focus { outline:2px solid var(--neon); border-color:var(--neon); }
+  .ad-slot { display:none; }
+  .ad-slot.ad-on { display:block; margin:14px 0; padding:10px; background:var(--surface); border:1px dashed var(--border); border-radius:16px; text-align:center; }
+  .ad-slot .ad-lab { display:block; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .switch-row { display:flex; align-items:center; gap:10px; margin:12px 0; font-weight:700; cursor:pointer; }
+  .switch-row input[type=checkbox] { width:22px; height:22px; accent-color:var(--neon2); flex:none; }
   .fld { margin-bottom:10px; }
   .fld label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
   .btn-small { background:linear-gradient(135deg,var(--neon),var(--neon2)); color:var(--on-neon); border:none; border-radius:12px; font-size:14px; font-weight:800; padding:10px 16px; min-height:44px; cursor:pointer; font-family:inherit; white-space:nowrap; }
@@ -262,6 +269,7 @@
         </div>
       </div>
     </div>
+    <div class="ad-slot" data-ad-slot="home"></div>
     <div class="card welcome-card">
       <div class="icon">👋</div>
       <h3 id="welcome-title">Welcome to FitApp Zabi</h3>
@@ -877,6 +885,7 @@
       <button class="btn-small" style="margin-top:10px" onclick="show('progress')">Open My Progress</button>
     </div>
 
+    <div class="ad-slot" data-ad-slot="diet"></div>
     <p class="fineprint">These plans and numbers are general educational guidance for healthy adults — not medical advice. If you have a health condition, or before starting a strict diet, talk to a doctor or a registered dietitian.</p>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
@@ -1083,7 +1092,7 @@
   <section class="view" id="view-profile">
     <button class="back" onclick="show('home')">← Home</button>
     <h2 class="title">🎯 My Profile</h2>
-    <p class="sub">Tell FitApp Zabi about you, and it will recommend the right training, weekly target and fuel numbers. Everything is stored only on this device — no account, nothing is uploaded.</p>
+    <p class="sub">Tell FitApp Zabi about you, and it will recommend the right training, weekly target and fuel numbers. Your profile details are stored only on this device.</p>
     <div class="item">
       <div class="fld"><label for="pf-age">Age</label><input type="number" id="pf-age" placeholder="e.g. 24" inputmode="numeric"></div>
       <div class="fld"><label for="pf-sex">Sex</label><select class="inp" id="pf-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
@@ -1099,6 +1108,28 @@
       <button class="btn-small" onclick="saveProfile()">Save profile &amp; get my plan</button>
       <div id="pf-result" style="display:none;margin-top:12px" aria-live="polite"></div>
     </div>
+    <div class="item" id="account-card">
+      <h4>👤 Account &amp; Cloud Sync</h4>
+      <div id="acct-off">
+        <p><strong>Cloud sign-in is coming soon</strong> — your data stays on this device for now, and the app works fully without an account. When accounts launch, you will be able to register here and, only if you choose, sync your progress to your account.</p>
+      </div>
+      <div id="acct-on" style="display:none">
+        <div id="acct-form">
+          <div class="fld"><label for="acct-email">Email</label><input type="email" id="acct-email" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="fld"><label for="acct-pass">Password</label><input type="password" id="acct-pass" placeholder="Your password" autocomplete="current-password"></div>
+          <button class="btn-small" onclick="acctLogin()">Log in</button>
+          <button class="btn-small btn-alt" onclick="acctRegister()">Register</button>
+          <p style="margin-top:10px"><a href="#" onclick="acctReset();return false" style="color:#7fb08f">Forgot password?</a></p>
+        </div>
+        <div id="acct-user" style="display:none">
+          <p>Signed in as <strong id="acct-user-email"></strong></p>
+          <label class="switch-row"><input type="checkbox" id="acct-sync" onchange="acctSyncToggle()"> Sync my data to my account</label>
+          <p>Off by default. When ON, the <strong>new</strong> workouts, weight entries, water and personal records you add are also saved to your account. Your existing on-device history is <strong>never</strong> uploaded automatically, and everything keeps working on this device either way.</p>
+          <button class="btn-ghost" style="width:100%;padding:10px;flex:none" onclick="acctLogout()">Log out</button>
+        </div>
+        <p id="acct-msg" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+    </div>
     <p class="fineprint">FitApp Zabi does not diagnose medical conditions. If you listed an injury or limitation, train gently around it and get advice from a doctor or physiotherapist before hard training. Stop any exercise that causes sharp pain.</p>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
@@ -1109,12 +1140,14 @@
     <h2 class="title">📜 Privacy Policy &amp; Terms of Use</h2>
     <p class="sub">FitApp Zabi — plain-language version. Last updated 29 November 2026.</p>
     <h4>Privacy Policy</h4>
-    <p><strong>What we collect: nothing leaves your device.</strong> FitApp Zabi has no accounts, no sign-up, no analytics, no advertising and no tracking. We (the developer) never receive your data.</p>
+    <p><strong>What we collect: by default, nothing leaves your device.</strong> FitApp Zabi has no analytics and no tracking. The developer never receives your data unless you choose the optional account sync described below.</p>
     <ul>
-      <li>Your profile, workouts, weight log, steps, water and achievements are stored <strong>only in your browser's local storage on this device</strong>, so the app can show your progress. They are never uploaded or shared.</li>
+      <li>Your profile, workouts, weight log, steps, water and achievements are stored <strong>only in your browser's local storage on this device</strong>, so the app can show your progress. They are never uploaded or shared unless you turn on the optional account sync described below.</li>
       <li>Clearing your browser data, or using the "Reset progress data" button in My Progress, deletes this stored information permanently.</li>
       <li>The app loads exercise videos and images from public stock libraries (Mixkit, Pexels, Wikimedia Commons). Those providers may see a normal web request (like any website visit) when media loads; we do not send them any information about you.</li>
       <li>The app is hosted on GitHub Pages; GitHub may process standard server-log data (such as IP addresses) under its own privacy policy.</li>
+      <li><strong>Optional account &amp; cloud sync:</strong> if you create an account and turn on "Sync my data to my account" (it is off by default), the new workout, weight, water and personal-record entries you add afterwards are also stored with our database provider (Supabase) under your account, so you can reach them on other devices. Row-level security means only you can access your rows. Your existing on-device history is never uploaded automatically, and turning sync off stops any future uploads.</li>
+      <li><strong>Advertising:</strong> this web version currently shows no advertising. If advertising is enabled in a future update, it will be served by Google AdSense, which may use cookies as described in Google's own privacy policy.</li>
     </ul>
     <h4>Terms of Use</h4>
     <ul>
@@ -1291,6 +1324,21 @@
 
 <script>
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ==================== FITAPP ZABI -- CONFIG ====================
+     Fill these in to activate the optional features. Until then the app
+     runs exactly as before: no accounts, no sync, no ads.
+     - SUPABASE_URL / SUPABASE_ANON_KEY: from Supabase (Settings, then API).
+       The anon key is a PUBLIC key and is safe to ship in the app -- user
+       data is protected by Row Level Security (see
+       supabase/migrations/001_init.sql in the repository).
+     - NEVER put the Supabase service-role key here. It bypasses all
+       security and must never appear in app code or in GitHub.
+     - ADSENSE_CLIENT: your AdSense publisher ID (ca-pub- followed by digits).
+     ==================================================================== */
+  const SUPABASE_URL = "";
+  const SUPABASE_ANON_KEY = "";
+  const ADSENSE_CLIENT = "";
   function show(name) {
     if (name !== 'player') { stopTimer(); stopRest(); stopElapsed(); pausePlVideo(); }
     var viewEl = document.getElementById('view-' + name);
@@ -1311,6 +1359,7 @@
     if (name === 'progress') renderProgress();
     if (name === 'diet') prefillDiet();
     if (name === 'profile') loadProfileForm();
+    if (name === 'profile') initAccount();
     if (name === 'home') { refreshHomeStats(); renderToday(); }
   }
   function proInfo() {
@@ -1731,6 +1780,7 @@
     var data = loadProgress();
     data.logs.push({ d: dayStr(new Date()), t: cur.title, sid: curId, mins: actualMins, kcal: kcal });
     var saved = saveProgress(data);
+    cloudInsert('workout_logs', { session_name: cur.title, minutes: actualMins, kcal_est: kcal });
     document.getElementById('pl-bar').style.width = "100%";
     document.getElementById('pl-main').style.display = 'none';
     document.getElementById('pl-nav').style.display = 'none';
@@ -1940,6 +1990,7 @@
     var data = loadProgress(), today = dayStr(new Date());
     data.water[today] = Math.max(0, Math.min(30, (data.water[today] || 0) + d));
     saveProgress(data); renderProgress();
+    cloudUpsertWater(data.water[today], today);
   }
   function waterGoalChange(d) {
     var data = loadProgress();
@@ -2113,6 +2164,7 @@
     if (ex) ex.w = v; else data.weights.push({ d: today, w: v });
     data.weights.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
     saveProgress(data); renderProgress();
+    cloudInsert('weight_logs', { weight_kg: v, logged_on: today });
   }
   function renderWeights(data) {
     var list = document.getElementById('wt-list'), sum = document.getElementById('wt-summary'), ch = document.getElementById('wt-chart');
@@ -2144,6 +2196,7 @@
     var data = loadProgress();
     data.prs.push({ d: dayStr(new Date()), n: n.replace(/</g, "&lt;"), v: v.replace(/</g, "&lt;") });
     saveProgress(data); renderProgress();
+    cloudInsert('personal_records', { name: n, value: v });
   }
   function delPR(i) { var data = loadProgress(); data.prs.splice(i, 1); saveProgress(data); renderProgress(); }
   function renderPRs(data) {
@@ -2154,6 +2207,136 @@
     el.innerHTML = html;
   }
 
+  /* ---------- Optional accounts & cloud sync (Supabase) ----------
+     Inactive until SUPABASE_URL and SUPABASE_ANON_KEY are filled in above.
+     Local storage stays the source of truth. Sync is opt-in and OFF by
+     default, and only ever sends NEW entries -- the existing on-device
+     history is never uploaded. The Supabase library is loaded lazily,
+     only when the Account area (My Profile) is opened. */
+  var SYNC_KEY = "fitapp_sync_v1";
+  var sbClient = null, sbUser = null, sbLoading = false;
+  function cloudConfigured() { return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+  function syncOn() { try { return localStorage.getItem(SYNC_KEY) === "1"; } catch (e) { return false; } }
+  function acctMsg(text) { var m = document.getElementById('acct-msg'); if (m) m.textContent = text; }
+  function initAccount() {
+    var off = document.getElementById('acct-off'), on = document.getElementById('acct-on');
+    if (!off || !on) return;
+    if (!cloudConfigured()) { off.style.display = 'block'; on.style.display = 'none'; return; }
+    off.style.display = 'none'; on.style.display = 'block';
+    ensureSupabase(function () { refreshAcctUI(); });
+  }
+  function ensureSupabase(cb) {
+    if (sbClient) { cb(); return; }
+    if (window.supabase && window.supabase.createClient) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); wireAuth(); cb(); return; }
+    if (sbLoading) { var t = setInterval(function () { if (sbClient || !sbLoading) { clearInterval(t); if (sbClient) cb(); } }, 200); return; }
+    sbLoading = true;
+    var s = document.createElement('script');
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    s.onload = function () { sbLoading = false; if (window.supabase && window.supabase.createClient) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); wireAuth(); } else { acctMsg("Sign-in could not load (network problem). Your data is safe on this device."); } cb(); };
+    s.onerror = function () { sbLoading = false; acctMsg("Sign-in could not load (network problem). Your data is safe on this device."); };
+    document.head.appendChild(s);
+  }
+  function wireAuth() {
+    sbClient.auth.getSession().then(function (r) { sbUser = (r.data && r.data.session) ? r.data.session.user : null; refreshAcctUI(); });
+    sbClient.auth.onAuthStateChange(function (_evt, session) { sbUser = session ? session.user : null; refreshAcctUI(); });
+  }
+  function refreshAcctUI() {
+    var form = document.getElementById('acct-form'), userBox = document.getElementById('acct-user');
+    if (!form || !userBox) return;
+    if (sbUser) {
+      form.style.display = 'none'; userBox.style.display = 'block';
+      document.getElementById('acct-user-email').textContent = sbUser.email || "";
+      document.getElementById('acct-sync').checked = syncOn();
+    } else {
+      form.style.display = 'block'; userBox.style.display = 'none';
+    }
+  }
+  function acctCreds() {
+    var e = document.getElementById('acct-email').value.trim(), p = document.getElementById('acct-pass').value;
+    if (!e || !p) { acctMsg("Enter your email and password first."); return null; }
+    return { email: e, password: p };
+  }
+  function acctRegister() {
+    var c = acctCreds(); if (!c) return;
+    ensureSupabase(function () {
+      if (!sbClient) return;
+      acctMsg("Creating your account\u2026");
+      sbClient.auth.signUp(c).then(function (r) {
+        if (r.error) acctMsg("Registration failed: " + r.error.message);
+        else if (r.data && r.data.session) acctMsg("Account created \u2014 you are signed in.");
+        else acctMsg("Account created. Check your email to confirm it, then log in.");
+      });
+    });
+  }
+  function acctLogin() {
+    var c = acctCreds(); if (!c) return;
+    ensureSupabase(function () {
+      if (!sbClient) return;
+      acctMsg("Signing you in\u2026");
+      sbClient.auth.signInWithPassword(c).then(function (r) {
+        if (r.error) acctMsg("Login failed: " + r.error.message);
+        else acctMsg("Signed in.");
+      });
+    });
+  }
+  function acctLogout() {
+    if (!sbClient) return;
+    sbClient.auth.signOut().then(function () { acctMsg("Signed out. Your on-device data is unchanged."); });
+  }
+  function acctReset() {
+    var e = document.getElementById('acct-email').value.trim();
+    if (!e) { acctMsg("Enter your email above first, then tap Forgot password."); return; }
+    ensureSupabase(function () {
+      if (!sbClient) return;
+      sbClient.auth.resetPasswordForEmail(e).then(function (r) {
+        if (r.error) acctMsg("Reset failed: " + r.error.message);
+        else acctMsg("Password reset email sent \u2014 check your inbox.");
+      });
+    });
+  }
+  function acctSyncToggle() {
+    var on = document.getElementById('acct-sync').checked;
+    try { localStorage.setItem(SYNC_KEY, on ? "1" : "0"); } catch (e) {}
+    acctMsg(on ? "Sync is ON. New entries will also save to your account." : "Sync is OFF. Nothing will be uploaded.");
+  }
+  function syncFail() { acctMsg("Cloud sync note: the last upload did not go through (offline, or the session expired). Your data is safe on this device."); }
+  function cloudInsert(table, row) {
+    if (!cloudConfigured() || !syncOn() || !sbClient || !sbUser) return;
+    row.user_id = sbUser.id;
+    sbClient.from(table).insert(row).then(function (r) { if (r.error) syncFail(); });
+  }
+  function cloudUpsertWater(glasses, day) {
+    if (!cloudConfigured() || !syncOn() || !sbClient || !sbUser) return;
+    sbClient.from('water_logs').upsert({ user_id: sbUser.id, glasses: glasses, logged_on: day }, { onConflict: 'user_id,logged_on' }).then(function (r) { if (r.error) syncFail(); });
+  }
+
+  /* ---------- Optional ads (Google AdSense) ----------
+     Slots stay completely hidden until ADSENSE_CLIENT is filled in. */
+  function initAds() {
+    if (!ADSENSE_CLIENT) return;
+    var slots = document.querySelectorAll('.ad-slot');
+    if (!slots.length) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADSENSE_CLIENT);
+    s.crossOrigin = "anonymous";
+    document.head.appendChild(s);
+    slots.forEach(function (slot) {
+      slot.classList.add('ad-on');
+      var lab = document.createElement('span');
+      lab.className = 'ad-lab'; lab.textContent = "Advertisement";
+      slot.appendChild(lab);
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', ADSENSE_CLIENT);
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      slot.appendChild(ins);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  }
+
   document.querySelectorAll('section.view.active video[data-hero]').forEach(function (v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-hero'); if (v.getAttribute('data-poster') && !v.getAttribute('poster')) v.setAttribute('poster', v.getAttribute('data-poster')); if (!REDUCED_MOTION) { var hp = v.play(); if (hp && hp.catch) hp.catch(function () {}); } });
   document.querySelectorAll('.card[onclick], .item.locked[onclick], .plan[onclick]').forEach(function (el) {
     el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
@@ -2162,6 +2345,7 @@
   renderToday();
   refreshHomeStats();
   renderDashboard();
+  initAds();
 </script>
 </body>
 </html>
