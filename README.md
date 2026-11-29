@@ -9,7 +9,6 @@ A fitness app by **Zabi Ullah**, built via GitHub.
 4. **Dance Fitness**
 5. **Cycling**
 6. **Running**
-7. **Cricket**
 
 ## Structure
 - `APP-PLAN.md` — the full plan and decisions
