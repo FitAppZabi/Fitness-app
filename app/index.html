@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FitApp — Football Training & Fitness</title>
+<title>FitApp Zabi — Football Training & Fitness</title>
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
 <style>
@@ -89,7 +89,7 @@
   .stat { background:#14211b; border:1px solid #22392d; border-radius:14px; padding:14px 6px; text-align:center; }
   .stat-num { font-size:24px; font-weight:800; color:#4ade80; }
   .stat-lab { font-size:11px; color:#9fc3ae; margin-top:3px; }
-  .goal-btn { background:#22392d; color:#eef4f1; border:1px solid #2f4a3a; border-radius:99px; width:34px; height:34px; font-size:18px; font-weight:800; cursor:pointer; font-family:inherit; vertical-align:middle; }
+  .goal-btn { background:#22392d; color:#eef4f1; border:1px solid #2f4a3a; border-radius:99px; width:40px; height:40px; min-width:40px; font-size:18px; font-weight:800; cursor:pointer; font-family:inherit; vertical-align:middle; }
   .recent-row { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#c4d8cc; padding:6px 0; border-bottom:1px solid #1d2f26; }
   .recent-row:last-child { border-bottom:none; }
   nav { position:fixed; bottom:0; left:0; right:0; background:#0d1512; border-top:1px solid #22392d; display:flex; }
@@ -134,18 +134,73 @@
   .badge-chip.earned { background:linear-gradient(135deg,#241d05,#14211b); border-color:#facc1566; color:#fde68a; font-weight:700; }
   .meal p strong { color:#eef4f1; }
   #diet-result { background:#0d1a13; border:1px solid #2f4a3a; border-radius:10px; padding:12px; font-size:13.5px; line-height:1.55; color:#dcebe1; }
+
+  /* === Master upgrade: dashboard, charts, player extras, legal, a11y === */
+  .dash { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:12px; }
+  .dash .stat-num { font-size:20px; }
+  .welcome-card { margin-bottom:12px; background:linear-gradient(135deg,#0b3d2e,#127a4a); border-color:#22c55e55; cursor:default; }
+  .welcome-card p { color:#dcebe1; font-size:13.5px; line-height:1.55; }
+  .rec-btn { display:block; width:100%; text-align:left; background:#0d1a13; border:1px solid #2f4a3a; color:#eef4f1; border-radius:12px; padding:11px 13px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:8px; }
+  .rec-btn small { display:block; color:#9fc3ae; font-weight:600; font-size:12px; margin-top:2px; }
+  .rec-btn:active { transform:scale(.99); }
+  .bars { display:flex; align-items:flex-end; gap:6px; height:90px; margin-top:10px; }
+  .bar-col { flex:1; text-align:center; }
+  .bar { background:linear-gradient(180deg,#4ade80,#127a4a); border-radius:6px 6px 0 0; min-height:3px; margin:0 auto; width:70%; }
+  .bar-lab { font-size:10.5px; color:#9fc3ae; margin-top:5px; }
+  .bar-val { font-size:10.5px; color:#c4d8cc; font-weight:700; }
+  .vid-soon { display:none; border:1px dashed #2f4a3a; border-radius:12px; padding:18px 14px; text-align:center; color:#9fc3ae; font-size:13.5px; line-height:1.5; margin-bottom:14px; background:#0d1512; }
+  .vid-soon strong { color:#eef4f1; display:block; font-size:15px; margin-bottom:4px; }
+  .pl-elapsed { font-size:12.5px; color:#7fb08f; font-weight:700; letter-spacing:.4px; margin-bottom:10px; }
+  .set-row { display:none; align-items:center; gap:10px; margin-top:12px; background:#0d1a13; border:1px solid #2f4a3a; border-radius:12px; padding:10px 12px; }
+  .set-row .set-lab { flex:1; font-size:14px; font-weight:700; }
+  .rest-card { display:none; background:#14211b; border:1px solid #facc1566; border-radius:16px; padding:20px 16px; margin-bottom:12px; text-align:center; }
+  .rest-card .pl-timer { color:#facc15; }
+  .legal h4 { margin:16px 0 6px; font-size:15px; }
+  .legal p, .legal li { font-size:13.5px; color:#c4d8cc; line-height:1.6; }
+  .legal ul { padding-left:18px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .card:focus-visible { outline:2px solid #4ade80; outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  @media (min-width:768px) { .grid { grid-template-columns:1fr 1fr 1fr; } .dash { grid-template-columns:repeat(6,1fr); } main { max-width:860px; } }
+  @media (max-width:380px) { .dash { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>⚽ FitApp</h1>
-  <p>Football training first — plus gym, yoga, cycling, running & cricket</p>
+  <h1>⚽ FitApp Zabi</h1>
+  <p>Train like a pro — football first, plus gym, yoga, cycling, running & cricket</p>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field" data-hero="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4"></video></div>
+    <div class="card welcome-card">
+      <div class="icon">👋</div>
+      <h3 id="welcome-title">Welcome to FitApp Zabi</h3>
+      <p id="welcome-text">Premium training for football, gym, running, cycling, yoga and cricket — plus home workouts, recovery and fuel. Set up your profile and FitApp Zabi will recommend the right training for your goal.</p>
+      <button class="btn-small" id="profile-btn" onclick="show('profile')">🎯 Set up my profile</button>
+      <button class="btn-small btn-alt" onclick="show('progress')">📊 My Progress</button>
+    </div>
+    <div class="dash" id="home-dash">
+      <div class="stat"><div class="stat-num" id="hd-streak">0</div><div class="stat-lab">Day streak 🔥</div></div>
+      <div class="stat"><div class="stat-num" id="hd-week">0</div><div class="stat-lab">Minutes this week</div></div>
+      <div class="stat"><div class="stat-num" id="hd-kcal">0</div><div class="stat-lab">Calories (est.)</div></div>
+      <div class="stat"><div class="stat-num" id="hd-workouts">0</div><div class="stat-lab">Workouts done</div></div>
+      <div class="stat"><div class="stat-num" id="hd-water">0</div><div class="stat-lab">Water today 💧</div></div>
+      <div class="stat"><div class="stat-num" id="hd-steps">0</div><div class="stat-lab">Steps today 👣</div></div>
+    </div>
+    <div class="card" id="continue-card" style="margin-bottom:12px;display:none">
+      <div class="icon">⏩</div>
+      <h3>Continue Workout</h3>
+      <p id="continue-text">Pick up your last session again.</p>
+      <button class="btn-small" id="continue-btn">▶ Restart last session</button>
+    </div>
+    <div class="card" style="margin-bottom:12px;cursor:default">
+      <div class="icon">✨</div>
+      <h3>Recommended for You</h3>
+      <p id="rec-intro">Start with these — set up your profile for recommendations matched to your goal.</p>
+      <div id="rec-list"></div>
+    </div>
     <div class="card today-card">
       <div class="icon">🎯</div>
       <h3>Today's Session</h3>
@@ -206,6 +261,7 @@
       <p>Mobility &amp; recovery for hard-working hands — desk, gaming, gym &amp; cricket — free</p>
     </div>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+    <p class="fineprint"><a href="#" onclick="show('legal');return false" style="color:#7fb08f">Privacy Policy &amp; Terms of Use</a></p>
   </section>
 
   <!-- FOOTBALL -->
@@ -213,7 +269,7 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">⚽ Football Training</h2>
     <p class="sub">Start with these core drills. Train 4–5 days a week, rest at least 1 full day.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field"><source src="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field" data-hero="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4"></video></div>
 
     <button class="btn-play" onclick="startSession('footballFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Cone Dribbling — Close Control</h4>
@@ -240,10 +296,12 @@
       <p>Mon: Skills + dribbling · Tue: Speed & sprints · Wed: Rest or light yoga · Thu: Passing + finishing · Fri: Strength (legs & core) · Sat: Match or small-sided game · Sun: Full rest.</p>
       <div class="meta">WEEKLY PLAN</div></div>
 
+    <div class="item"><h4>⚠️ Safety first</h4><p>Warm up for 5–10 minutes before every session, wear boots suited to your surface, and never sprint on a tight hamstring — a small strain costs weeks. Drink water before, during and after training, and stop if you feel dizzy or unwell.</p></div>
+
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
-    <div class="item pro-intro"><div class="media in-item"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player juggling and controlling the ball"><source src="https://videos.pexels.com/video-files/6078265/6078265-sd_960_540_25fps.mp4" type="video/mp4"></video></div><h4>🏆 Elite Football System <span class="badge">PRO</span></h4>
-      <p>Our deepest program: 8 weeks, 5 sessions a week, built like a pro academy block. Every week has one clear mission, exact sessions and a test at the end so you can measure the jump.</p>
+    <div class="item pro-intro"><div class="media in-item"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player juggling and controlling the ball" data-hero="https://videos.pexels.com/video-files/6078265/6078265-sd_960_540_25fps.mp4"></video></div><h4>🏆 Elite Football System <span class="badge">PRO</span></h4>
+      <p>Our deepest program: 8 weeks, 5 sessions a week, built like a pro academy block. Every week has one clear mission and exact sessions, with benchmark tests in Week 1 and re-tests in Weeks 5, 7 and 8 so you can measure the jump. Feeling beaten up? Repeat any week at about 80% volume — progress beats burnout.</p>
       <p><strong>Full map:</strong> Week 1 Foundation & Ball Mastery · Week 2 Explosive Speed · Week 3 Agility & Change of Direction · Week 4 First Touch & Passing Under Pressure · Week 5 Finishing School · Week 6 Match Engine · Week 7 Strength & Power · Week 8 Match Week & Peak.</p>
       <p><strong>Outcomes:</strong> faster first step, clean first touch with both feet, more first-time finishes on target, and the engine to still be sprinting in the 90th minute.</p>
       <p><strong>How you progress:</strong> hit the week's target scores twice and you move up a level in the next block; miss them and the week repeats at 10% less volume — never more.</p>
@@ -254,7 +312,7 @@
       <p><strong>Baseline tests (Day 1, write them down):</strong> 30 m sprint time · juggling record · 10 first-time shots — count how many hit the corners.</p>
       <p><strong>Mon — Ball mastery circuit ×3 rounds:</strong> toe taps ×30, sole rolls ×20 each foot, inside-outside touches ×20, pull-push turns ×10 each foot. Rest 60 sec between rounds.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/43491/43491-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/43491/43491-720.mp4" aria-label="Skilled footballer demonstrating ball juggling prowess"></video></p>
       <p><strong>Tue — Wall work:</strong> 1-touch passing 4×2 min, 2-touch control-and-pass 4×2 min, first touch out of the air (throw, control, pass) 3×10 each foot.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/737/737-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/737/737-720.mp4" aria-label="Two men playing with a soccer ball"></video></p>
-      <p><strong>Thu — Dribbling progression:</strong> cone weave at 60% → 80% → full speed, 6 runs each; weak-foot-only round; finish each run with a shot.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/42529/42529-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/42529/42529-720.mp4" aria-label="Feet of a skillful soccer player dribbling"></video></p>
+      <p><strong>Wed — Dribbling progression:</strong> cone weave at 60% → 80% → full speed, 6 runs each; weak-foot-only round; finish each run with a shot.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/42529/42529-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/42529/42529-720.mp4" aria-label="Feet of a skillful soccer player dribbling"></video></p>
       <p><strong>Fri — Touch ladder:</strong> partner or wall serves at different heights — thigh, chest, half-volley control — 5×6 each height.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/2915/2915-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/2915/2915-720.mp4" aria-label="Soccer football player tries an overhead kick"></video></p>
       <p><strong>Sat — Play:</strong> 20 min small-sided game or free play. Apply one rule: two touches maximum.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/41372/41372-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/41372/41372-720.mp4" aria-label="Soccer match on a grass court from above"></video></p>
       <div class="meta">WEEK 1 OF 8 · FULL DETAIL · FREE PREVIEW</div></div>
@@ -268,7 +326,7 @@
       <div class="meta">WEEK 2 OF 8 · 5 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 3 — Agility & Change of Direction</h4>
-      <p><strong>Mon — Deceleration school:</strong> sprint and stick, 8×15 m with a 2-sec hold<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40755/40755-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40755/40755-720.mp4" aria-label="Athletic man going up and down steps"></video></p>
+      <p><strong>Mon — Deceleration school:</strong> sprint and stick, 8×15 m with a 2-sec hold</p>
       <p><strong>Tue — 5-10-5 shuttle + T-drill:</strong> 4 sets of each, full recovery between sets<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/42546/42546-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/42546/42546-720.mp4" aria-label="Jumps of a football player in a training"></video></p>
       <p><strong>Wed — Reactive agility:</strong> partner mirror and call-out drills, 6×20 sec<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/2910/2910-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/2910/2910-720.mp4" aria-label="Urban soccer players dribbling the ball"></video></p>
       <p><strong>Fri — Agility with the ball:</strong> slalom + cut moves, 6 runs each direction<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/2917/2917-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/2917/2917-720.mp4" aria-label="Football player dribbling to the defender"></video></p>
@@ -294,13 +352,13 @@
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 6 — Match Engine</h4>
       <p><strong>Mon — Repeat-sprint ability:</strong> 10×30 m, 25-sec recovery between reps<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52135/52135-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52135/52135-720.mp4" aria-label="A young beautiful woman sets up his smartfit watch and starts running"></video></p>
       <p><strong>Tue — Tempo intervals:</strong> 4×4 min at match tempo, 3 min easy between<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44361/44361-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44361/44361-720.mp4" aria-label="The camera follows a young couple jogging through nature"></video></p>
-      <p><strong>Wed — Technical recovery:</strong> ball mastery and skills at speed, low intensity<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/42524/42524-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/42524/42524-720.mp4" aria-label="Practicing ball juggling on a soccer field"></video></p>
+      <p><strong>Wed — Technical recovery:</strong> easy ball mastery and juggling at low intensity — no sprints today<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/42524/42524-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/42524/42524-720.mp4" aria-label="Practicing ball juggling on a soccer field"></video></p>
       <p><strong>Fri — High-intensity small-sided games:</strong> 4×4 min, short rest<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/43482/43482-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/43482/43482-720.mp4" aria-label="Semi-professional soccer match"></video></p>
       <p><strong>Sat — Match simulation:</strong> 2×25 min with work-rate targets<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/4576/4576-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/4576/4576-720.mp4" aria-label="Soccer players playing on a field"></video></p>
       <div class="meta">WEEK 6 OF 8 · 5 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 7 — Strength & Power for Footballers</h4>
-      <p><strong>Mon — Lower-body strength:</strong> squat pattern 4×5 + Nordic curls 3×4<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44425/44425-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44425/44425-720.mp4" aria-label="Athletic woman working out throwing a weighted ball"></video></p>
+      <p><strong>Mon — Lower-body strength:</strong> squat pattern 4×5 + Nordic curls 3×4 (Nordics: full warm-up first, ankles anchored, lower as slowly as you can)<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44425/44425-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44425/44425-720.mp4" aria-label="Athletic woman working out throwing a weighted ball"></video></p>
       <p><strong>Tue — Plyometrics + core:</strong> box jumps and bounds 5×4, core circuit<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/759/759-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/759/759-720.mp4" aria-label="Man and woman doing box jump"></video></p>
       <p><strong>Wed — Technical top-up:</strong> weak-foot passing ladder, low load<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/2267/2267-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/2267/2267-720.mp4" aria-label="Football player kicking the ball"></video></p>
       <p><strong>Fri — Single-leg power:</strong> split squats 4×6 + single-leg hops 4×5<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52316/52316-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52316/52316-720.mp4" aria-label="A young shirtless man on his fitness training session doing jumping lunges at the gym"></video></p>
@@ -325,20 +383,23 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🏋️ Gym</h2>
     <p class="sub">Simple starter split. Add weight only when your form is perfect.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Man lifting a heavy barbell in the gym"><source src="https://videos.pexels.com/video-files/5319089/5319089-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Man lifting a heavy barbell in the gym" data-hero="https://videos.pexels.com/video-files/5319089/5319089-sd_960_540_25fps.mp4"></video></div>
     <button class="btn-play" onclick="startSession('gymFree')">▶ Start Guided Workout</button>
+    <p class="sub" style="margin-top:2px">The guided session is a full-body starter workout. Across your week, follow the 3-day Push / Pull / Legs split below.</p>
     <div class="item"><h4>Day 1 — Push</h4><p>Push-ups or bench press, shoulder press, triceps dips. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 2 — Pull</h4><p>Rows, pull-ups or lat pulldown, biceps curls. 3 sets of 8–12 reps each.</p><div class="meta">45 MIN</div></div>
     <div class="item"><h4>Day 3 — Legs & Core</h4><p>Squats, lunges, Romanian deadlift, plank 3 × 45 seconds.</p><div class="meta">50 MIN</div></div>
 
+    <div class="item"><h4>⚠️ Safety first</h4><p>Never attempt a heavy 1–3 rep max without a spotter or safety bars. Warm up with lighter sets before heavy work, and end a set when your form breaks down — not after. Sharp joint pain means stop and reassess, not push through.</p></div>
+
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
     <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/841125/pexels-photo-841125.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Man holding a loaded barbell in the gym" loading="lazy" decoding="async"></div><h4>🏆 12-Week Strength & Muscle System <span class="badge">PRO</span></h4>
-      <p>A proper progressive program — Push / Pull / Legs twice a week (or a 4-day version), with the exact sets, reps and the rule for when to add weight. No guessing, no random workouts.</p>
+      <p>A proper progressive program — Push / Pull / Legs, six days a week: three fully detailed training days each week (Days 1–3, below), and Days 4–6 repeat the same three days with dumbbell variations (dumbbell bench for barbell bench, dumbbell rows, goblet squats) and 1 extra rep per set. Day 7 is full rest. Short on time? Run Days 1–3 only — a complete 3-day version of the same system.</p>
       <p><strong>Full map:</strong> Weeks 1–4 Foundation Strength (technique + base loads) · Weeks 5–8 Hypertrophy Block (volume & muscle) · Weeks 9–12 Strength Peak (heavy work + test week).</p>
       <p><strong>Outcomes:</strong> measurable jumps on bench, squat and deadlift, visible muscle gain, and a repeatable system you can run again heavier.</p>
-      <p><strong>How you progress:</strong> when every set of a lift tops its rep range with clean form, add 2.5 kg (upper body) or 5 kg (lower body) next session. Two stalled sessions in a row: drop 10% and rebuild.</p>
-      <div class="meta">12 WEEKS · 4–6 DAYS/WEEK · PRO</div></div>
+      <p><strong>How you progress:</strong> when you hit the target reps on every set of a lift with clean form, add 2.5 kg (upper-body lifts) or 5 kg (lower-body lifts) next session. Two stalled sessions in a row: drop 10% and rebuild.</p>
+      <div class="meta">12 WEEKS · 6 DAYS/WEEK (DAYS 1–3 ×2) OR 3 · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Foundation: Your Starting Loads <span class="badge free">FREE PREVIEW</span></h4>
       <button class="btn-play pro-play" onclick="startSession('gymPro1')">▶ Play Week 1 — Free Preview</button>
@@ -346,75 +407,75 @@
       <p><strong>Day 2 — Pull:</strong> Deadlift 3×5 · Pull-ups or lat pulldown 4×8 · Barbell row 3×10 · Face pulls 3×15 · Barbell curls 3×10.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/47891/47891-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/47891/47891-720.mp4" aria-label="Close up of a person lifting a heavy barbell in the gym"></video></p>
       <p><strong>Day 3 — Legs:</strong> Back squat 4×6 · Romanian deadlift 3×8 · Walking lunges 3×10 each leg · Calf raises 4×12 · Plank 3×60 sec.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44438/44438-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44438/44438-720.mp4" aria-label="Woman and man doing squats together in a gym"></video></p>
       <p><strong>Days 4–6:</strong> Repeat Days 1–3 with dumbbell variations and 1 extra rep per set. Day 7: full rest.</p>
-      <p><strong>The progression rule (whole program):</strong> when you hit the top of the rep range on every set with clean form, add 2.5 kg next session. Week 1's job is finding honest starting weights — leave 2 reps in the tank.</p>
-      <p><strong>Week 1 sessions:</strong> Push: bench 4×6, incline DB 3×10, overhead press 3×8, lateral raises 3×15, pushdowns 3×12 · Pull: deadlift 3×5, rows 4×8, face pulls 3×15, curls 3×10 · Legs: squat 4×6, Romanian deadlift 3×8, lunges 3×10 each leg, calf raises 4×12.</p>
+      <p><strong>The progression rule (whole program):</strong> when you hit the target reps on every set with clean form, add 2.5 kg (upper-body lifts) or 5 kg (lower-body lifts) next session. Week 1's job is finding honest starting weights — leave 2 reps in the tank.</p>
+      <p><strong>Week 1 sessions:</strong> Push: bench 4×6, incline DB 3×10, overhead press 3×8, lateral raises 3×15, pushdowns 3×12 · Pull: deadlift 3×5, pull-ups or lat pulldown 4×8, barbell row 3×10, face pulls 3×15, curls 3×10 · Legs: squat 4×6, Romanian deadlift 3×8, lunges 3×10 each leg, calf raises 4×12, plank 3×60 sec.</p>
       <div class="meta">WEEK 1 OF 12 · FULL DETAIL · FREE PREVIEW</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 2 — Progressive Overload Begins</h4>
       <p><strong>Push — Bench press 4×6:</strong> incline DB press 3×10, overhead press 3×8, lateral raises 3×12, pushdowns 3×12 — add 2.5 kg if Week 1 topped out<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100538/1725384701/100538-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100538/1725384701/100538-video-720.mp4" aria-label="Man exercising on chest press machine in gym"></video></p>
       <p><strong>Pull — Deadlift 3×5:</strong> barbell rows 4×8, face pulls 3×15, barbell curls 3×10<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/47890/47890-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/47890/47890-720.mp4" aria-label="Man in sportswear doing a deadlift at the gym"></video></p>
       <p><strong>Legs — Squat 4×6:</strong> Romanian deadlift 3×8, walking lunges 3×10, calf raises 4×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52117/52117-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52117/52117-720.mp4" aria-label="A young woman, dressed in a snugly-fitting black outfit doing squats at the gym"></video></p>
-      <div class="meta">WEEK 2 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 2 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 3 — Progressive Overload — Volume Up</h4>
-      <p><strong>Push — Bench press 4×7:</strong> incline DB press 3×11, overhead press 3×9, lateral raises 3×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100534/1725384219/100534-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100534/1725384219/100534-video-720.mp4" aria-label="Man using chest press machine at gym"></video></p>
+      <p><strong>Push — Bench press 4×7:</strong> incline DB press 3×11, overhead press 3×9, lateral raises 3×15, pushdowns 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100534/1725384219/100534-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100534/1725384219/100534-video-720.mp4" aria-label="Man using chest press machine at gym"></video></p>
       <p><strong>Pull — Deadlift 3×6:</strong> pull-ups 4 sets to near-failure, rows 4×9, hammer curls 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48971/48971-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48971/48971-720.mp4" aria-label="Athletic woman performs traction deadlift at gym"></video></p>
       <p><strong>Legs — Squat 4×7:</strong> hip thrust 3×10, Romanian deadlift 3×9, calf raises 4×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52111/52111-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52111/52111-720.mp4" aria-label="A young woman wearing a black snugly outfit is on her fitness routine doing squats holding dumbbells on each hand"></video></p>
-      <div class="meta">WEEK 3 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 3 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
-    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 4 — Phase 1 Peak + Deload Check</h4>
+    <div class="item locked" onclick="show('pro')"><h4>🔒 Week 4 — Phase 1 Peak</h4>
       <p><strong>Push — Bench press 4×8:</strong> overhead press 4×8, dips 3×10, pushdowns 3×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100537/1725384403/100537-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100537/1725384403/100537-video-720.mp4" aria-label="Man working out on a chest press machine in a gym"></video></p>
       <p><strong>Pull — Deadlift 4×5:</strong> rows 4×10, face pulls 3×15, curls 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48970/48970-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48970/48970-720.mp4" aria-label="Athletic woman performs traction deadlift"></video></p>
-      <p><strong>Legs — Squat 4×8:</strong> Romanian deadlift 3×10, leg press 3×12 — end of week: joints and sleep review before Phase 2 loads<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52106/52106-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52106/52106-720.mp4" aria-label="A young woman wearing a black sportswear outfit performs squats holding a russian dumbbell on her fitness routine"></video></p>
-      <div class="meta">WEEK 4 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <p><strong>Legs — Squat 4×8:</strong> Romanian deadlift 3×10, leg press 3×12 — end of week: review joints and sleep before Phase 2 loads; if either is suffering, repeat this week with one set cut from every exercise (a deload)<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52106/52106-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52106/52106-720.mp4" aria-label="A young woman wearing a black sportswear outfit performs squats holding a russian dumbbell on her fitness routine"></video></p>
+      <div class="meta">WEEK 4 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 5 — Hypertrophy Block — New Angles</h4>
       <p><strong>Push — Incline bench press 4×10:</strong> cable fly 3×12, overhead press 3×10, pushdowns 3×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/36692/36692-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/36692/36692-720.mp4" aria-label="Male bodybuilder doing chest exercises with dumbbells"></video></p>
       <p><strong>Pull — Lat pulldown 4×12:</strong> seated cable row 3×12, chest-supported row 3×10, preacher curls 3×10<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100549/1725385782/100549-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100549/1725385782/100549-video-720.mp4" aria-label="Man Working Out on a Lat Pulldown Machine"></video></p>
       <p><strong>Legs — Leg press or hack squat 4×12:</strong> lying leg curl 3×12, walking lunges 3×12 steps, calf raises 4×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100520/1725382896/100520-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100520/1725382896/100520-video-720.mp4" aria-label="Woman using a leg press machine in the gym"></video></p>
-      <div class="meta">WEEK 5 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 5 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 6 — Hypertrophy — Volume Peak</h4>
       <p><strong>Push — Bench press 5×8:</strong> incline DB press 4×10, lateral raises 4×15, pushdowns 4×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100539/1725384745/100539-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100539/1725384745/100539-video-720.mp4" aria-label="Man working out on chest press machine in gym"></video></p>
       <p><strong>Pull — Deadlift 4×6:</strong> chest-supported row 4×10, pull-ups 4×8, incline curls 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/49436/49436-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/49436/49436-720.mp4" aria-label="Woman practicing a deadlift in a home gym"></video></p>
       <p><strong>Legs — Squat 5×8:</strong> Romanian deadlift 4×10, Bulgarian split squat 3×8, calf raises 4×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52082/52082-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52082/52082-720.mp4" aria-label="A muscular shirtless young man doing squats and lifting dumbbells on his fitness routine"></video></p>
-      <div class="meta">WEEK 6 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 6 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 7 — Hypertrophy — Strength Blend</h4>
       <p><strong>Push — Overhead press focus 5×6:</strong> close-grip bench 4×8, cable fly 3×12, lateral raises 3×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48541/48541-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48541/48541-720.mp4" aria-label="Muscled man lifting a barbell over his head"></video></p>
       <p><strong>Pull — Weighted pull-ups 5×5:</strong> barbell rows 4×8, face pulls 4×15, curls 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44410/44410-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44410/44410-720.mp4" aria-label="Muscular man doing pull-ups on a bar"></video></p>
       <p><strong>Legs — Front squat 4×8:</strong> hip thrust 4×10, leg curl 3×12, calf raises 5×10<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/727/727-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/727/727-720.mp4" aria-label="Man and woman using Russian kettlebell"></video></p>
-      <div class="meta">WEEK 7 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 7 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 8 — Hypertrophy — Phase Test</h4>
       <p><strong>Push — Bench press volume test 5×10:</strong> incline DB press 4×12, pushdowns 4×15<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100545/1725385175/100545-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100545/1725385175/100545-video-720.mp4" aria-label="Man in a Weightlifting Session"></video></p>
       <p><strong>Pull — Deadlift 5×5:</strong> pull-up volume: 50 total reps, barbell curls 4×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48167/48167-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48167/48167-720.mp4" aria-label="Man lifting a barbell at the gym"></video></p>
       <p><strong>Legs — Squat 5×10:</strong> leg press 4×15, leg curl 4×12 — log total volume and compare vs Week 5<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52115/52115-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52115/52115-720.mp4" aria-label="A strong young woman immersed on her fitness routine is doing squats and lifting dumbbells"></video></p>
-      <div class="meta">WEEK 8 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 8 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 9 — Strength Peak — Heavy Phase</h4>
       <p><strong>Push — Bench press 5×5 heavy:</strong> pin press 3×3, overhead press 3×6, pushdowns 3×12<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100546/1725385655/100546-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100546/1725385655/100546-video-720.mp4" aria-label="Man performing cable fly exercise in gym"></video></p>
       <p><strong>Pull — Deadlift 5×3:</strong> weighted rows 4×6, pull-ups 4×6, hammer curls 3×10<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48972/48972-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48972/48972-720.mp4" aria-label="A woman lifts a barbell in the gym, a fitness woman does strength exercise"></video></p>
       <p><strong>Legs — Squat 5×5 heavy:</strong> pause squats 3×3, Romanian deadlift 3×6, calf raises 4×10<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52099/52099-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52099/52099-720.mp4" aria-label="A young shirtless young man shows his physique and toned body by doing a combined exercise with squats and dumbbell lifting"></video></p>
-      <div class="meta">WEEK 9 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 9 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 10 — Strength Peak — Intensify</h4>
       <p><strong>Push — Bench press 4×4:</strong> incline DB press 3×8, weighted dips 3×8<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/24309/24309-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/24309/24309-720.mp4" aria-label="Muscular man doing push-ups in the gym"></video></p>
       <p><strong>Pull — Deadlift 4×4:</strong> weighted pull-ups 4×6, rows 4×6<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/49437/49437-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/49437/49437-720.mp4" aria-label="Man workout with weights in the gym"></video></p>
       <p><strong>Legs — Squat 4×4:</strong> Romanian deadlift 3×6, split squats 3×6 each leg<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52107/52107-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52107/52107-720.mp4" aria-label="A beautiful woman on her fitness routine dressing an all black sportswear outfit doing squats holding a Russian dumbbell"></video></p>
-      <div class="meta">WEEK 10 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 10 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 11 — Strength Peak — Taper</h4>
       <p><strong>Push — Bench press 3×3 heavy triples:</strong> overhead press 3×5 — volume down 30%<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/24434/24434-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/24434/24434-720.mp4" aria-label="Strong man doing push-ups in the gym"></video></p>
       <p><strong>Pull — Deadlift 3×3:</strong> rows 3×6, technique crisp, nothing to failure<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48168/48168-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48168/48168-720.mp4" aria-label="Two women at the gym lifting a barbell together"></video></p>
       <p><strong>Legs — Squat 3×3:</strong> hip thrust 3×8 — finish the week fresh for testing<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52116/52116-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52116/52116-720.mp4" aria-label="A young toned woman wearing snugly sportsware doing squats at the gym"></video></p>
-      <div class="meta">WEEK 11 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 11 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 12 — Test Week — Prove the 12 Weeks</h4>
       <p><strong>Push — TEST: bench press 1–3 rep max:</strong> plus max-rep push-up test — compare both vs Week 1<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/24311/24311-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/24311/24311-720.mp4" aria-label="Strong woman doing push-ups in the gym"></video></p>
       <p><strong>Pull — TEST: deadlift 1–3 rep max:</strong> plus max pull-ups — compare vs Week 1<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48161/48161-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48161/48161-720.mp4" aria-label="Woman using weights at the gym"></video></p>
       <p><strong>Legs — TEST: squat 1–3 rep max:</strong> record all results on your scorecard and set the next block<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/752/752-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/752/752-720.mp4" aria-label="Woman doing squats"></video></p>
-      <div class="meta">WEEK 12 OF 12 · 3 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
+      <div class="meta">WEEK 12 OF 12 · 6 DAYS (DAYS 1–3 DETAILED + DAYS 4–6 REPEAT) · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 📋 Benchmark Scorecard</h4>
       <p>Bench press, squat and deadlift 1–3 rep max · max pull-ups · max push-ups. Tested in Week 1, re-tested in Week 12.</p>
@@ -426,23 +487,25 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🧘 Yoga</h2>
     <p class="sub">A gentle 15-minute morning flow. Breathe slowly through the nose.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Woman doing a morning yoga and stretching flow outdoors"><source src="https://videos.pexels.com/video-files/4112417/4112417-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Woman doing a morning yoga and stretching flow outdoors" data-hero="https://videos.pexels.com/video-files/4112417/4112417-sd_960_540_30fps.mp4"></video></div>
     <button class="btn-play" onclick="startSession('yogaFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Morning Flow</h4><p>Child's pose → cat-cow ×6 → downward dog → warrior I & II each side → seated forward fold. Hold each pose 5 slow breaths.</p><div class="meta">BEGINNER · 15 MIN</div></div>
     <div class="item"><h4>Flexibility for Athletes</h4><p>Pigeon pose, hamstring stretch, hip openers and spinal twist — 1 minute each side. Ideal after football or running.</p><div class="meta">ALL LEVELS · 12 MIN</div></div>
 
+    <div class="item"><h4>⚠️ Safety first</h4><p>Practise inversions (headstand, forearm stand) only at a wall, never on a sore or injured neck, and skip them entirely with high blood pressure or eye conditions — the prep drills build the same strength safely. No pose should ever cause sharp pain.</p></div>
+
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
     <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/3822168/pexels-photo-3822168.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Women practising yoga warrior poses in a class" loading="lazy" decoding="async"></div><h4>🏆 Advanced Flow Series <span class="badge">PRO</span></h4>
-      <p>Six weeks from strong basics to a full 60-minute advanced practice — power vinyasa, arm balances, backbends and safe inversion progressions, sequenced step by step.</p>
-      <p><strong>Full map:</strong> Week 1 Power Vinyasa Foundations · Week 2 Strength Flows & Arm-Balance Prep · Week 3 Deep Hips & Backbend Progression · Week 4 Inversions, Safely · Week 5 The 60-Minute Peak Flow · Week 6 Integration, Breathwork & Mastery.</p>
+      <p>Six weeks from strong basics to a full 45-minute advanced practice — power vinyasa, arm balances, backbends and safe inversion progressions, sequenced step by step.</p>
+      <p><strong>Full map:</strong> Week 1 Power Vinyasa Foundations · Week 2 Strength Flows & Arm-Balance Prep · Week 3 Deep Hips & Backbend Progression · Week 4 Inversions, Safely · Week 5 The Peak Flow · Week 6 Integration, Breathwork & Mastery.</p>
       <p><strong>Outcomes:</strong> a confident crow pose, real progress toward headstand, open hips and shoulders, and one complete advanced flow you own.</p>
       <p><strong>How you progress:</strong> a pose level unlocks when you can hold the current one for the full time with steady breath — no steady breath, no progression.</p>
-      <div class="meta">6 WEEKS · 4–5 SESSIONS/WEEK · PRO</div></div>
+      <div class="meta">6 WEEKS · 4 SESSIONS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Power Vinyasa Foundations <span class="badge free">FREE PREVIEW</span></h4>
       <button class="btn-play pro-play" onclick="startSession('yogaPro1')">▶ Play Week 1 — Free Preview</button>
-      <p><strong>The flow (30 min, 4× this week):</strong> 3 rounds Sun Salutation A → 2 rounds Sun Salutation B → Warrior I → Warrior II → Reverse Warrior → Triangle, each side → Chair pose with 5-breath hold → Standing balance: Tree → Warrior III transitions ×3 each side → Core: boat pose 3×30 sec → Pigeon 2 min each side → Savasana 3 min.</p>
+      <p><strong>The flow (30 min — this is Session 1 of the four below):</strong> 3 rounds Sun Salutation A → 2 rounds Sun Salutation B → Warrior I → Warrior II → Reverse Warrior → Triangle, each side → Chair pose with 5-breath hold → Standing balance: Tree → Warrior III transitions ×3 each side → Core: boat pose 3×30 sec → Pigeon 2 min each side → Savasana 5 min.</p>
       <p><strong>Breath rule:</strong> one movement per breath in the salutations; 5 full breaths in every held pose. If the breath rushes, slow the flow — breath leads, body follows.</p>
       <p><strong>Technique focus:</strong> chaturanga alignment (elbows over wrists, body in one line) — film one round from the side and check.</p>
       <p><strong>Week 1 sessions:</strong></p><p>Power Flow: Sun Salutation A ×3, B ×2, warrior chain.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/892/892-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/892/892-720.mp4" aria-label="Upward and downward facing dog"></video></p><p>Standing Strength: chair holds, Tree to Warrior III.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/890/890-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/890/890-720.mp4" aria-label="Woman in Natarajasana lord of the dance pose"></video></p><p>Deep Stretch: pigeon on both sides.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/32758/32758-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/32758/32758-720.mp4" aria-label="Woman stretching her body sitting on the ground in a desert"></video></p><p>Restore: twists and a 5-minute savasana.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/32635/32635-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/32635/32635-720.mp4" aria-label="Young woman meditating on the floor with hand on chest"></video></p>
@@ -493,18 +556,20 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🚴 Cycling</h2>
     <p class="sub">Build endurance week by week.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Cyclist riding fast on a forest road"><source src="https://videos.pexels.com/video-files/5789979/5789979-sd_960_540_30fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Cyclist riding fast on a forest road" data-hero="https://videos.pexels.com/video-files/5789979/5789979-sd_960_540_30fps.mp4"></video></div>
     <button class="btn-play" onclick="startSession('cyclingFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Starter Ride</h4><p>Easy pace, flat route, 30 minutes. You should be able to talk while riding. Add 5 minutes each week.</p><div class="meta">BEGINNER · 30 MIN</div></div>
     <div class="item"><h4>Interval Ride</h4><p>Warm up 10 min → 1 min fast / 2 min easy × 6 → cool down 10 min.</p><div class="meta">INTERMEDIATE · 40 MIN</div></div>
+
+    <div class="item"><h4>⚠️ Safety first</h4><p>Wear a helmet on every ride — no exceptions. Use lights and bright clothing in traffic, check your brakes and tyre pressure every week, and carry water on any ride over 45 minutes. Ride predictably and never against traffic.</p></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
     <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/5807545/pexels-photo-5807545.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Two cyclists racing on an open road through a forest" loading="lazy" decoding="async"></div><h4>🏆 Endurance Builder <span class="badge">PRO</span></h4>
       <p>Eight structured weeks that take you from casual rides to a genuine endurance engine — zone-based training, threshold work and climbing strength, with a test at the end.</p>
       <p><strong>Full map:</strong> Week 1 Zones & Base Setup · Weeks 2–4 Aerobic Base Build (long ride grows to 2 hours) · Weeks 5–6 Threshold & Hill Power · Week 7 Over-Unders & Ride Skills · Week 8 Test Week.</p>
-      <p><strong>Outcomes:</strong> ride 3 hours comfortably, climb without blowing up, and hold a higher pace for longer — measured by the Week 8 test.</p>
-      <p><strong>How you progress:</strong> when a Zone 2 ride holds its heart-rate zone at a faster average speed two weeks running, your fitness has moved — shift your zones up and confirm it at the Week 8 FTP test.</p>
+      <p><strong>Outcomes:</strong> ride over 2 hours comfortably, climb without blowing up, and hold a higher pace for longer — measured by the Week 8 test.</p>
+      <p><strong>How you progress:</strong> when a Zone 2 ride holds its heart-rate zone at a faster average speed two weeks running, your fitness has moved — shift your zones up and confirm it at the Week 8 test ride — by power meter, heart rate, or the talk test from Week 1; all three work.</p>
       <div class="meta">8 WEEKS · 3–4 RIDES/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Zones & Base Setup <span class="badge free">FREE PREVIEW</span></h4>
@@ -514,7 +579,7 @@
       <p><strong>Ride 2 — Sweet spot intro (50 min):</strong> 15 min easy → 2×10 min sweet spot with 5 min easy between → 10 min easy.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40866/40866-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40866/40866-720.mp4" aria-label="Sportsman pedaling a bicycle on a track."></video></p>
       <p><strong>Ride 3 — Recovery spin (30 min):</strong> very easy, small gear, high cadence. Legs should feel better at the end than the start.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44322/44322-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44322/44322-720.mp4" aria-label="A couple of cyclists riding calmly through nature."></video></p>
       <p><strong>Record:</strong> your longest comfortable distance and average speed on Ride 1 — Week 8 compares against it.</p>
-      <p><strong>Week 1 sessions:</strong> Ride 1: Zone 2 endurance, 60 min · Ride 2: cadence skills, 45 min with spin-ups · Ride 3: Zone 2 endurance, 75–90 min.</p><p>Optional: bike-fit and skills check.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44331/44331-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44331/44331-720.mp4" aria-label="Pair of cyclists getting ready in a forest."></video></p>
+      <p><strong>Week 1 sessions:</strong> Ride 1: Zone 2 endurance, 60 min · Ride 2: sweet-spot intro, 50 min · Ride 3: recovery spin, 30 min · Session 4: bike-fit and skills check, 20 min easy.</p><p><strong>Session 4 — Bike-fit &amp; skills check (20 min):</strong> saddle height, cleat position and a slow-speed handling loop — set the bike up once, properly.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44331/44331-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44331/44331-720.mp4" aria-label="Pair of cyclists getting ready in a forest."></video></p>
       <div class="meta">WEEK 1 OF 8 · FULL DETAIL · FREE PREVIEW</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 2 — Aerobic Base Build</h4>
@@ -526,7 +591,7 @@
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 3 — Aerobic Base + Sweet Spot</h4>
       <p><strong>Ride 1 — Zone 2 endurance:</strong> 90 min<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48514/48514-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/48514/48514-720.mp4" aria-label="Aerial footage of a cyclist riding between trees."></video></p>
-      <p><strong>Ride 2 — Sweet-spot intro:</strong> 2×10 min at 88–93% of FTP, 5 min easy between<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40861/40861-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40861/40861-720.mp4" aria-label="Point of view of a cyclist speeding down a track."></video></p>
+      <p><strong>Ride 2 — Sweet-spot build:</strong> 3×10 min at 88–93% of FTP (or “short phrases only” by feel), 5 min easy between<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40861/40861-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40861/40861-720.mp4" aria-label="Point of view of a cyclist speeding down a track."></video></p>
       <p><strong>Ride 3 — Zone 2 + cadence drills:</strong> 75 min with high-cadence blocks<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40898/40898-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40898/40898-720.mp4" aria-label="Bottom view of the wheels of a cyclist in nature."></video></p>
       <p><strong>Ride 4 — Recovery spin:</strong> 45 min, Zone 1 only<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44339/44339-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44339/44339-720.mp4" aria-label="Boy on a bike riding slowly through a forest."></video></p>
       <div class="meta">WEEK 3 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
@@ -576,16 +641,18 @@
     <button class="back" onclick="show('home')">← All sections</button>
     <h2 class="title">🏃 Running</h2>
     <p class="sub">From first run to 5K.</p>
-    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Athlete running on an outdoor track"><source src="https://videos.pexels.com/video-files/8533454/8533454-sd_960_540_25fps.mp4" type="video/mp4"></video></div>
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Athlete running on an outdoor track" data-hero="https://videos.pexels.com/video-files/8533454/8533454-sd_960_540_25fps.mp4"></video></div>
     <button class="btn-play" onclick="startSession('runningFree')">▶ Start Guided Workout</button>
     <div class="item"><h4>Week 1 — Run/Walk</h4><p>Run 1 minute, walk 2 minutes, repeat × 8. Three sessions this week, never on back-to-back days.</p><div class="meta">BEGINNER · 24 MIN</div></div>
     <div class="item"><h4>Tempo Run</h4><p>10 min easy → 10 min at a comfortably hard pace → 5 min easy. Once a week.</p><div class="meta">INTERMEDIATE · 25 MIN</div></div>
+
+    <div class="item"><h4>⚠️ Safety first</h4><p>Build distance gradually — the 10% rule in this program exists for a reason. Wear reflective gear in low light, run against traffic where there is no pavement, and stop for sharp joint pain: soreness fades, injuries do not.</p></div>
 
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
     <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/878151/pexels-photo-878151.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Runner jogging on a tree-lined path at sunrise" loading="lazy" decoding="async"></div><h4>🏆 5K → 10K Progression <span class="badge">PRO</span></h4>
       <p>Already running 5K? This 8-week plan doubles your distance the smart way — structured intervals, tempo work and a long-run build, finishing with a 10K test.</p>
-      <p><strong>Full map:</strong> Week 1 Base + Intervals Intro · Weeks 2–3 Build (volume up, strides added) · Week 4 Cutback & Speed · Weeks 5–6 Tempo & Threshold · Week 7 Peak Week (75-min long run) · Week 8 Taper & 10K Test.</p>
+      <p><strong>Full map:</strong> Week 1 Base + Intervals Intro · Weeks 2–3 Build (volume up, strides added) · Week 4 Cutback & Speed · Weeks 5–6 Tempo & Threshold · Week 7 Peak & Taper (long run peaks at 60 min in Week 6) · Week 8 Taper & 10K Test.</p>
       <p><strong>Outcomes:</strong> a confident 10K finish, a faster 5K along the way, and the training structure to aim at a half marathon next.</p>
       <p><strong>How you progress:</strong> weekly distance grows by no more than 10%, every 4th week cuts back, and you move up only when your easy pace feels easier at the same heart rate.</p>
       <div class="meta">8 WEEKS · 4 RUNS/WEEK · PRO</div></div>
@@ -597,7 +664,7 @@
       <p><strong>Run 3 — Easy (25 min)</strong> plus 4×20 sec relaxed strides at the end.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/32809/32809-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/32809/32809-720.mp4" aria-label="Man runs past ground level shot"></video></p>
       <p><strong>Run 4 — Long run (45 min):</strong> easy pace, walk 1 minute every 10 if needed. This run grows every week — it's the heart of the plan.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/23582/23582-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/23582/23582-720.mp4" aria-label="Friends running in the countryside"></video></p>
       <p><strong>The two rules:</strong> 80% of your running stays easy, and weekly distance grows by no more than 10%. Write down your current 5K time — Week 8 re-tests everything.</p>
-      <p><strong>Week 1 sessions:</strong> Run 1: easy 20 min + 4 strides · Run 2: 6×400 m intervals with 400 m jog recoveries · Run 3: easy 20 min · Run 4: long run, 35 min.</p>
+      <p><strong>Week 1 sessions:</strong> Run 1: easy 30 min · Run 2: intervals — 6×400 m with 90-second jog recoveries (30 min total) · Run 3: easy 25 min + 4 strides · Run 4: long run, 45 min.</p>
       <div class="meta">WEEK 1 OF 8 · FULL DETAIL · FREE PREVIEW</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 2 — The Build Begins</h4>
@@ -625,14 +692,14 @@
       <p><strong>Run 1 — Easy run:</strong> 35 min<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40754/40754-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40754/40754-720.mp4" aria-label="Man and woman jogging through a park in the city"></video></p>
       <p><strong>Run 2 — Tempo run:</strong> 15 min comfortably hard inside a 35-min run<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/46653/46653-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/46653/46653-720.mp4" aria-label="Slow motion of a woman running under a city bridge"></video></p>
       <p><strong>Run 3 — Easy run:</strong> 30 min<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40766/40766-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40766/40766-720.mp4" aria-label="Man jogging on a pedestrian bridge in the city"></video></p>
-      <p><strong>Run 4 — Long run:</strong> 55 min easy<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/7587/7587-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/7587/7587-720.mp4" aria-label="Woman out for a run"></video></p>
+      <p><strong>Run 4 — Long run:</strong> 45 min easy — first build week after the cutback, keep the jump gradual<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/7587/7587-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/7587/7587-720.mp4" aria-label="Woman out for a run"></video></p>
       <div class="meta">WEEK 5 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 6 — Threshold & Peak Long Run</h4>
       <p><strong>Run 1 — Easy run:</strong> 35 min + 6 strides<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/587/587-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/587/587-720.mp4" aria-label="Front view of a woman running"></video></p>
       <p><strong>Run 2 — Threshold:</strong> 2×10 min at threshold with 3 min easy between<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/32805/32805-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/32805/32805-720.mp4" aria-label="Two people running outdoors on a sunny day"></video></p>
       <p><strong>Run 3 — Easy run:</strong> 35 min<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40765/40765-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40765/40765-720.mp4" aria-label="Steps of a person jogging outside"></video></p>
-      <p><strong>Run 4 — Long run:</strong> 65 min — the longest run of the program<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/46656/46656-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/46656/46656-720.mp4" aria-label="Happy woman running thru a camomile field"></video></p>
+      <p><strong>Run 4 — Long run:</strong> 60 min — the longest run of the program<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/46656/46656-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/46656/46656-720.mp4" aria-label="Happy woman running thru a camomile field"></video></p>
       <div class="meta">WEEK 6 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 7 — 10K Pace & Taper Begins</h4>
@@ -665,71 +732,73 @@
     <div class="item"><h4>Bowler's Run-Up Rhythm</h4><p>Mark your run-up. Bowl 6-ball overs at 80% pace focusing on a smooth, repeatable action. 4 overs total.</p><div class="meta">INTERMEDIATE · 20 MIN</div></div>
     <div class="item"><h4>Batting Footwork</h4><p>Shadow batting: front-foot drive and back-foot defence steps, 20 reps each, checking balance after every step.</p><div class="meta">BEGINNER · 10 MIN</div></div>
 
+    <div class="item"><h4>⚠️ Safety first</h4><p>Helmet and pads on against pace bowling — always. Learn to land and roll on grass before diving in fielding drills. Bowlers: build your overs gradually week by week; a sudden jump in bowling load is the classic route to back and shoulder injuries.</p></div>
+
     <div class="pro-divider"><span>⭐ PRO PROGRAM</span></div>
 
     <div class="item pro-intro"><div class="media in-item"><img src="https://images.pexels.com/photos/28697945/pexels-photo-28697945.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cricket batsman swinging the bat in an outdoor match" loading="lazy" decoding="async"></div><h4>🏆 Complete Cricketer Program <span class="badge">PRO</span></h4>
       <p>Eight weeks covering the whole game: batting against pace and spin, a stock ball you can land on a coin, elite fielding and the fitness to perform in the last over like the first.</p>
-      <p><strong>Full map:</strong> Week 1 Athletic Base & Skills Audit · Week 2 Batting vs Pace · Week 3 Batting vs Spin · Week 4 Stock-Ball Consistency · Week 5 Variations, Death Bowling & Powerplay Batting · Week 6 Elite Fielding · Week 7 Match Fitness · Week 8 Match Simulation & Test Week.</p>
+      <p><strong>Full map:</strong> Week 1 Athletic Base & Skills Audit · Week 2 Batting vs Pace · Week 3 Batting vs Spin · Week 4 Stock-Ball Consistency · Week 5 Variations, Death Bowling & Powerplay Batting · Week 6 Elite Fielding · Week 7 Match Simulation · Week 8 Re-Test & Peak.</p>
       <p><strong>Outcomes:</strong> a repeatable stock ball, a scoring option against every bowling type, faster running between wickets, and fielding that saves runs every match.</p>
-      <p><strong>How you progress:</strong> a skill level unlocks when you hit its target score (for example 20 of 24 stock balls on the spot) in two separate sessions — match pressure comes only after net consistency.</p>
+      <p><strong>How you progress:</strong> a skill level unlocks when you hit its target score (for example 20 of 24 stock balls on the spot) in two separate sessions — the same tests return within the next two weeks, so consistency, not one lucky day, unlocks the next level. Match pressure comes only after net consistency.</p>
       <div class="meta">8 WEEKS · 4 SESSIONS/WEEK · PRO</div></div>
 
     <div class="item"><h4>Week 1 — Athletic Base & Skills Audit <span class="badge free">FREE PREVIEW</span></h4>
       <button class="btn-play pro-play" onclick="startSession('cricketPro1')">▶ Play Week 1 — Free Preview</button>
-      <p><strong>Session 1 — Batting audit:</strong> 30 throwdowns — score yourself: front-foot shots ×10, back-foot ×10, and note which balls trouble you. That weakness list drives Weeks 2–3.<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Amar_Kala_Batting_Video_2025.webm/Amar_Kala_Batting_Video_2025.webm.240p.vp9.webm" aria-label="Amar Kala Batting Video 2025.webm"></video></p>
-      <p><strong>Session 2 — Bowling audit:</strong> 4 overs at a target cone on a length. Count how many land within a ball's width of the spot — that's your stock-ball score out of 24.<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_1.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_1.webm.480p.vp9.webm" aria-label="PCAPH vs CERN CC - 20140911 - Bowling training 1.webm"></video></p>
-      <p><strong>Session 3 — Fielding & speed:</strong> pick-up-and-throw ×10 each side, plus time a quick single (22 yards, bat in hand) — record both.<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Epping_Foresters_CC_v_High_Beach_CC_at_Epping%2C_Essex%2C_England_053_batsman_run_out.webm/Epping_Foresters_CC_v_High_Beach_CC_at_Epping%2C_Essex%2C_England_053_batsman_run_out.webm.480p.vp9.webm" aria-label="Epping Foresters CC v High Beach CC at Epping, Essex, England 053 batsman run out.webm"></video></p>
-      <p><strong>Session 4 — Athletic base:</strong> squats, lunges and core circuit 3 rounds + 6×20 m sprints. Cricket fitness is repeat speed, not long slow runs.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40241/40241-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40241/40241-720.mp4" aria-label="Athletic couple in functional training"></video></p>
-      <p><strong>Week 1 sessions:</strong> Batting audit: 10 front-foot + 10 back-foot throwdowns · Bowling audit: 4 overs at a length spot, scored out of 24 · Fielding & speed: pick-up and throw ×10 each side plus a timed quick single · Athletic base: 3-round circuit and 6×20 m sprints.</p>
+      <p><strong>Session 1 — Batting audit:</strong> 20 throwdowns — score yourself: front-foot shots ×10, back-foot ×10, and note which balls trouble you. That weakness list drives Weeks 2–3.<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Amar_Kala_Batting_Video_2025.webm/Amar_Kala_Batting_Video_2025.webm.240p.vp9.webm" aria-label="Amar Kala Batting Video 2025.webm"></video></p>
+      <p><strong>Session 2 — Bowling audit:</strong> 4 overs at a target cone on a length. Count how many land within a ball's width of the spot — that's your stock-ball score out of 24.<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_1.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_1.webm.480p.vp9.webm" aria-label="PCAPH vs CERN CC - 20140911 - Bowling training 1.webm"></video></p>
+      <p><strong>Session 3 — Fielding & speed:</strong> pick-up-and-throw ×10 each side, plus time a quick single (22 yards, bat in hand) — record both.<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Epping_Foresters_CC_v_High_Beach_CC_at_Epping%2C_Essex%2C_England_053_batsman_run_out.webm/Epping_Foresters_CC_v_High_Beach_CC_at_Epping%2C_Essex%2C_England_053_batsman_run_out.webm.480p.vp9.webm" aria-label="Epping Foresters CC v High Beach CC at Epping, Essex, England 053 batsman run out.webm"></video></p>
+      <p><strong>Session 4 — Athletic base:</strong> squats, lunges and core circuit 3 rounds + 6×20 m sprints, then a Yo-Yo-style shuttle test to failure — record your level; Weeks 4 and 8 compare against it. Cricket fitness is repeat speed, not long slow runs.<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40241/40241-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40241/40241-720.mp4" aria-label="Athletic couple in functional training"></video></p>
+      <p><strong>Week 1 sessions:</strong> Batting audit: 10 front-foot + 10 back-foot throwdowns · Bowling audit: 4 overs at a length spot, scored out of 24 · Fielding & speed: pick-up and throw ×10 each side plus a timed quick single · Athletic base: 3-round circuit, 6×20 m sprints and a Yo-Yo shuttle baseline test.</p>
       <div class="meta">WEEK 1 OF 8 · FULL DETAIL · FREE PREVIEW</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 2 — Batting vs Pace</h4>
-      <p><strong>Session 1 — Front-foot drives vs throwdowns:</strong> 40 balls — target 80% middled<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_2_batsman_hits_cover_drives.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_2_batsman_hits_cover_drives.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 2 batsman hits cover drives.webm"></video></p>
-      <p><strong>Session 2 — Short-ball work:</strong> pull and cut, 30 balls<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_2_pull_shot_four_runs.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="Hatfield Heath CC v Potter Street & Church Langley CC Video 2 pull shot four runs.webm"></video></p>
-      <p><strong>Session 3 — Bowling: stock ball at a length target:</strong> 6 overs — target 18 of 24 on the spot<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Ben_Stokes_bowling%2C_2012.ogv/Ben_Stokes_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Ben Stokes bowling, 2012.ogv"></video></p>
+      <p><strong>Session 1 — Front-foot drives vs throwdowns:</strong> 40 balls — target 80% middled<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_2_batsman_hits_cover_drives.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_2_batsman_hits_cover_drives.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 2 batsman hits cover drives.webm"></video></p>
+      <p><strong>Session 2 — Short-ball work:</strong> pull and cut, 30 balls<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_2_pull_shot_four_runs.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="Hatfield Heath CC v Potter Street & Church Langley CC Video 2 pull shot four runs.webm"></video></p>
+      <p><strong>Session 3 — Bowling: stock ball at a length target:</strong> 4 overs — target 18 of 24 on the spot<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Ben_Stokes_bowling%2C_2012.ogv/Ben_Stokes_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Ben Stokes bowling, 2012.ogv"></video></p>
       <p><strong>Session 4 — Fitness: repeat sprints:</strong> 8×20 m + core circuit<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/active_storage/video_items/100530/1725383823/100530-video-thumb-360-0.jpg" data-src="https://assets.mixkit.co/active_storage/video_items/100530/1725383823/100530-video-720.mp4" aria-label="People running on treadmills at the gym"></video></p>
       <div class="meta">WEEK 2 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 3 — Batting vs Spin</h4>
-      <p><strong>Session 1 — Use of the feet vs spin:</strong> advance down the pitch and sweep, 40 balls<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_001.webm/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_001.webm.480p.vp9.webm" aria-label="Bohemians CC v Tetherdown Trundlers CC at Crouch End, London 001.webm"></video></p>
-      <p><strong>Session 2 — Back-foot play vs spin:</strong> 30 balls, soft hands<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/f/f5/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_cut_shot_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England cut shot 1.webm"></video></p>
-      <p><strong>Session 3 — Bowling: variation intro:</strong> seam or spin variations, 4 overs<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6a/Gary_Keedy_bowling%2C_2012.ogv/Gary_Keedy_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Gary Keedy bowling, 2012.ogv"></video></p>
-      <p><strong>Session 4 — Fielding: high catches & boundary work:</strong> 20 reps each<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/This_is_fielding.ogv/This_is_fielding.ogv.240p.vp9.webm" aria-label="This is fielding.ogv"></video></p>
+      <p><strong>Session 1 — Use of the feet vs spin:</strong> advance down the pitch and sweep, 40 balls<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_001.webm/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_001.webm.480p.vp9.webm" aria-label="Bohemians CC v Tetherdown Trundlers CC at Crouch End, London 001.webm"></video></p>
+      <p><strong>Session 2 — Back-foot play vs spin:</strong> 30 balls, soft hands<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/f/f5/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_cut_shot_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England cut shot 1.webm"></video></p>
+      <p><strong>Session 3 — Bowling: variation intro:</strong> seam or spin variations, 4 overs<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6a/Gary_Keedy_bowling%2C_2012.ogv/Gary_Keedy_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Gary Keedy bowling, 2012.ogv"></video></p>
+      <p><strong>Session 4 — Fielding: high catches & boundary work:</strong> 20 reps each<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/This_is_fielding.ogv/This_is_fielding.ogv.240p.vp9.webm" aria-label="This is fielding.ogv"></video></p>
       <div class="meta">WEEK 3 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 4 — Stock-Ball Consistency</h4>
-      <p><strong>Session 1 — Bowling: length-ladder test:</strong> 6 overs — target 20 of 24 on the spot<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Graham_Onions_bowling%2C_2012.ogv/Graham_Onions_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Graham Onions bowling, 2012.ogv"></video></p>
-      <p><strong>Session 2 — Batting: defence & rotation:</strong> 40 balls vs the stock ball<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/3/34/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_5_forward_defensive_on_side_push_shot.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="Hatfield Heath CC v Potter Street & Church Langley CC Video 5 forward defensive on side push shot.webm"></video></p>
-      <p><strong>Session 3 — Fielding: direct hits:</strong> 20 throws — target 8 hits<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/4/43/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_013.webm/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_013.webm.480p.vp9.webm" aria-label="Bohemians CC v Tetherdown Trundlers CC at Crouch End, London 013.webm"></video></p>
+      <p><strong>Session 1 — Bowling: length-ladder test:</strong> 4 overs — target 20 of 24 on the spot<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Graham_Onions_bowling%2C_2012.ogv/Graham_Onions_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Graham Onions bowling, 2012.ogv"></video></p>
+      <p><strong>Session 2 — Batting: defence & rotation:</strong> 40 balls vs the stock ball<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/3/34/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_5_forward_defensive_on_side_push_shot.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="Hatfield Heath CC v Potter Street & Church Langley CC Video 5 forward defensive on side push shot.webm"></video></p>
+      <p><strong>Session 3 — Fielding: direct hits:</strong> 20 throws — target 8 hits<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/4/43/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_013.webm/Bohemians_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_London_013.webm.480p.vp9.webm" aria-label="Bohemians CC v Tetherdown Trundlers CC at Crouch End, London 013.webm"></video></p>
       <p><strong>Session 4 — Fitness: Yo-Yo-style intervals:</strong> beat your Week 1 level by 1<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/32808/32808-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/32808/32808-720.mp4" aria-label="Hands holding a smart watch with the stopwatch running"></video></p>
       <div class="meta">WEEK 4 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 5 — Variations, Death Bowling & Powerplay Batting</h4>
-      <p><strong>Session 1 — Death bowling:</strong> yorkers and slower balls, 4 overs<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_3_batsman_misses_a_Yorker.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_3_batsman_misses_a_Yorker.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 3 batsman misses a Yorker.webm"></video></p>
-      <p><strong>Session 2 — Powerplay batting:</strong> lofted drives over the infield, 30 balls<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_4_bowler_hit_for_six.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_4_bowler_hit_for_six.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 4 bowler hit for six.webm"></video></p>
-      <p><strong>Session 3 — Fielding: relay throws & backing up:</strong> 20 reps<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/North_Middlesex_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_Haringey%2C_London_085.webm/North_Middlesex_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_Haringey%2C_London_085.webm.480p.vp9.webm" aria-label="North Middlesex CC v Tetherdown Trundlers CC at Crouch End, Haringey, London 085.webm"></video></p>
+      <p><strong>Session 1 — Death bowling:</strong> yorkers and slower balls, 4 overs<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_3_batsman_misses_a_Yorker.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_3_batsman_misses_a_Yorker.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 3 batsman misses a Yorker.webm"></video></p>
+      <p><strong>Session 2 — Powerplay batting:</strong> lofted drives over the infield, 30 balls<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_4_bowler_hit_for_six.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_4_bowler_hit_for_six.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 4 bowler hit for six.webm"></video></p>
+      <p><strong>Session 3 — Fielding: relay throws & backing up:</strong> 20 reps<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/North_Middlesex_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_Haringey%2C_London_085.webm/North_Middlesex_CC_v_Tetherdown_Trundlers_CC_at_Crouch_End%2C_Haringey%2C_London_085.webm.480p.vp9.webm" aria-label="North Middlesex CC v Tetherdown Trundlers CC at Crouch End, Haringey, London 085.webm"></video></p>
       <p><strong>Session 4 — Fitness: sprint-the-wicket shuttles:</strong> 8 reps at full effort<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/52133/52133-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/52133/52133-720.mp4" aria-label="A young woman wearing black sportswear runs through the park in the morning"></video></p>
       <div class="meta">WEEK 5 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 6 — Elite Fielding & Finishing</h4>
-      <p><strong>Session 1 — Diving & boundary saves:</strong> 20 reps, both sides<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Willingale_CC_v_Willow_Herbs_Mountnessing_CC_at_Willingale%2C_Essex_054.webm/Willingale_CC_v_Willow_Herbs_Mountnessing_CC_at_Willingale%2C_Essex_054.webm.480p.vp9.webm" aria-label="Willingale CC v Willow Herbs Mountnessing CC at Willingale, Essex 054.webm"></video></p>
-      <p><strong>Session 2 — Batting: finishing simulation:</strong> 30 balls chasing a set target<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_6_full_toss_beamer_hit_to_on_side_for_run.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_6_full_toss_beamer_hit_to_on_side_for_run.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 6 full toss beamer hit to on side for run.webm"></video></p>
-      <p><strong>Session 3 — Bowling: match plans:</strong> 4 overs bowling to set fields per batter type<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Stephen_Parry_bowling%2C_2012.ogv/Stephen_Parry_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Stephen Parry bowling, 2012.ogv"></video></p>
+      <p><strong>Session 1 — Diving & boundary saves:</strong> 20 reps, both sides<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Willingale_CC_v_Willow_Herbs_Mountnessing_CC_at_Willingale%2C_Essex_054.webm/Willingale_CC_v_Willow_Herbs_Mountnessing_CC_at_Willingale%2C_Essex_054.webm.480p.vp9.webm" aria-label="Willingale CC v Willow Herbs Mountnessing CC at Willingale, Essex 054.webm"></video></p>
+      <p><strong>Session 2 — Batting: finishing simulation:</strong> 30 balls chasing a set target<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_6_full_toss_beamer_hit_to_on_side_for_run.webm/Aythorpe_Roding_CC_v_Terling_CC%2C_Essex%2C_England_Video_6_full_toss_beamer_hit_to_on_side_for_run.webm.480p.vp9.webm" aria-label="Aythorpe Roding CC v Terling CC, Essex, England Video 6 full toss beamer hit to on side for run.webm"></video></p>
+      <p><strong>Session 3 — Bowling: match plans:</strong> 4 overs bowling to set fields per batter type<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Stephen_Parry_bowling%2C_2012.ogv/Stephen_Parry_bowling%2C_2012.ogv.480p.vp9.webm" aria-label="Stephen Parry bowling, 2012.ogv"></video></p>
       <p><strong>Session 4 — Fitness: agility T-test + repeat sprints:</strong> record both numbers<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/44443/44443-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/44443/44443-720.mp4" aria-label="Athletic man jumping a platform in a gym"></video></p>
       <div class="meta">WEEK 6 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 7 — Match Simulation</h4>
-      <p><strong>Session 1 — Scenario batting:</strong> net simulation: chase 75 in 10 overs<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/3/34/Steven_Croft_batting%2C_2012_%283%29.ogv/Steven_Croft_batting%2C_2012_%283%29.ogv.480p.vp9.webm" aria-label="Steven Croft batting, 2012 (3).ogv"></video></p>
-      <p><strong>Session 2 — Scenario bowling:</strong> defend 12 runs off the final 2 overs<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/Slow_left_arm_bowling_Keedy_and_Parry%2C_2012%29.ogv/Slow_left_arm_bowling_Keedy_and_Parry%2C_2012%29.ogv.480p.vp9.webm" aria-label="Slow left arm bowling Keedy and Parry, 2012).ogv"></video></p>
-      <p><strong>Session 3 — Full fielding session:</strong> match-intensity circuit, 40 min<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/c/cb/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_fielding_fumbles_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England fielding fumbles 1.webm"></video></p>
+      <p><strong>Session 1 — Scenario batting:</strong> net simulation: chase 75 in 10 overs<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/3/34/Steven_Croft_batting%2C_2012_%283%29.ogv/Steven_Croft_batting%2C_2012_%283%29.ogv.480p.vp9.webm" aria-label="Steven Croft batting, 2012 (3).ogv"></video></p>
+      <p><strong>Session 2 — Scenario bowling:</strong> defend 12 runs off the final 2 overs<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/Slow_left_arm_bowling_Keedy_and_Parry%2C_2012%29.ogv/Slow_left_arm_bowling_Keedy_and_Parry%2C_2012%29.ogv.480p.vp9.webm" aria-label="Slow left arm bowling Keedy and Parry, 2012).ogv"></video></p>
+      <p><strong>Session 3 — Full fielding session:</strong> match-intensity circuit, 40 min<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/c/cb/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_fielding_fumbles_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England fielding fumbles 1.webm"></video></p>
       <p><strong>Session 4 — Match-day conditioning:</strong> 40 min of mixed sprint and skills work<video class="svid" muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/40240/40240-thumb-360-0.jpg" data-src="https://assets.mixkit.co/videos/40240/40240-720.mp4" aria-label="Athletic man jumping on a skipping rope"></video></p>
       <div class="meta">WEEK 7 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 Week 8 — Re-Test & Peak</h4>
-      <p><strong>Session 1 — Batting re-test:</strong> the Week 1 audit shots, scored the same way<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/e/e0/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_off_drive_square_drive_and_cut_shots_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England off drive square drive and cut shots 1.webm"></video></p>
-      <p><strong>Session 2 — Bowling re-test:</strong> stock-ball score out of 24 vs Week 1<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_2.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_2.webm.480p.vp9.webm" aria-label="PCAPH vs CERN CC - 20140911 - Bowling training 2.webm"></video></p>
-      <p><strong>Session 3 — Fielding & speed re-tests:</strong> 20 m sprint and quick-single times vs Week 1<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1d/Bohemians_CC_v_Acme_CC_at_Crouch_End%2C_London_093.webm/Bohemians_CC_v_Acme_CC_at_Crouch_End%2C_London_093.webm.480p.vp9.webm" aria-label="Bohemians CC v Acme CC at Crouch End, London 093.webm"></video></p>
-      <p><strong>Session 4 — Match:</strong> a full game — put the whole program together<video class="svid" muted loop playsinline preload="none" poster="None" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Zia_Cricket_Tournament_2025_Chattogram_Division_Match_at_M_A_Aziz_Stadium.webm/Zia_Cricket_Tournament_2025_Chattogram_Division_Match_at_M_A_Aziz_Stadium.webm.480p.vp9.webm" aria-label="Zia Cricket Tournament 2025 Chattogram Division Match at M A Aziz Stadium.webm"></video></p>
+      <p><strong>Session 1 — Batting re-test:</strong> the Week 1 audit shots, scored the same way<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/e/e0/High_Beach_CC_v_Woodford_Wells_CC_at_High_Beach%2C_Essex%2C_England_off_drive_square_drive_and_cut_shots_1.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original" aria-label="High Beach CC v Woodford Wells CC at High Beach, Essex, England off drive square drive and cut shots 1.webm"></video></p>
+      <p><strong>Session 2 — Bowling re-test:</strong> stock-ball score out of 24 vs Week 1<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_2.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_2.webm.480p.vp9.webm" aria-label="PCAPH vs CERN CC - 20140911 - Bowling training 2.webm"></video></p>
+      <p><strong>Session 3 — Fielding & speed re-tests:</strong> 20 m sprint and quick-single times vs Week 1<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1d/Bohemians_CC_v_Acme_CC_at_Crouch_End%2C_London_093.webm/Bohemians_CC_v_Acme_CC_at_Crouch_End%2C_London_093.webm.480p.vp9.webm" aria-label="Bohemians CC v Acme CC at Crouch End, London 093.webm"></video></p>
+      <p><strong>Session 4 — Match:</strong> a full game — put the whole program together<video class="svid" muted loop playsinline preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Zia_Cricket_Tournament_2025_Chattogram_Division_Match_at_M_A_Aziz_Stadium.webm/Zia_Cricket_Tournament_2025_Chattogram_Division_Match_at_M_A_Aziz_Stadium.webm.480p.vp9.webm" aria-label="Zia Cricket Tournament 2025 Chattogram Division Match at M A Aziz Stadium.webm"></video></p>
       <div class="meta">WEEK 8 OF 8 · 4 SESSIONS · FULL DETAIL IN PRO · TAP TO UNLOCK</div></div>
 
     <div class="item locked" onclick="show('pro')"><h4>🔒 📋 Benchmark Scorecard</h4>
@@ -788,6 +857,10 @@
       <div class="meta">DAY TOTAL ≈ 1,800 KCAL · ≈ 140 G PROTEIN</div>
     </div>
 
+    <div class="item">
+      <h4>💰 Budget-Friendly Swaps</h4>
+      <p>Same fuel, less money: <strong>chicken breast →</strong> eggs, tinned tuna or lentils · <strong>Greek yogurt →</strong> regular yogurt or milk · <strong>salmon →</strong> sardines or mackerel · <strong>protein shakes →</strong> milk with peanut butter and oats · <strong>fresh berries →</strong> frozen fruit. Frozen vegetables count the same as fresh. Buy staples (rice, oats, eggs, beans) in bulk and build meals around them.</p>
+    </div>
     <div class="item">
       <h4>⏱️ Pre-Workout Fuel</h4>
       <p>Eat a carb-rich meal 2–3 hours before hard training, then a small, easy-to-digest snack (banana, toast with honey) 30–90 minutes before. Keep fat and fibre low right before you train — they slow digestion. Arrive hydrated: drink water steadily through the day, not a huge amount at once.</p>
@@ -986,7 +1059,7 @@
     <div class="benefit"><span class="tick">✓</span><p><strong>Advanced Yoga Flow Series</strong> — power vinyasa, arm balances, backbends and safe inversions across 6 weeks.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Complete Cricketer Program</strong> — batting vs pace & spin, stock-ball consistency, variations, elite fielding and match fitness.</p></div>
     <div class="benefit"><span class="tick">✓</span><p><strong>Home Workout Pro Routines</strong> — Core, HIIT, Legs &amp; Upper-Body Push programs with free previews, plus guided Pro cool-down stretches for gym, running, cycling and cricket. No equipment needed.</p></div>
-    <div class="benefit"><span class="tick">✓</span><p><strong>196 Pro sessions, fully written out</strong> — every week of every program, day by day: exact sessions, sets, reps and progressions, plus benchmark scorecards and progression rules. No filler, no guessing what to do today.</p></div>
+    <div class="benefit"><span class="tick">✓</span><p><strong>196 Pro sessions across the 6 programs</strong> — every week mapped day by day with named sessions, sets, reps and progressions, plus benchmark scorecards and progression rules. Week 1 of every program is a free, fully playable preview right here in the app. No filler, no guessing what to do today.</p></div>
 
     <div class="item"><h4>🧰 Pro Extra — Recovery &amp; Fuel Basics Guide <span class="badge">PRO</span></h4>
       <p><strong>Sleep:</strong> the cheapest performance upgrade there is — 7–9 hours, with the same wake time every day.</p>
@@ -1008,20 +1081,80 @@
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
 
+  <!-- MY PROFILE / ONBOARDING -->
+  <section class="view" id="view-profile">
+    <button class="back" onclick="show('home')">← Home</button>
+    <h2 class="title">🎯 My Profile</h2>
+    <p class="sub">Tell FitApp Zabi about you, and it will recommend the right training, weekly target and fuel numbers. Everything is stored only on this device — no account, nothing is uploaded.</p>
+    <div class="item">
+      <div class="fld"><label>Age</label><input type="number" id="pf-age" placeholder="e.g. 24" inputmode="numeric"></div>
+      <div class="fld"><label>Sex</label><select class="inp" id="pf-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+      <div class="fld"><label>Height (cm)</label><input type="number" id="pf-h" placeholder="e.g. 175" inputmode="decimal"></div>
+      <div class="fld"><label>Weight (kg)</label><input type="number" id="pf-w" placeholder="e.g. 70" inputmode="decimal"></div>
+      <div class="fld"><label>Fitness experience</label><select class="inp" id="pf-exp"><option value="beginner">Beginner — new or returning</option><option value="intermediate">Intermediate — training regularly</option><option value="advanced">Advanced — years of training</option></select></div>
+      <div class="fld"><label>Main goal</label><select class="inp" id="pf-goal"><option value="football">Football Performance</option><option value="muscle">Muscle Building</option><option value="fatloss">Fat Loss</option><option value="fitness">General Fitness</option><option value="endurance">Endurance</option><option value="strength">Strength</option><option value="flexibility">Flexibility</option></select></div>
+      <div class="fld"><label>Preferred training</label><select class="inp" id="pf-type"><option value="football">Football</option><option value="gym">Gym</option><option value="running">Running</option><option value="cycling">Cycling</option><option value="yoga">Yoga</option><option value="cricket">Cricket</option><option value="home">Home workouts</option></select></div>
+      <div class="fld"><label>Equipment available</label><select class="inp" id="pf-eq"><option value="full">Full gym</option><option value="dumbbells">Dumbbells at home</option><option value="none">No equipment</option></select></div>
+      <div class="fld"><label>Training days per week</label><select class="inp" id="pf-days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div class="fld"><label>Session length</label><select class="inp" id="pf-dur"><option value="20">About 20 minutes</option><option value="35">About 35 minutes</option><option value="50" selected>About 50 minutes</option><option value="75">About 75 minutes</option></select></div>
+      <div class="fld"><label>Injuries or limitations (optional)</label><input type="text" id="pf-inj" placeholder="e.g. bad left knee — leave empty if none" style="background:#0d1a13;border:1px solid #2f4a3a;color:#eef4f1;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%"></div>
+      <button class="btn-small" onclick="saveProfile()">Save profile &amp; get my plan</button>
+      <div id="pf-result" style="display:none;margin-top:12px"></div>
+    </div>
+    <p class="fineprint">FitApp Zabi does not diagnose medical conditions. If you listed an injury or limitation, train gently around it and get advice from a doctor or physiotherapist before hard training. Stop any exercise that causes sharp pain.</p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
+  <!-- PRIVACY & TERMS -->
+  <section class="view legal" id="view-legal">
+    <button class="back" onclick="show('home')">← Home</button>
+    <h2 class="title">📜 Privacy Policy &amp; Terms of Use</h2>
+    <p class="sub">FitApp Zabi — plain-language version. Last updated 29 November 2026.</p>
+    <h4>Privacy Policy</h4>
+    <p><strong>What we collect: nothing leaves your device.</strong> FitApp Zabi has no accounts, no sign-up, no analytics, no advertising and no tracking. We (the developer) never receive your data.</p>
+    <ul>
+      <li>Your profile, workouts, weight log, steps, water and achievements are stored <strong>only in your browser's local storage on this device</strong>, so the app can show your progress. They are never uploaded or shared.</li>
+      <li>Clearing your browser data, or using the "Reset progress data" button in My Progress, deletes this stored information permanently.</li>
+      <li>The app loads exercise videos and images from public stock libraries (Mixkit, Pexels, Wikimedia Commons). Those providers may see a normal web request (like any website visit) when media loads; we do not send them any information about you.</li>
+      <li>The app is hosted on GitHub Pages; GitHub may process standard server-log data (such as IP addresses) under its own privacy policy.</li>
+    </ul>
+    <h4>Terms of Use</h4>
+    <ul>
+      <li>FitApp Zabi provides general fitness education for healthy adults. It is <strong>not medical advice</strong> and does not diagnose or treat any condition.</li>
+      <li>Train within your limits. Warm up, use correct form, and stop if you feel sharp pain, dizziness or chest discomfort. If you have a medical condition, injury, or are pregnant, consult a qualified professional before training.</li>
+      <li>Calorie, BMI and nutrition numbers in the app are <strong>estimates</strong> based on standard formulas; individual results vary and no outcome (fat loss, muscle gain, performance) is guaranteed.</li>
+      <li>FitApp Pro subscriptions will be sold only through Google Play when the app launches there. No payment is taken in this web app, and we never ask for card details here.</li>
+      <li>Content is provided "as is"; programs may be updated over time. Free content stays free.</li>
+    </ul>
+    <p style="margin-top:14px">Questions about FitApp Zabi can be sent via the app store listing once it is published.</p>
+    <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
+  </section>
+
   <!-- WORKOUT PLAYER -->
   <section class="view" id="view-player">
     <button class="back" onclick="exitPlayer()">← Exit workout</button>
     <h2 class="title" id="pl-title">Workout</h2>
     <p class="sub" id="pl-count">Step 1 of 1</p>
     <div class="pbar"><div class="pbar-fill" id="pl-bar"></div></div>
+    <div class="pl-elapsed" id="pl-elapsed">⏱ Workout time: 0:00</div>
     <div class="pl-card" id="pl-main">
-      <div class="pl-media" id="pl-media" style="display:none"><video id="pl-video" muted loop playsinline preload="metadata"></video></div>
+      <div class="pl-media" id="pl-media" style="display:none"><video id="pl-video" muted loop playsinline preload="metadata" controls></video></div>
+      <div class="vid-soon" id="pl-novid"><strong>🎬 Video coming soon</strong>No verified demonstration video exists for this move yet — follow the written instructions and the coach tip below. We only publish videos that show the exact exercise.</div>
       <div class="pl-name" id="pl-name"></div>
       <div class="pl-detail" id="pl-detail"></div>
       <div class="pl-timer" id="pl-timer" style="display:none">0:00</div>
       <button class="btn-timer" id="pl-timer-btn" style="display:none" onclick="toggleTimer()">▶ Start timer</button>
       <div class="pl-tip" id="pl-tip"></div>
+      <div class="set-row" id="pl-setrow"><span class="set-lab" id="pl-setlab">Set 1 of 3</span><button class="btn-small" onclick="setDone()">✓ Set done</button></div>
       <div class="pl-next" id="pl-next"></div>
+    </div>
+    <div class="rest-card" id="pl-rest">
+      <div class="pl-name" style="font-size:19px">😮‍💨 Rest</div>
+      <p style="color:#9fc3ae;font-size:13.5px;margin-top:4px">Breathe, shake it out. Next: <strong id="pl-rest-next" style="color:#eef4f1"></strong></p>
+      <div class="pl-timer" id="pl-rest-timer">0:20</div>
+      <button class="btn-timer" onclick="restAdjust(10)">+10s</button>
+      <button class="btn-timer" onclick="restAdjust(-10)">−10s</button>
+      <button class="btn-main" style="margin-top:12px" onclick="endRest()">Skip rest → Start next exercise</button>
     </div>
     <div class="pl-nav" id="pl-nav">
       <button class="btn-ghost" id="pl-back" onclick="stepMove(-1)">← Back</button>
@@ -1064,6 +1197,11 @@
       <p><strong id="st-kcal" style="font-size:20px;color:#4ade80">0</strong> kcal — a rough <strong>estimate</strong> based on each session's type and length.</p>
     </div>
     <div class="item">
+      <h4>📈 Weekly Activity</h4>
+      <p>Training minutes per day, last 7 days — from your saved workouts on this device.</p>
+      <div class="bars" id="week-bars"></div>
+    </div>
+    <div class="item">
       <h4>Recent sessions</h4>
       <div id="recent-list"><p>No sessions logged yet — finish a guided workout and it will appear here.</p></div>
     </div>
@@ -1073,7 +1211,7 @@
       <p id="steps-text" style="margin-top:8px;font-weight:700;color:#eef4f1">0 of 10,000 steps today</p>
       <div class="pbar" style="margin:8px 0"><div class="pbar-fill" id="steps-bar"></div></div>
       <div class="row-flex">
-        <input type="number" id="steps-input" placeholder="e.g. 8500" min="0" inputmode="numeric">
+        <input type="number" id="steps-input" placeholder="e.g. 8500" min="0" inputmode="numeric" aria-label="Steps today">
         <button class="btn-small" onclick="saveSteps()">Save</button>
       </div>
       <p style="margin-top:10px">Daily goal:
@@ -1108,9 +1246,35 @@
       <p id="bmi-result" style="margin-top:10px"></p>
     </div>
     <div class="item">
+      <h4>⚖️ Weight Log</h4>
+      <p>Track your weight over time — stored only on this device. Add an entry whenever you weigh yourself (same time of day is best).</p>
+      <div class="row-flex" style="margin-top:10px">
+        <input type="number" id="wt-input" placeholder="Weight (kg) e.g. 70.5" min="25" max="400" step="0.1" inputmode="decimal" aria-label="Weight in kilograms">
+        <button class="btn-small" onclick="saveWeight()">Save</button>
+      </div>
+      <p id="wt-summary" style="margin-top:10px;font-weight:700"></p>
+      <svg id="wt-chart" width="100%" height="110" viewBox="0 0 300 110" preserveAspectRatio="none" style="display:none;margin-top:8px;background:#0d1a13;border:1px solid #22392d;border-radius:10px"></svg>
+      <div id="wt-list" style="margin-top:8px"></div>
+    </div>
+    <div class="item">
       <h4>🏆 Achievements</h4>
       <div class="badges" id="badges"></div>
       <p style="margin-top:8px">Badges unlock automatically from your saved workouts, streaks, steps and water.</p>
+    </div>
+    <div class="item">
+      <h4>🥇 Personal Records</h4>
+      <p>Your best lifts and results — saved only on this device. Examples: "Bench press — 80 kg × 5", "5K run — 24:10", "Juggling — 120 touches".</p>
+      <div class="fld" style="margin-top:10px"><label>Exercise / test</label><input type="text" id="pr-name" placeholder="e.g. Bench press" style="background:#0d1a13;border:1px solid #2f4a3a;color:#eef4f1;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%"></div>
+      <div class="row-flex">
+        <input type="text" id="pr-val" placeholder="Result e.g. 80 kg × 5" style="background:#0d1a13;border:1px solid #2f4a3a;color:#eef4f1;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;flex:1">
+        <button class="btn-small" onclick="savePR()">Save PR</button>
+      </div>
+      <div id="pr-list" style="margin-top:8px"></div>
+    </div>
+    <div class="item">
+      <h4>🎯 My Profile</h4>
+      <p>Age, goals, equipment and training days — used for your recommendations and fuel numbers.</p>
+      <button class="btn-small" style="margin-top:10px" onclick="show('profile')">Open My Profile</button>
     </div>
     <button class="btn-ghost" style="width:100%" onclick="resetProgress()">Reset progress data</button>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
@@ -1134,8 +1298,15 @@
     document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
     var nb = document.getElementById('nav-' + name);
     if (nb) nb.classList.add('active');
+    document.querySelectorAll('video[data-hero]').forEach(function (v) {
+      var inView = v.closest('section.view') && v.closest('section.view').classList.contains('active');
+      if (inView) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-hero'); var hp = v.play(); if (hp && hp.catch) hp.catch(function () {}); }
+      else v.pause();
+    });
     window.scrollTo(0, 0);
     if (name === 'progress') renderProgress();
+    if (name === 'diet') prefillDiet();
+    if (name === 'profile') loadProfileForm();
     if (name === 'home') { refreshHomeStats(); renderToday(); }
   }
   function proInfo() {
@@ -1145,7 +1316,7 @@
 
   /* ---------- Guided workout sessions (all copy original to FitApp) ---------- */
   var SESSIONS = {
-    footballFree: { title: "Football Core Drills", home: "football", mins: 34, kcalMin: 9, steps: [
+    footballFree: { title: "Football Core Drills", home: "football", mins: 45, kcalMin: 9, steps: [
       { n: "Warm-Up — Light Jog & Mobility", d: "3 min", s: 180, tip: "Start at half pace and loosen your ankles, knees and hips — cold muscles learn slowly.", v: "https://assets.mixkit.co/videos/15195/15195-720.mp4", p: "https://assets.mixkit.co/videos/15195/15195-thumb-360-0.jpg" },
       { n: "Cone Dribbling — Close Control", d: "6 sets · about 10 min", s: 600, tip: "Keep the ball within one step of your foot. If you have to chase it, slow down until every touch is soft.", v: "https://assets.mixkit.co/videos/42529/42529-720.mp4", p: "https://assets.mixkit.co/videos/42529/42529-thumb-360-0.jpg" },
       { n: "Wall First Touch", d: "About 8 min", s: 480, tip: "Lock your ankle and cushion the rebound — the ball should die at your feet, not bounce away.", v: "https://assets.mixkit.co/videos/43492/43492-720.mp4", p: "https://assets.mixkit.co/videos/43492/43492-thumb-360-0.jpg" },
@@ -1271,10 +1442,10 @@
       { n: "Sun Salutation B", d: "2 rounds · about 5 min", s: 300, tip: "Check your chaturanga: elbows over wrists, body in one line." , v: "https://assets.mixkit.co/videos/1094/1094-720.mp4", p: "https://assets.mixkit.co/videos/1094/1094-thumb-360-0.jpg" },
       { n: "Warrior I → II → Reverse Warrior", d: "About 4 min", s: 240, tip: "Flow between the warriors without resetting your feet." , v: "https://assets.mixkit.co/videos/887/887-720.mp4", p: "https://assets.mixkit.co/videos/887/887-thumb-360-0.jpg" },
       { n: "Triangle — Both Sides", d: "2 min", s: 120, tip: "Lengthen both sides of your waist before you tilt." , v: "https://assets.mixkit.co/videos/1093/1093-720.mp4", p: "https://assets.mixkit.co/videos/1093/1093-thumb-360-0.jpg" },
-      { n: "Chair Pose Holds", d: "5 breaths × 3", s: 90, tip: "Sit deeper only while your breath stays smooth." , v: "https://assets.mixkit.co/videos/941/941-720.mp4", p: "https://assets.mixkit.co/videos/941/941-thumb-360-0.jpg" },
+      { n: "Chair Pose Holds", d: "5 breaths × 3", s: 90, tip: "Sit deeper only while your breath stays smooth." },
       { n: "Tree → Warrior III Transitions", d: "3 per side · about 3 min", s: 180, tip: "Fix your eyes on one still point — balance starts with your gaze." , v: "https://assets.mixkit.co/videos/33326/33326-720.mp4", p: "https://assets.mixkit.co/videos/33326/33326-thumb-360-0.jpg" },
-      { n: "Boat Pose", d: "3 × 30 sec", s: 90, tip: "Chest tall and shins parallel — bend your knees rather than rounding your back." , v: "https://assets.mixkit.co/videos/5064/5064-720.mp4", p: "https://assets.mixkit.co/videos/5064/5064-thumb-360-0.jpg" },
-      { n: "Pigeon — Both Sides", d: "2 min per side", s: 240, tip: "Stay for the full two minutes; hips open slowly, not suddenly." , v: "https://assets.mixkit.co/videos/52120/52120-720.mp4", p: "https://assets.mixkit.co/videos/52120/52120-thumb-360-0.jpg" },
+      { n: "Boat Pose", d: "3 × 30 sec", s: 90, tip: "Chest tall and shins parallel — bend your knees rather than rounding your back." },
+      { n: "Pigeon — Both Sides", d: "2 min per side", s: 240, tip: "Stay for the full two minutes; hips open slowly, not suddenly." },
       { n: "Savasana", d: "3 min", s: 180, tip: "Let the practice land — scan from toes to crown and soften everything." , v: "https://assets.mixkit.co/videos/44518/44518-720.mp4", p: "https://assets.mixkit.co/videos/44518/44518-thumb-360-0.jpg" }
     ]},
     cyclingPro1: { title: "Endurance Builder — Week 1, Ride 1", home: "cycling", mins: 60, kcalMin: 8, steps: [
@@ -1288,16 +1459,16 @@
       { n: "Intervals 1–2", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "Run them at the effort of your best 5K — fast, but never a sprint." , v: "https://assets.mixkit.co/videos/606/606-720.mp4", p: "https://assets.mixkit.co/videos/606/606-thumb-360-0.jpg" },
       { n: "Intervals 3–4", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "Stay relaxed in your shoulders even as your legs load up." , v: "https://assets.mixkit.co/videos/32798/32798-720.mp4", p: "https://assets.mixkit.co/videos/32798/32798-thumb-360-0.jpg" },
       { n: "Intervals 5–6", d: "2 × 400 m at 5K effort · 90 sec jog between", s: 0, tip: "The last two should match the first two — even pacing is the skill." , v: "https://assets.mixkit.co/videos/47879/47879-720.mp4", p: "https://assets.mixkit.co/videos/47879/47879-thumb-360-0.jpg" },
-      { n: "Easy Cool-Down Run", d: "10 min", s: 600, tip: "Jog it out slowly and finish feeling like you could do one more interval." , v: "https://assets.mixkit.co/videos/32794/32794-720.mp4", p: "https://assets.mixkit.co/videos/32794/32794-thumb-360-0.jpg" },
+      { n: "Easy Cool-Down Run", d: "10 min", s: 600, tip: "Jog it out slowly and finish feeling like you could do one more interval." },
       { n: "Strides", d: "4 × 20 sec", s: 0, tip: "Tall, quick and relaxed — strides teach speed without strain." , v: "https://assets.mixkit.co/videos/44358/44358-720.mp4", p: "https://assets.mixkit.co/videos/44358/44358-thumb-360-0.jpg" },
       { n: "Stretch & Note Your 5K Time", d: "4 min", s: 240, tip: "Stretch calves, quads and hips, and write down your current 5K time — Week 8 re-tests it." , v: "https://assets.mixkit.co/videos/780/780-720.mp4", p: "https://assets.mixkit.co/videos/780/780-thumb-360-0.jpg" }
     ]},
     cricketPro1: { title: "Complete Cricketer — Week 1 Audit", home: "cricket", mins: 40, kcalMin: 7, steps: [
       { n: "Warm-Up — Jog & Throwing Build-Up", d: "4 min", s: 240, tip: "Build your throwing distance gradually — cold shoulders tear." , v: "https://assets.mixkit.co/videos/32795/32795-720.mp4", p: "https://assets.mixkit.co/videos/32795/32795-thumb-360-0.jpg" },
-      { n: "Batting Audit — Front-Foot Shots", d: "10 throwdowns", s: 0, tip: "Score yourself honestly: balance and contact quality, not power." , v: "https://upload.wikimedia.org/wikipedia/commons/7/79/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_6_straight_drive_for_four.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original", p: "None" },
-      { n: "Batting Audit — Back-Foot Shots", d: "10 throwdowns", s: 0, tip: "Note which balls trouble you — that list drives Weeks 2 and 3." , v: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Bohemians_CC_v_Pimlico_Strollers_CC_at_Crouch_End%2C_London%2C_England_65_Hook_shot_four_runs.webm/Bohemians_CC_v_Pimlico_Strollers_CC_at_Crouch_End%2C_London%2C_England_65_Hook_shot_four_runs.webm.480p.vp9.webm", p: "None" },
-      { n: "Bowling Audit — Target Overs", d: "4 overs at a length target", s: 0, tip: "Count how many land within a ball's width of the spot — that is your stock-ball score out of 24." , v: "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_3.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_3.webm.480p.vp9.webm", p: "None" },
-      { n: "Fielding — Pick-Up & Throw + Quick Single", d: "10 reps each side", s: 0, tip: "Time one quick single too — 22 yards, bat in hand — and record both numbers." , v: "https://upload.wikimedia.org/wikipedia/commons/5/53/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_3_LBW_appeal.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original", p: "None" },
+      { n: "Batting Audit — Front-Foot Shots", d: "10 throwdowns", s: 0, tip: "Score yourself honestly: balance and contact quality, not power." , v: "https://upload.wikimedia.org/wikipedia/commons/7/79/Hatfield_Heath_CC_v_Potter_Street_%26_Church_Langley_CC_Video_6_straight_drive_for_four.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original", p: "" },
+      { n: "Batting Audit — Back-Foot Shots", d: "10 throwdowns", s: 0, tip: "Note which balls trouble you — that list drives Weeks 2 and 3." , v: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Bohemians_CC_v_Pimlico_Strollers_CC_at_Crouch_End%2C_London%2C_England_65_Hook_shot_four_runs.webm/Bohemians_CC_v_Pimlico_Strollers_CC_at_Crouch_End%2C_London%2C_England_65_Hook_shot_four_runs.webm.480p.vp9.webm", p: "" },
+      { n: "Bowling Audit — Target Overs", d: "4 overs at a length target", s: 0, tip: "Count how many land within a ball's width of the spot — that is your stock-ball score out of 24." , v: "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_3.webm/PCAPH_vs_CERN_CC_-_20140911_-_Bowling_training_3.webm.480p.vp9.webm", p: "" },
+      { n: "Fielding — Pick-Up & Throw + Quick Single", d: "10 reps each side", s: 0, tip: "Time one quick single too — 22 yards, bat in hand — and record both numbers." },
       { n: "Athletic Base Circuit", d: "3 rounds: squats, lunges, core", s: 0, tip: "Cricket fitness is repeat speed — move crisply and rest fully between rounds." , v: "https://assets.mixkit.co/videos/5048/5048-720.mp4", p: "https://assets.mixkit.co/videos/5048/5048-thumb-360-0.jpg" },
       { n: "Sprints", d: "6 × 20 m", s: 0, tip: "Full recovery between sprints; quality drops when you rush the rest." , v: "https://assets.mixkit.co/videos/32796/32796-720.mp4", p: "https://assets.mixkit.co/videos/32796/32796-thumb-360-0.jpg" },
       { n: "Cool-Down — Shoulder & Hip Stretch", d: "4 min", s: 240, tip: "Save your audit scores — Week 8 is measured against them." , v: "https://assets.mixkit.co/videos/21267/21267-720.mp4", p: "https://assets.mixkit.co/videos/21267/21267-thumb-360-0.jpg" }
@@ -1458,9 +1629,18 @@
   function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
   function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } timerRunning = false; }
 
+  var curId = null, elapsedSec = 0, elapsedInt = null, setCur = 1, setTotal = 0, restInt = null, restRemain = 0;
+  function startElapsed() {
+    stopElapsed(); elapsedSec = 0;
+    var el = document.getElementById('pl-elapsed'); if (el) el.textContent = "⏱ Workout time: 0:00";
+    elapsedInt = setInterval(function () { elapsedSec++; var e2 = document.getElementById('pl-elapsed'); if (e2) e2.textContent = "⏱ Workout time: " + fmt(elapsedSec); }, 1000);
+  }
+  function stopElapsed() { if (elapsedInt) { clearInterval(elapsedInt); elapsedInt = null; } }
   function startSession(id) {
     cur = SESSIONS[id]; if (!cur) return;
-    idx = 0; stopTimer(); finished = false;
+    curId = id;
+    idx = 0; stopTimer(); stopRest(); finished = false; startElapsed();
+    document.getElementById('pl-rest').style.display = 'none';
     document.getElementById('pl-done').style.display = 'none';
     document.getElementById('pl-main').style.display = 'block';
     document.getElementById('pl-nav').style.display = 'flex';
@@ -1477,11 +1657,16 @@
     document.getElementById('pl-detail').textContent = st.d;
     document.getElementById('pl-tip').innerHTML = "<strong>Coach tip:</strong> " + st.tip;
     var pm = document.getElementById('pl-media'), pv = document.getElementById('pl-video');
+    var ns = document.getElementById('pl-novid');
     if (st.v) {
-      pm.style.display = 'block';
+      pm.style.display = 'block'; if (ns) ns.style.display = 'none';
       if (pv.getAttribute('src') !== st.v) { pv.src = st.v; pv.poster = st.p || ''; }
       var prm = pv.play(); if (prm && prm.catch) prm.catch(function () {});
-    } else { pm.style.display = 'none'; pv.pause(); pv.removeAttribute('src'); pv.load(); }
+    } else { pm.style.display = 'none'; if (ns) ns.style.display = 'block'; pv.pause(); pv.removeAttribute('src'); pv.load(); }
+    var sm = /([0-9]+)\s*(sets|rounds)/i.exec(st.d || "");
+    setTotal = sm ? parseInt(sm[1], 10) : 0; setCur = 1;
+    var sr = document.getElementById('pl-setrow');
+    if (sr) { sr.style.display = setTotal > 1 ? 'flex' : 'none'; if (setTotal > 1) document.getElementById('pl-setlab').textContent = "Set 1 of " + setTotal; }
     var tEl = document.getElementById('pl-timer'), bEl = document.getElementById('pl-timer-btn');
     if (st.s > 0) {
       remain = st.s;
@@ -1503,31 +1688,66 @@
       document.getElementById('pl-timer').textContent = fmt(Math.max(remain, 0));
       if (remain <= 0) {
         stopTimer();
-        bEl.textContent = "✓ Time!";
+        bEl.textContent = "✓ Time complete — tap Next when you have finished";
         if (navigator.vibrate) navigator.vibrate(200);
-        setTimeout(function () { if (idx < cur.steps.length - 1) stepMove(1); }, 900);
       }
     }, 1000);
   }
   function stepMove(dir) {
     if (dir > 0 && idx === cur.steps.length - 1) { completeWorkout(); return; }
-    idx = Math.max(0, Math.min(cur.steps.length - 1, idx + dir));
+    if (dir > 0) { idx = Math.min(cur.steps.length - 1, idx + 1); startRest(); return; }
+    stopRest(); document.getElementById('pl-rest').style.display = 'none';
+    document.getElementById('pl-main').style.display = 'block'; document.getElementById('pl-nav').style.display = 'flex';
+    idx = Math.max(0, idx + dir);
     renderStep();
   }
-  function pausePlVideo() { var pv = document.getElementById('pl-video'); if (pv) pv.pause(); }
-  function exitPlayer() { stopTimer(); pausePlVideo(); show(cur ? cur.home : 'home'); }
-  function completeWorkout() {
+  function restSeconds() { return (cur && (cur.home === 'stretching' || cur.home === 'face' || cur.home === 'hand')) ? 10 : 20; }
+  function startRest() {
     stopTimer(); pausePlVideo();
+    document.getElementById('pl-main').style.display = 'none';
+    document.getElementById('pl-nav').style.display = 'none';
+    var rc = document.getElementById('pl-rest'); rc.style.display = 'block';
+    document.getElementById('pl-rest-next').textContent = cur.steps[idx].n;
+    restRemain = restSeconds();
+    document.getElementById('pl-rest-timer').textContent = fmt(restRemain);
+    stopRest();
+    restInt = setInterval(function () {
+      restRemain--;
+      document.getElementById('pl-rest-timer').textContent = fmt(Math.max(restRemain, 0));
+      if (restRemain <= 0) { endRest(); if (navigator.vibrate) navigator.vibrate(150); }
+    }, 1000);
+    window.scrollTo(0, 0);
+  }
+  function stopRest() { if (restInt) { clearInterval(restInt); restInt = null; } }
+  function restAdjust(d) { restRemain = Math.max(0, Math.min(180, restRemain + d)); document.getElementById('pl-rest-timer').textContent = fmt(restRemain); }
+  function endRest() {
+    stopRest();
+    document.getElementById('pl-rest').style.display = 'none';
+    document.getElementById('pl-main').style.display = 'block';
+    document.getElementById('pl-nav').style.display = 'flex';
+    renderStep();
+  }
+  function setDone() {
+    if (setCur < setTotal) { setCur++; document.getElementById('pl-setlab').textContent = "Set " + setCur + " of " + setTotal; if (navigator.vibrate) navigator.vibrate(60); }
+    else { document.getElementById('pl-setlab').textContent = "All " + setTotal + " sets done ✓ — tap Next"; }
+  }
+  function pausePlVideo() { var pv = document.getElementById('pl-video'); if (pv) pv.pause(); }
+  function exitPlayer() { stopTimer(); stopRest(); stopElapsed(); pausePlVideo(); show(cur ? cur.home : 'home'); }
+  function completeWorkout() {
+    stopTimer(); stopRest(); pausePlVideo();
     if (finished) return; finished = true;
-    var kcal = Math.round(cur.mins * cur.kcalMin);
+    stopElapsed();
+    var actualMins = Math.max(1, Math.round(elapsedSec / 60));
+    var kcal = Math.round(actualMins * cur.kcalMin);
     var data = loadProgress();
-    data.logs.push({ d: dayStr(new Date()), t: cur.title, mins: cur.mins, kcal: kcal });
+    data.logs.push({ d: dayStr(new Date()), t: cur.title, sid: curId, mins: actualMins, kcal: kcal });
     saveProgress(data);
     document.getElementById('pl-bar').style.width = "100%";
     document.getElementById('pl-main').style.display = 'none';
     document.getElementById('pl-nav').style.display = 'none';
+    document.getElementById('pl-rest').style.display = 'none';
     document.getElementById('pl-done').style.display = 'block';
-    document.getElementById('pl-summary').textContent = cur.title + " — " + cur.mins + " minutes logged. Estimated burn: about " + kcal + " kcal (rough estimate). It is saved in My Progress on this device.";
+    document.getElementById('pl-summary').textContent = cur.title + " — all " + cur.steps.length + " exercises completed in " + fmt(elapsedSec) + " (" + actualMins + " min logged). Estimated burn: about " + kcal + " kcal (rough estimate). Saved to My Progress on this device.";
     refreshHomeStats();
     window.scrollTo(0, 0);
   }
@@ -1539,9 +1759,11 @@
       d.steps = d.steps || {}; d.stepGoal = d.stepGoal || 10000;
       d.water = d.water || {}; d.waterGoal = d.waterGoal || 8;
       if (d.bmi === undefined) d.bmi = null;
+      if (d.profile === undefined) d.profile = null;
+      d.weights = d.weights || []; d.prs = d.prs || [];
       return d;
     } } catch (e) {}
-    return { logs: [], goal: 150, steps: {}, stepGoal: 10000, water: {}, waterGoal: 8, bmi: null };
+    return { logs: [], goal: 150, steps: {}, stepGoal: 10000, water: {}, waterGoal: 8, bmi: null, profile: null, weights: [], prs: [] };
   }
   function saveProgress(d) { try { localStorage.setItem(PKEY, JSON.stringify(d)); } catch (e) {} }
   function dayStr(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -1575,7 +1797,7 @@
     document.getElementById('ring-pct').textContent = pct + "%";
     document.getElementById('wk-text').textContent = wk + " of " + data.goal + " minutes this week";
     document.getElementById('goal-lab').textContent = data.goal + " min / week";
-    renderSteps(data); renderWater(data); renderBadges(data);
+    renderSteps(data); renderWater(data); renderBadges(data); renderWeekBars(data); renderWeights(data); renderPRs(data);
     if (data.bmi) {
       document.getElementById('bmi-h').value = data.bmi.h;
       document.getElementById('bmi-w').value = data.bmi.w;
@@ -1602,6 +1824,7 @@
     }
   }
   function refreshHomeStats() {
+    renderDashboard();
     var el = document.getElementById('home-progress-sub'); if (!el) return;
     var data = loadProgress();
     if (!data.logs.length) { el.textContent = "Workouts, streak & weekly goal — saved on this device"; return; }
@@ -1628,8 +1851,8 @@
     { pro: "Rest day — recovery is training too. Mobility, a walk and an early night.", free: "yogaFree" },
     { pro: "Football Pro · Week 1 — Ball Mastery Circuit (Mon)", free: "footballFree" },
     { pro: "Football Pro · Week 1 — Wall Work: first touch & passing (Tue)", free: "gymFree" },
-    { pro: "Light day — technical top-up at low load, or full rest.", free: "yogaFree" },
-    { pro: "Football Pro · Week 1 — Dribbling Progression (Thu)", free: "runningFree" },
+    { pro: "Football Pro · Week 1 — Dribbling Progression (Wed)", free: "footballFree" },
+    { pro: "Rest day — recovery is training too. Mobility, a walk and an early night.", free: "yogaFree" },
     { pro: "Football Pro · Week 1 — Touch Ladder (Fri)", free: "cyclingFree" },
     { pro: "Football Pro · Week 1 — Play: small-sided game, two-touch maximum (Sat)", free: "cricketFree" }
   ];
@@ -1742,13 +1965,159 @@
     var tdee = bmr * act;
     var target = tdee + (goal === 'lose' ? -500 : goal === 'gain' ? 300 : 0);
     var protein = Math.round(w * (goal === 'gain' ? 1.8 : goal === 'lose' ? 2.0 : 1.6));
+    var fat = Math.round((target * 0.25) / 9);
+    var carbs = Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4));
     out.innerHTML = "<p>Your estimated maintenance is about <strong>" + Math.round(tdee).toLocaleString() + " kcal/day</strong> (resting burn / BMR ≈ " + Math.round(bmr).toLocaleString() + ").</p>"
-      + "<p style='margin-top:6px'>For your goal, aim for about <strong>" + Math.round(target).toLocaleString() + " kcal/day</strong> and about <strong>" + protein + " g of protein/day</strong>.</p>"
-      + "<p style='margin-top:6px'>This is an estimate (Mifflin-St Jeor formula). Adjust by how your weight actually moves over 2–3 weeks.</p>";
+      + "<p style='margin-top:6px'>For your goal, aim for about <strong>" + Math.round(target).toLocaleString() + " kcal/day</strong>: about <strong>" + protein + " g protein</strong>, <strong>" + carbs + " g carbs</strong> and <strong>" + fat + " g fat</strong> per day.</p>"
+      + "<p style='margin-top:6px'>These are estimates (Mifflin-St Jeor formula) — treat them as a starting point and adjust by how your weight actually moves over 2–3 weeks. No formula can promise a specific result.</p>";
   }
 
+
+  /* ---------- Home dashboard, profile & recommendations ---------- */
+  var GOAL_LABEL = { football: "Football Performance", muscle: "Muscle Building", fatloss: "Fat Loss", fitness: "General Fitness", endurance: "Endurance", strength: "Strength", flexibility: "Flexibility" };
+  var TYPE_LABEL = { football: "Football", gym: "Gym", running: "Running", cycling: "Cycling", yoga: "Yoga", cricket: "Cricket", home: "Home workouts" };
+  function profileRec(pf) {
+    if (!pf) return [
+      { sid: "footballFree", note: "Football Core Drills — the FitApp Zabi signature session" },
+      { sid: "quick7", note: "7-Minute Quick Workout — a full-body blast on busy days" },
+      { sid: "hwFull", note: "Full-Body No Equipment — train anywhere" }
+    ];
+    var g = pf.goal, t = pf.type, eq = pf.eq, rec = [];
+    function add(sid, note) { if (sid && SESSIONS[sid] && !rec.some(function (r) { return r.sid === sid; })) rec.push({ sid: sid, note: note }); }
+    if (g === "football" || t === "football") { add("footballPro1", "Elite Football System Week 1 — free preview, your main program"); add("footballFree", "Football Core Drills — ball mastery, first touch, finishing"); }
+    if (g === "muscle" || g === "strength" || t === "gym") { if (eq === "none") { add("hwUpperPrev", "Upper-Body Push at Home — free preview, no equipment"); add("hwFull", "Full-Body No Equipment"); } else { add("gymPro1", "Strength & Muscle Week 1 Push — free preview"); add("gymFree", "Gym Starter Strength — full-body session"); } }
+    if (g === "endurance" || t === "running") { add("runningPro1", "5K → 10K Week 1 Intervals — free preview"); add("runningFree", "Run/Walk Week 1 — build the habit"); }
+    if (t === "cycling" || g === "endurance") { add("cyclingPro1", "Endurance Builder Week 1 — free preview"); add("cyclingFree", "Starter + Interval Ride"); }
+    if (g === "flexibility" || t === "yoga") { add("yogaPro1", "Advanced Flow Week 1 — free preview"); add("yogaFree", "Morning Flow & Flexibility"); add("stGeneral", "General Full-Body Stretch"); }
+    if (t === "cricket") { add("cricketPro1", "Complete Cricketer Week 1 — free preview"); add("cricketFree", "Cricket Skills Circuit"); }
+    if (t === "home" || eq === "none") { add("hwFull", "Full-Body No Equipment"); add("hwCorePrev", "Core at Home — free preview"); }
+    if (g === "fatloss") { add("hwHiitPrev", "HIIT at Home — free preview, maximum burn"); add("quick7", "7-Minute Quick Workout"); }
+    add("footballFree", "Football Core Drills"); add("quick7", "7-Minute Quick Workout"); add("stGeneral", "General Full-Body Stretch");
+    return rec.slice(0, 3);
+  }
+  function renderDashboard() {
+    var data = loadProgress(), logs = data.logs, today = dayStr(new Date());
+    var totalKcal = 0; logs.forEach(function (l) { totalKcal += l.kcal; });
+    function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+    set('hd-streak', calcStreak(logs)); set('hd-week', weekMinutes(logs)); set('hd-kcal', totalKcal.toLocaleString());
+    set('hd-workouts', logs.length); set('hd-water', (data.water[today] || 0) + " gl"); set('hd-steps', (data.steps[today] || 0).toLocaleString());
+    var wt = document.getElementById('welcome-text'), wb = document.getElementById('profile-btn');
+    if (data.profile) {
+      if (wt) wt.innerHTML = "Your goal: <strong>" + GOAL_LABEL[data.profile.goal] + "</strong> · " + data.profile.days + " days/week · about " + data.profile.dur + " min per session. Your weekly target is set to " + data.goal + " minutes — check your recommendations below.";
+      if (wb) wb.textContent = "🎯 Update my profile";
+    }
+    var cc = document.getElementById('continue-card');
+    if (cc) {
+      var lastSid = null;
+      for (var i = logs.length - 1; i >= 0; i--) { if (logs[i].sid && SESSIONS[logs[i].sid]) { lastSid = logs[i].sid; break; } }
+      if (lastSid) {
+        cc.style.display = 'block';
+        document.getElementById('continue-text').textContent = "Your last session: " + SESSIONS[lastSid].title + ". Run it again to beat your last time.";
+        document.getElementById('continue-btn').setAttribute('onclick', "startSession('" + lastSid + "')");
+      } else cc.style.display = 'none';
+    }
+    var rl = document.getElementById('rec-list');
+    if (rl) {
+      var recs = profileRec(data.profile), html = "";
+      recs.forEach(function (r) { html += '<button class="rec-btn" onclick="startSession(\'' + r.sid + '\')">▶ ' + SESSIONS[r.sid].title + '<small>' + r.note + '</small></button>'; });
+      rl.innerHTML = html;
+      var ri = document.getElementById('rec-intro');
+      if (ri && data.profile) ri.textContent = "Matched to your goal (" + GOAL_LABEL[data.profile.goal] + ") and your equipment — tap any session to start it in the guided player.";
+    }
+  }
+  function saveProfile() {
+    var age = parseInt(document.getElementById('pf-age').value, 10);
+    var h = parseFloat(document.getElementById('pf-h').value), w = parseFloat(document.getElementById('pf-w').value);
+    var out = document.getElementById('pf-result'); out.style.display = 'block';
+    if (!age || !h || !w || age < 10 || age > 100 || h < 100 || h > 250 || w < 25 || w > 400) { out.innerHTML = "<p>Please enter a valid age, height and weight so we can build your plan.</p>"; return; }
+    var pf = { age: age, sex: document.getElementById('pf-sex').value, h: h, w: w, exp: document.getElementById('pf-exp').value, goal: document.getElementById('pf-goal').value, type: document.getElementById('pf-type').value, eq: document.getElementById('pf-eq').value, days: parseInt(document.getElementById('pf-days').value, 10), dur: parseInt(document.getElementById('pf-dur').value, 10), inj: document.getElementById('pf-inj').value || "" };
+    var data = loadProgress(); data.profile = pf;
+    data.goal = Math.max(30, Math.min(600, pf.days * pf.dur));
+    saveProgress(data);
+    var recs = profileRec(pf);
+    out.innerHTML = "<p><strong>Your plan is set.</strong> Weekly target: <strong>" + data.goal + " minutes</strong> (" + pf.days + " days × " + pf.dur + " min). Start here: <strong>" + SESSIONS[recs[0].sid].title + "</strong> — it is on your home screen under Recommended for You.</p>"
+      + (pf.inj ? "<p style='margin-top:6px'>⚠️ You noted: \"" + pf.inj.replace(/</g, "&lt;") + "\". Train gently around it, avoid movements that hurt, and get professional advice before hard training — FitApp Zabi cannot assess injuries.</p>" : "")
+      + "<p style='margin-top:6px'>Your numbers also pre-fill the Diet &amp; Fuel calorie calculator.</p>";
+    refreshHomeStats();
+  }
+  function loadProfileForm() {
+    var data = loadProgress(); if (!data.profile) return; var pf = data.profile;
+    function setV(id, v) { var e = document.getElementById(id); if (e && v !== undefined && v !== null && v !== "") e.value = v; }
+    setV('pf-age', pf.age); setV('pf-sex', pf.sex); setV('pf-h', pf.h); setV('pf-w', pf.w); setV('pf-exp', pf.exp);
+    setV('pf-goal', pf.goal); setV('pf-type', pf.type); setV('pf-eq', pf.eq); setV('pf-days', pf.days); setV('pf-dur', pf.dur); setV('pf-inj', pf.inj);
+  }
+  function prefillDiet() {
+    var data = loadProgress(); if (!data.profile) return; var pf = data.profile;
+    function setV(id, v) { var e = document.getElementById(id); if (e && !e.value && v) e.value = v; }
+    setV('dc-age', pf.age); setV('dc-h', pf.h); setV('dc-w', pf.w);
+    var sex = document.getElementById('dc-sex'); if (sex && pf.sex) sex.value = pf.sex;
+    var act = document.getElementById('dc-act'); if (act) act.value = pf.days >= 6 ? "1.725" : pf.days >= 3 ? "1.55" : "1.375";
+    var gl = document.getElementById('dc-goal'); if (gl) gl.value = pf.goal === "fatloss" ? "lose" : pf.goal === "muscle" || pf.goal === "strength" ? "gain" : "maintain";
+  }
+
+  /* ---------- Weekly activity chart, weight log, personal records ---------- */
+  function renderWeekBars(data) {
+    var el = document.getElementById('week-bars'); if (!el) return;
+    var byDay = {}; data.logs.forEach(function (l) { byDay[l.d] = (byDay[l.d] || 0) + l.mins; });
+    var days = lastDays(7), max = 1;
+    days.forEach(function (ds) { if ((byDay[ds] || 0) > max) max = byDay[ds]; });
+    var today = dayStr(new Date()), html = "";
+    days.forEach(function (ds) {
+      var v = byDay[ds] || 0, hgt = Math.max(3, Math.round(v / max * 62));
+      html += '<div class="bar-col"><div class="bar-val">' + (v || "") + '</div><div class="bar" style="height:' + hgt + 'px' + (ds === today ? ";background:linear-gradient(180deg,#facc15,#eab308)" : "") + '"></div><div class="bar-lab">' + (ds === today ? "Today" : dayLabel(ds)) + '</div></div>';
+    });
+    el.innerHTML = html;
+  }
+  function saveWeight() {
+    var v = parseFloat(document.getElementById('wt-input').value);
+    if (!v || v < 25 || v > 400) return;
+    var data = loadProgress(), today = dayStr(new Date());
+    var ex = null; data.weights.forEach(function (x) { if (x.d === today) ex = x; });
+    if (ex) ex.w = v; else data.weights.push({ d: today, w: v });
+    data.weights.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+    saveProgress(data); renderProgress();
+  }
+  function renderWeights(data) {
+    var list = document.getElementById('wt-list'), sum = document.getElementById('wt-summary'), ch = document.getElementById('wt-chart');
+    if (!list) return;
+    var ws = data.weights || [];
+    if (!ws.length) { list.innerHTML = "<p>No weight entries yet.</p>"; sum.textContent = ""; ch.style.display = 'none'; return; }
+    var first = ws[0], last = ws[ws.length - 1], diff = Math.round((last.w - first.w) * 10) / 10;
+    sum.textContent = "Latest: " + last.w + " kg (" + last.d + ")" + (ws.length > 1 ? " · Change since " + first.d + ": " + (diff > 0 ? "+" : "") + diff + " kg" : "");
+    var html = "";
+    for (var i = ws.length - 1; i >= Math.max(0, ws.length - 5); i--) html += '<div class="recent-row"><span>' + ws[i].d + '</span><span>' + ws[i].w + ' kg</span></div>';
+    list.innerHTML = html;
+    if (ws.length < 2) { ch.style.display = 'none'; return; }
+    var min = Math.min.apply(null, ws.map(function (x) { return x.w; })), max = Math.max.apply(null, ws.map(function (x) { return x.w; }));
+    if (max - min < 2) { var mid = (max + min) / 2; min = mid - 1; max = mid + 1; }
+    var pts = ws.map(function (x, i2) { var px = 12 + (276 * i2 / (ws.length - 1)), py = 96 - ((x.w - min) / (max - min)) * 82; return px.toFixed(1) + "," + py.toFixed(1); }).join(" ");
+    ch.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
+    ch.style.display = 'block';
+  }
+  function savePR() {
+    var n = document.getElementById('pr-name').value.trim(), v = document.getElementById('pr-val').value.trim();
+    if (!n || !v) return;
+    var data = loadProgress();
+    data.prs.push({ d: dayStr(new Date()), n: n.replace(/</g, "&lt;"), v: v.replace(/</g, "&lt;") });
+    saveProgress(data); renderProgress();
+  }
+  function delPR(i) { var data = loadProgress(); data.prs.splice(i, 1); saveProgress(data); renderProgress(); }
+  function renderPRs(data) {
+    var el = document.getElementById('pr-list'); if (!el) return;
+    if (!data.prs.length) { el.innerHTML = "<p>No personal records saved yet.</p>"; return; }
+    var html = "";
+    data.prs.forEach(function (pr, i) { html += '<div class="recent-row"><span>' + pr.n + ' — <strong>' + pr.v + '</strong></span><span>' + pr.d + ' <button class="goal-btn" style="width:26px;height:26px;font-size:13px" onclick="delPR(' + i + ')" aria-label="Delete record">✕</button></span></div>'; });
+    el.innerHTML = html;
+  }
+
+  document.querySelectorAll('section.view.active video[data-hero]').forEach(function (v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-hero'); var hp = v.play(); if (hp && hp.catch) hp.catch(function () {}); });
+  document.querySelectorAll('.card[onclick], .item.locked[onclick], .plan[onclick]').forEach(function (el) {
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+  });
   renderToday();
   refreshHomeStats();
+  renderDashboard();
 </script>
 </body>
 </html>
