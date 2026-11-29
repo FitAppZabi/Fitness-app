@@ -231,3 +231,77 @@ Whole-store rewrite per mutation is standard at this scale — not changed.
 - Locally, the working copies of those five files now differ from `main`;
   `review/` (backups, findings, test + transform scripts) is local-only working
   material and is not part of the repository.
+
+---
+
+## 12. Visual redesign — reference theme (2026-11-29, MyNewBranch only)
+
+Owner supplied a reference image of a premium fitness app (dark green-black UI,
+neon-green accent) and asked for the app to be coloured/designed like it. The
+look was implemented with FitApp Zabi's own code and its existing verified stock
+media only — no assets, branding or names were taken from the reference.
+Delivered in two staged commits so the colour change was visible early:
+
+- **Stage 1 — core colour theme** (commit `c1aaff4`): palette swap across the
+  whole app + `theme-color`, favicon and web-manifest colours.
+- **Stage 2 — components + preview fixes** (this commit): greeting header, hero
+  card, Weekly Plan strip, activity rings, locked-card restyle, hero poster
+  fallback and the single-entry weight chart.
+
+### Palette
+- Background: deep green-black `#06110B` with a subtle deep-green radial glow.
+- Card surface `#0C1A11`, inset surface `#0A150E`, borders `#1E3325` / `#2A4634`.
+- Primary accent: neon green `#00E676` → `#00C853` gradient. Primary buttons and
+  CTAs (Start/play, player Next, small buttons, Pro button) are neon-filled with
+  **dark text `#03150A`** — measured contrast 11.3:1 (gradient end 8.4:1), so the
+  technical review's button-contrast win is preserved and improved.
+- Text `#F2F7F3` (16.5:1 on cards), muted gray-green `#9DB4A6` (8.1:1 on cards),
+  meta green `#8FD0A8` (10:1). Gold `#FACC15` is kept for PRO branding only.
+- Cards/items are now large-radius (22–26px) with soft shadows; section icons
+  sit in neon-tinted circular chips; inputs, progress bars, player detail/timer
+  accents and focus outlines all use the neon accent.
+- Bottom navigation: dark blurred bar; the Home button is a **raised circular
+  neon-green button** (48px, dark ring + glow), other items muted, active item
+  neon (PRO stays gold).
+
+### New / restyled components
+- **Greeting header**: avatar monogram circle ("FZ"), "Welcome back" + app name,
+  and a round PRO shortcut button.
+- **Home hero card**: the football hero video in a 26px card with a bottom
+  gradient shade, "Start Your Workout" title, today's session as subtitle, and a
+  white pill "Start Workout" button with a neon-green play circle (starts
+  today's free session via the existing Today logic).
+- **Weekly Plan strip**: seven day pills for the current week (real dates,
+  Mon–Sun); today is filled neon with dark text. Tapping a day shows that day's
+  plan from the app's existing `TODAY_PLAN` data under the strip.
+- **Activity rings card**: three concentric rings (green/orange/blue) driven
+  only by real saved data and real goals — steps today vs the user's step goal,
+  active minutes this week vs the weekly goal, water today vs the water goal.
+  Zeros when there is no data; nothing is invented.
+- **Achievements**: earned badge chips now use the neon-green tint treatment.
+- **Workout detail/player**: section hero media, exercise cards and the player
+  inherit the new surfaces/radii; the player's main button is the neon
+  "Start Now"-style CTA.
+
+### Fixes from the preview click-through check
+1. **Locked PRO tiles**: all 45 locked program cards no longer render their
+   (never-loaded) video elements — 37 step-clip tiles and 4 hero-media tiles are
+   hidden — and instead show a clean lock banner ("🔒 PRO") with the program
+   name and PRO styling.
+2. **Home hero black block**: the hero video now carries its verified poster in
+   markup and the hero card itself has the same verified poster as a CSS
+   background, so a still image is always visible before/if the video loads.
+3. **Weight chart with one entry**: a single log now draws the point (dot +
+   value + date) and the summary adds "Log 2+ entries to see your trend line."
+   The trend polyline also switched to the neon accent.
+
+### Verification
+- `node --check` PASS; existing headless suite 29/29 PASS; extra headless
+  checks for the new code 11/11 PASS (week strip renders 7 pills with today
+  selected, rings legend set from saved data, single-weight chart draws a point,
+  two-weight polyline intact).
+- No "Cricket" reference reappeared; all pre-existing view ids, handlers and
+  the localStorage schema are unchanged (9 new element ids added, none removed).
+- File size after redesign: 258,192 bytes (was 246,057 before stage 1).
+- Still no live-device visual test in this environment — a phone check of
+  MyNewBranch (preview link) is recommended before merging to `main`.

@@ -174,18 +174,94 @@
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   @media (min-width:768px) { .grid { grid-template-columns:1fr 1fr 1fr; } .dash { grid-template-columns:repeat(6,1fr); } main { max-width:860px; } }
   @media (max-width:380px) { .dash { grid-template-columns:1fr 1fr; } }
+
+  /* === Redesign components: greeting header, hero card, weekly plan, rings, locked cards === */
+  header { display:flex; align-items:center; gap:12px; }
+  .avatar { width:46px; height:46px; flex:none; border-radius:50%; background:linear-gradient(135deg,var(--neon),var(--neon2)); color:var(--on-neon); font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,230,118,.35); }
+  .h-text { flex:1; min-width:0; }
+  .h-welcome { font-size:12px !important; margin:0 !important; }
+  .h-round { width:44px; height:44px; flex:none; border-radius:50%; background:var(--surface); border:1px solid var(--border2); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit; }
+  .hero-card { position:relative; border-radius:26px; overflow:hidden; margin:0 0 14px; border:1px solid var(--border); background:#0A150E url("https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800") center/cover no-repeat; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .hero-card video { width:100%; display:block; aspect-ratio:4/3.4; object-fit:cover; }
+  .hero-shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,17,11,.02) 38%, rgba(6,17,11,.9) 100%); pointer-events:none; }
+  .hero-overlay { position:absolute; left:0; right:0; bottom:0; padding:18px; }
+  .hero-overlay h3 { font-size:27px; font-weight:800; line-height:1.12; max-width:80%; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+  .hero-overlay p { font-size:13px; color:#D8E8DC; margin:6px 0 12px; text-shadow:0 1px 8px rgba(0,0,0,.65); }
+  .hero-pill { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:#FFFFFF; color:#0A150E; border:none; border-radius:99px; padding:6px 6px 6px 20px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; min-height:52px; }
+  .hero-pill:active { transform:scale(.99); }
+  .hero-play { width:40px; height:40px; flex:none; border-radius:50%; background:var(--neon); color:var(--on-neon); display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .week-card { margin-bottom:12px; }
+  .week-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+  .week-head h3 { font-size:16px; font-weight:800; margin:0; }
+  .week-note-lab { font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.4px; }
+  .week-strip { display:flex; gap:7px; }
+  .week-pill { flex:1; background:var(--surface2); border:1px solid var(--border); color:var(--muted); border-radius:16px; padding:9px 0 8px; text-align:center; cursor:pointer; font-family:inherit; min-height:58px; }
+  .week-pill .wp-num { display:block; font-size:16px; font-weight:800; color:var(--text); }
+  .week-pill .wp-day { display:block; font-size:10.5px; font-weight:700; margin-top:2px; letter-spacing:.3px; }
+  .week-pill.sel { background:linear-gradient(135deg,var(--neon),var(--neon2)); border-color:transparent; color:var(--on-neon); box-shadow:0 6px 16px rgba(0,230,118,.3); }
+  .week-pill.sel .wp-num { color:var(--on-neon); }
+  .week-note { font-size:12.5px; color:var(--muted); margin-top:11px; line-height:1.5; }
+  .week-note strong { color:var(--text); }
+  .rings-card { margin-bottom:12px; }
+  .rings-wrap { display:flex; align-items:center; gap:18px; }
+  .rings-svg { flex:none; }
+  .rings-legend { flex:1; display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .rg-row { display:flex; align-items:center; gap:10px; }
+  .rg-dot { width:11px; height:11px; border-radius:50%; flex:none; }
+  .rg-row strong { display:block; font-size:15.5px; font-weight:800; }
+  .rg-row small { display:block; font-size:11.5px; color:var(--muted); margin-top:1px; }
+  .item.locked { opacity:1; background:linear-gradient(160deg,#101D13,#0A150E); border:1px solid rgba(250,204,21,.35); border-style:solid; }
+  .item.locked video.svid, .item.locked .media { display:none !important; }
+  .item.locked::before { content:"\1F512  PRO"; display:flex; align-items:center; justify-content:center; height:84px; margin:-16px -16px 13px; border-radius:21px 21px 0 0; background:radial-gradient(130px 62px at 50% 0%, rgba(0,230,118,.16), rgba(0,230,118,0) 70%), linear-gradient(135deg,#12241A,#0A150E); border-bottom:1px solid var(--border); font-size:14px; font-weight:800; letter-spacing:2.2px; color:var(--gold-t); }
+  .badge-chip.earned { background:rgba(0,230,118,.09); border-color:rgba(0,230,118,.45); color:var(--text); }
+  @media (min-width:768px) { .hero-card video { aspect-ratio:16/8; } }
+  @media (max-width:380px) { .rings-wrap { gap:12px; } .rings-svg { width:112px; height:112px; } .hero-overlay h3 { font-size:24px; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>⚽ FitApp Zabi</h1>
-  <p>Train like a pro — football first, plus gym, yoga, cycling & running</p>
+  <div class="avatar" aria-hidden="true">FZ</div>
+  <div class="h-text">
+    <p class="h-welcome">Welcome back</p>
+    <h1>⚽ FitApp Zabi</h1>
+  </div>
+  <button class="h-round" onclick="show('pro')" aria-label="Open FitApp PRO">⭐</button>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
-    <div class="media"><video autoplay muted loop playsinline preload="none" data-poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field" data-hero="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4"></video></div>
+    <div class="hero-card">
+      <video autoplay muted loop playsinline preload="none" poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" data-poster="https://images.pexels.com/photos/30585000/pexels-photo-30585000.jpeg?auto=compress&cs=tinysrgb&w=800" aria-label="Football player dribbling and training with the ball on a grass field" data-hero="https://videos.pexels.com/video-files/7187049/7187049-hd_1280_720_24fps.mp4"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-overlay">
+        <h3>Start Your Workout</h3>
+        <p id="hero-sub">Today's session is ready when you are.</p>
+        <button class="hero-pill" onclick="startToday()"><span>Start Workout</span><span class="hero-play" aria-hidden="true">▶</span></button>
+      </div>
+    </div>
+    <div class="card week-card" style="cursor:default">
+      <div class="week-head"><h3>Weekly Plan</h3><span class="week-note-lab">THIS WEEK</span></div>
+      <div class="week-strip" id="week-strip"></div>
+      <p class="week-note" id="week-note"></p>
+    </div>
+    <div class="card rings-card" style="cursor:default">
+      <div class="rings-wrap">
+        <svg class="rings-svg" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Activity rings showing steps, active minutes and water against your goals">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="#1D2F26" stroke-width="10"></circle>
+          <circle id="rg-steps-c" cx="66" cy="66" r="56" fill="none" stroke="#00E676" stroke-width="10" stroke-linecap="round" transform="rotate(-90 66 66)"></circle>
+          <circle cx="66" cy="66" r="43" fill="none" stroke="#1D2F26" stroke-width="10"></circle>
+          <circle id="rg-mins-c" cx="66" cy="66" r="43" fill="none" stroke="#FF9F43" stroke-width="10" stroke-linecap="round" transform="rotate(-90 66 66)"></circle>
+          <circle cx="66" cy="66" r="30" fill="none" stroke="#1D2F26" stroke-width="10"></circle>
+          <circle id="rg-water-c" cx="66" cy="66" r="30" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" transform="rotate(-90 66 66)"></circle>
+        </svg>
+        <div class="rings-legend">
+          <div class="rg-row"><span class="rg-dot" style="background:#00E676"></span><div><strong id="rg-steps">0 / 10,000</strong><small>Steps today</small></div></div>
+          <div class="rg-row"><span class="rg-dot" style="background:#FF9F43"></span><div><strong id="rg-mins">0 / 150 min</strong><small>Active minutes this week</small></div></div>
+          <div class="rg-row"><span class="rg-dot" style="background:#38BDF8"></span><div><strong id="rg-water">0 / 8</strong><small>Water today (glasses)</small></div></div>
+        </div>
+      </div>
+    </div>
     <div class="card welcome-card">
       <div class="icon">👋</div>
       <h3 id="welcome-title">Welcome to FitApp Zabi</h3>
@@ -1790,6 +1866,29 @@
     var t = TODAY_PLAN[new Date().getDay()];
     el.innerHTML = "<strong>Pro plan:</strong> " + t.pro + "<br><strong>Free pick:</strong> " + SESSIONS[t.free].title + " — guided, with timers and coach tips.";
     document.getElementById('today-btn').setAttribute('onclick', "startSession('" + t.free + "')");
+    var hs = document.getElementById('hero-sub');
+    if (hs) hs.textContent = "Today: " + SESSIONS[t.free].title + " — guided, with timers and coach tips.";
+    renderWeekStrip();
+  }
+  function startToday() { var b = document.getElementById('today-btn'); if (b) b.click(); }
+  var WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  function renderWeekStrip() {
+    var el = document.getElementById('week-strip'); if (!el) return;
+    var now = new Date(), dow = now.getDay();
+    var monday = new Date(now); monday.setDate(now.getDate() - ((dow + 6) % 7));
+    var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], html = '';
+    WEEK_ORDER.forEach(function (d, i) {
+      var dt = new Date(monday); dt.setDate(monday.getDate() + i);
+      html += '<button class="week-pill' + (d === dow ? ' sel' : '') + '" data-day="' + d + '" onclick="selectWeekDay(' + d + ')" aria-label="Plan for ' + names[d] + '"><span class="wp-num">' + dt.getDate() + '</span><span class="wp-day">' + names[d] + '</span></button>';
+    });
+    el.innerHTML = html;
+    selectWeekDay(dow);
+  }
+  function selectWeekDay(d) {
+    document.querySelectorAll('.week-pill').forEach(function (p) { p.classList.toggle('sel', parseInt(p.getAttribute('data-day'), 10) === d); });
+    var note = document.getElementById('week-note'); if (!note) return;
+    var t = TODAY_PLAN[d];
+    note.innerHTML = '<strong>' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d] + ':</strong> ' + t.pro + ' Free pick: ' + SESSIONS[t.free].title + '.';
   }
 
   /* ---------- Steps, water, BMI, achievements (all stored on-device) ---------- */
@@ -1931,6 +2030,14 @@
     function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
     set('hd-streak', calcStreak(logs)); set('hd-week', weekMinutes(logs)); set('hd-kcal', totalKcal.toLocaleString());
     set('hd-workouts', logs.length); set('hd-water', (data.water[today] || 0) + " gl"); set('hd-steps', (data.steps[today] || 0).toLocaleString());
+    function ring(id, frac, c) { var e = document.getElementById(id); if (!e) return; var f = Math.max(0, Math.min(1, frac || 0)); e.setAttribute('stroke-dasharray', c.toFixed(1)); e.setAttribute('stroke-dashoffset', (c * (1 - f)).toFixed(1)); }
+    var stepsToday = data.steps[today] || 0, wkMin = weekMinutes(logs), waterToday = data.water[today] || 0;
+    ring('rg-steps-c', stepsToday / (data.stepGoal || 10000), 351.9);
+    ring('rg-mins-c', wkMin / (data.goal || 150), 270.2);
+    ring('rg-water-c', waterToday / (data.waterGoal || 8), 188.5);
+    set('rg-steps', stepsToday.toLocaleString() + ' / ' + (data.stepGoal || 10000).toLocaleString());
+    set('rg-mins', wkMin + ' / ' + (data.goal || 150) + ' min');
+    set('rg-water', waterToday + ' / ' + (data.waterGoal || 8));
     var wt = document.getElementById('welcome-text'), wb = document.getElementById('profile-btn');
     if (data.profile) {
       if (wt) wt.innerHTML = "Your goal: <strong>" + GOAL_LABEL[data.profile.goal] + "</strong> · " + data.profile.days + " days/week · about " + data.profile.dur + " min per session. Your weekly target is set to " + data.goal + " minutes — check your recommendations below.";
@@ -1994,7 +2101,7 @@
     var today = dayStr(new Date()), html = "";
     days.forEach(function (ds) {
       var v = byDay[ds] || 0, hgt = Math.max(3, Math.round(v / max * 62));
-      html += '<div class="bar-col"><div class="bar-val">' + (v || "") + '</div><div class="bar" style="height:' + hgt + 'px' + (ds === today ? ";background:linear-gradient(180deg,#facc15,#eab308)" : "") + '"></div><div class="bar-lab">' + (ds === today ? "Today" : dayLabel(ds)) + '</div></div>';
+      html += '<div class="bar-col"><div class="bar-val">' + (v || "") + '</div><div class="bar" style="height:' + hgt + 'px' + (ds === today ? ";background:#00E676;box-shadow:0 0 12px rgba(0,230,118,.55)" : "") + '"></div><div class="bar-lab">' + (ds === today ? "Today" : dayLabel(ds)) + '</div></div>';
     });
     el.innerHTML = html;
   }
@@ -2017,11 +2124,18 @@
     var html = "";
     for (var i = ws.length - 1; i >= Math.max(0, ws.length - 5); i--) html += '<div class="recent-row"><span>' + ws[i].d + '</span><span>' + ws[i].w + ' kg</span></div>';
     list.innerHTML = html;
-    if (ws.length < 2) { ch.style.display = 'none'; return; }
+    if (ws.length < 2) {
+      if (ws.length === 1) {
+        sum.textContent += " · Log 2+ entries to see your trend line.";
+        ch.innerHTML = '<ellipse cx="150" cy="52" rx="3.2" ry="5.5" fill="#00E676"></ellipse><text x="150" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#F2F7F3">' + ws[0].w + ' kg</text><text x="150" y="94" text-anchor="middle" font-size="10.5" fill="#9DB4A6">' + ws[0].d + '</text>';
+        ch.style.display = 'block';
+      } else ch.style.display = 'none';
+      return;
+    }
     var min = Math.min.apply(null, ws.map(function (x) { return x.w; })), max = Math.max.apply(null, ws.map(function (x) { return x.w; }));
     if (max - min < 2) { var mid = (max + min) / 2; min = mid - 1; max = mid + 1; }
     var pts = ws.map(function (x, i2) { var px = 12 + (276 * i2 / (ws.length - 1)), py = 96 - ((x.w - min) / (max - min)) * 82; return px.toFixed(1) + "," + py.toFixed(1); }).join(" ");
-    ch.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
+    ch.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="#00E676" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
     ch.style.display = 'block';
   }
   function savePR() {
