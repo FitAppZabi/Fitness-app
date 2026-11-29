@@ -400,3 +400,28 @@ before until he supplies the values listed at the end of this section.
 2. **AdSense publisher ID** (`ca-pub-…`), only if/when Google approves
    his account → Muse fills CONFIG and the two slots start serving real
    ads. Never send: service-role key, database password, any password.
+
+### Update — project configured (2026-11-29, MyNewBranch only)
+- Zabi created the Supabase project and supplied the Project URL and
+  publishable (anon) key himself in chat. Both are now set in the app
+  CONFIG (backup: `review/index-before-supabase-config.html`).
+  `ADSENSE_CLIENT` remains empty — ads stay hidden.
+- The Account card now shows the real Register / Log in form (no
+  coming-soon note) and supabase-js lazy-loads when the Profile view
+  opens. Verified headlessly: previous suite **29/29 PASS**, new
+  configured-behaviour suite (`review/test_stage7_configured.js`)
+  **23/23 PASS** — boots clean with zero external scripts, form shown,
+  `createClient` called with the correct URL + publishable key, auth
+  listener wired, cloud writes safe no-ops while signed out, sync still
+  OFF by default, progress schema v:1 untouched, 0 cricket.
+- Connectivity (status codes only): `GET /auth/v1/health` → **200**.
+  `GET /rest/v1/` → **401** ("Secret API key required") — expected on
+  new-style projects: the OpenAPI spec root requires the secret key; it
+  is not used by the app. A read-only `GET /rest/v1/profiles` with the
+  publishable key → **404 PGRST205** ("table not found in schema
+  cache"), which proves the publishable key is accepted by PostgREST
+  and only the tables are missing. No sign-up or writes were attempted.
+- **Remaining step (Zabi):** run `supabase/migrations/001_init.sql` in
+  the Supabase SQL Editor to create the five tables + RLS policies.
+  After that, a full auth + RLS test (test user, own-rows-only checks)
+  can be done, and sign-in/sync are fully live.
