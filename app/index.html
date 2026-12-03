@@ -223,6 +223,29 @@
   .badge-chip.earned { background:rgba(0,230,118,.09); border-color:rgba(0,230,118,.45); color:var(--text); }
   @media (min-width:768px) { .hero-card video { aspect-ratio:16/8; } }
   @media (max-width:380px) { .rings-wrap { gap:12px; } .rings-svg { width:112px; height:112px; } .hero-overlay h3 { font-size:24px; } }
+
+  /* ---------- AI Coach ---------- */
+  .coach-log { display:flex; flex-direction:column; gap:10px; max-height:46vh; overflow-y:auto; padding:4px 2px; margin-bottom:12px; }
+  .coach-msg { max-width:88%; padding:11px 14px; border-radius:18px; font-size:15px; line-height:1.55; white-space:pre-wrap; word-wrap:break-word; }
+  .coach-msg.user { align-self:flex-end; background:linear-gradient(135deg,var(--neon),var(--neon2)); color:var(--on-neon); font-weight:600; border-bottom-right-radius:6px; }
+  .coach-msg.bot { align-self:flex-start; background:var(--surface); border:1px solid var(--border); border-bottom-left-radius:6px; }
+  .coach-msg.error { border-color:#7a2d2d; color:#ffb4b4; }
+  .coach-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .coach-chips button { background:#12241A; color:var(--text); border:1px solid var(--border2); border-radius:999px; padding:9px 13px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:inherit; min-height:44px; }
+  .coach-chips button:disabled { opacity:.45; cursor:not-allowed; }
+  .coach-input-row { display:flex; gap:8px; align-items:flex-end; }
+  .coach-input-row textarea { flex:1; background:#0d1a13; border:1px solid #40735a; color:#eef4f1; border-radius:14px; padding:12px; font-size:15px; font-family:inherit; resize:none; max-height:110px; }
+  .coach-input-row textarea:disabled { opacity:.5; }
+  .coach-disclaimer { font-size:12px; color:var(--muted2); text-align:center; margin-top:10px; }
+  .coach-nokey { background:#12241A; border:1px solid var(--border2); border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:12px; }
+  .coach-howto { margin-top:10px; font-size:14px; color:var(--muted); line-height:1.55; }
+  .coach-howto summary { cursor:pointer; color:var(--neon); font-weight:700; padding:4px 0; }
+  .coach-howto ol { margin:8px 0 8px 20px; }
+  .coach-howto a { color:var(--neon); }
+  .tdots span { display:inline-block; width:7px; height:7px; margin-right:4px; border-radius:50%; background:var(--neon); animation:tblink 1s infinite; }
+  .tdots span:nth-child(2) { animation-delay:.2s; }
+  .tdots span:nth-child(3) { animation-delay:.4s; }
+  @keyframes tblink { 0%,80%,100% { opacity:.25; } 40% { opacity:1; } }
 </style>
 </head>
 <body>
@@ -334,6 +357,11 @@
       <div class="icon">🥗</div>
       <h3>Diet &amp; Fuel</h3>
       <p>Full-day meal plans &amp; a calorie calculator — free for everyone</p>
+    </div>
+    <div class="card" style="margin-top:12px" onclick="show('coach')">
+      <div class="icon">🤖</div>
+      <h3>AI Coach <span class="badge">NEW</span></h3>
+      <p>Ask anything about gym, sports, workouts or food — get an instant AI answer</p>
     </div>
     <div class="card" style="margin-top:12px" onclick="show('homeworkouts')">
       <div class="icon">🏠</div>
@@ -1310,6 +1338,51 @@
     <button class="btn-ghost" style="width:100%" onclick="resetProgress()">Reset progress data</button>
     <p class="credit"><strong>FitApp Zabi</strong> — by Zabi</p>
   </section>
+
+  <!-- AI COACH -->
+  <section class="view" id="view-coach">
+    <button class="back" onclick="show('home')">← All sections</button>
+    <h2 class="title">🤖 AI Coach</h2>
+    <p class="sub">Ask anything about gym, sports, workouts, nutrition or recovery — and get a straight, practical answer from an AI coach.</p>
+
+    <div class="item">
+      <h4>🔑 AI key</h4>
+      <p id="coach-key-status">No key saved yet.</p>
+      <div class="fld" style="margin-top:10px"><label for="coach-key-input">Google Gemini API key</label><input type="password" id="coach-key-input" placeholder="Paste your key here" autocomplete="off" style="background:#0d1a13;border:1px solid #40735a;color:#eef4f1;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%"></div>
+      <div class="row-flex">
+        <button class="btn-small" onclick="saveCoachKey()">Save key</button>
+        <button class="btn-small btn-alt" onclick="clearCoachKey()">Remove key</button>
+      </div>
+      <details class="coach-howto">
+        <summary>How to get a free key</summary>
+        <ol>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in with a Google account.</li>
+          <li>Tap <strong>Create API key</strong> and copy the key.</li>
+          <li>Paste it in the box above and tap <strong>Save key</strong>.</li>
+        </ol>
+        <p>Your key is stored only on this device, in your browser. It is sent only to Google's Gemini API when you ask a question — never to us.</p>
+      </details>
+    </div>
+
+    <div class="coach-nokey" id="coach-nokey">AI Coach needs a free Google Gemini API key to answer questions. Add yours in the AI key box above — it takes about a minute.</div>
+
+    <div class="coach-chips" id="coach-chips">
+      <button onclick="coachAsk('Best exercise for belly fat?')">Best exercise for belly fat?</button>
+      <button onclick="coachAsk('How can I build muscle at home without equipment?')">Build muscle at home</button>
+      <button onclick="coachAsk('What should I eat before and after a workout?')">What to eat around workouts</button>
+      <button onclick="coachAsk('How many rest days do I need each week?')">How many rest days?</button>
+      <button onclick="coachAsk('How do I run my first 5K?')">Train for a first 5K</button>
+      <button onclick="coachAsk('How can I improve my football stamina?')">Football stamina tips</button>
+    </div>
+
+    <div class="coach-log" id="coach-log"></div>
+
+    <div class="coach-input-row">
+      <textarea id="coach-input" rows="1" placeholder="Ask your coach…" disabled></textarea>
+      <button class="btn-small" id="coach-send" onclick="sendCoach()" disabled>Send</button>
+    </div>
+    <p class="coach-disclaimer">AI Coach gives general fitness information, not medical advice.</p>
+  </section>
 </main>
 
 <nav>
@@ -1318,6 +1391,7 @@
   <button id="nav-running" onclick="show('running')"><span>🏃</span>Running</button>
   <button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
   <button id="nav-diet" onclick="show('diet')"><span>🥗</span>Diet</button>
+  <button id="nav-coach" onclick="show('coach')"><span>🤖</span>AI Coach</button>
   <button id="nav-progress" onclick="show('progress')"><span>📊</span>Progress</button>
   <button id="nav-pro" class="pro-nav" onclick="show('pro')"><span>⭐</span>PRO</button>
 </nav>
@@ -1358,6 +1432,7 @@
     if (hd) { hd.setAttribute('tabindex', '-1'); if (hd.focus) hd.focus({ preventScroll: true }); }
     if (name === 'progress') renderProgress();
     if (name === 'diet') prefillDiet();
+    if (name === 'coach') renderCoachState();
     if (name === 'profile') loadProfileForm();
     if (name === 'profile') initAccount();
     if (name === 'home') { refreshHomeStats(); renderToday(); }
@@ -2336,6 +2411,116 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
   }
+
+
+  /* ---------- AI Coach (Google Gemini — the user's key stays on this device) ---------- */
+  var COACH_KEY_LS = "fitapp_gemini_key";
+  var COACH_MODEL = "gemini-2.5-flash-lite";
+  var COACH_SYSTEM = "You are the AI Coach inside FitApp Zabi, a friendly expert fitness coach. Answer questions about gym training, sports (especially football/soccer), workouts, exercise technique, nutrition and recovery. Keep answers concise and practical: short paragraphs or a few bullet points, with clear steps the person can follow today. Always include brief safe-form guidance when describing exercises. You are not a doctor: never diagnose medical conditions, injuries or pain. If someone describes pain, injury, illness or a medical condition, advise them to see a doctor or qualified professional and give only general, safe information. If a question is unrelated to fitness, sports, workouts, nutrition or recovery, politely say you only coach fitness topics and suggest a fitness question instead.";
+  var coachHistory = [];
+  var coachBusy = false;
+  var coachGreeted = false;
+
+  function coachKey() { try { return (localStorage.getItem(COACH_KEY_LS) || "").trim(); } catch (e) { return ""; } }
+
+  function renderCoachState() {
+    var has = !!coachKey();
+    var status = document.getElementById('coach-key-status');
+    var notice = document.getElementById('coach-nokey');
+    var input = document.getElementById('coach-input');
+    var send = document.getElementById('coach-send');
+    if (status) status.textContent = has ? "✅ Key saved on this device — AI Coach is ready." : "No key saved yet.";
+    if (notice) notice.style.display = has ? 'none' : 'block';
+    if (input) input.disabled = !has || coachBusy;
+    if (send) send.disabled = !has || coachBusy;
+    document.querySelectorAll('#coach-chips button').forEach(function (b) { b.disabled = !has || coachBusy; });
+    var ki = document.getElementById('coach-key-input');
+    if (ki && document.activeElement !== ki) ki.value = coachKey();
+    var log = document.getElementById('coach-log');
+    if (log && !coachGreeted && log.children.length === 0) {
+      coachGreeted = true;
+      coachBubble("👋 Hi! I'm your AI Coach. Ask me about workouts, gym training, football, running, food or recovery — or tap one of the questions above.", 'bot');
+    }
+  }
+
+  function saveCoachKey() {
+    var el = document.getElementById('coach-key-input');
+    var v = el ? el.value.trim() : "";
+    if (!v) { alert("Paste your Gemini API key first."); return; }
+    try { localStorage.setItem(COACH_KEY_LS, v); } catch (e) {}
+    renderCoachState();
+  }
+
+  function clearCoachKey() {
+    try { localStorage.removeItem(COACH_KEY_LS); } catch (e) {}
+    var ki = document.getElementById('coach-key-input');
+    if (ki) ki.value = "";
+    renderCoachState();
+  }
+
+  function coachAsk(q) {
+    var input = document.getElementById('coach-input');
+    if (input) input.value = q;
+    sendCoach();
+  }
+
+  function coachBubble(text, who) {
+    var log = document.getElementById('coach-log');
+    if (!log) return null;
+    var d = document.createElement('div');
+    d.className = 'coach-msg ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function sendCoach() {
+    if (coachBusy) return;
+    var key = coachKey();
+    var input = document.getElementById('coach-input');
+    var q = input ? input.value.trim() : "";
+    if (!key) { renderCoachState(); return; }
+    if (!q) return;
+    input.value = "";
+    coachBusy = true;
+    coachBubble(q, 'user');
+    coachHistory.push({ role: 'user', text: q });
+    var typing = coachBubble("", 'bot');
+    if (typing) typing.innerHTML = '<span class="tdots"><span></span><span></span><span></span></span>';
+    renderCoachState();
+    var contents = coachHistory.slice(-10).map(function (m) { return { role: m.role, parts: [{ text: m.text }] }; });
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + COACH_MODEL + ":generateContent?key=" + encodeURIComponent(key);
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: COACH_SYSTEM }] },
+        contents: contents,
+        generationConfig: { temperature: 0.6, maxOutputTokens: 700 }
+      })
+    }).then(function (res) {
+      if (!res.ok) return res.text().then(function () { throw new Error("HTTP " + res.status); });
+      return res.json();
+    }).then(function (json) {
+      var parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts;
+      var text = parts ? parts.map(function (p) { return p.text || ""; }).join("") : "";
+      if (!text) throw new Error("empty response");
+      if (typing) typing.remove();
+      coachBubble(text, 'bot');
+      coachHistory.push({ role: 'model', text: text });
+    }).catch(function (err) {
+      if (typing) typing.remove();
+      coachHistory.pop();
+      coachBubble("⚠️ The coach couldn't answer just now (" + String(err.message || err).slice(0, 80) + "). Check your internet connection and that your API key is correct, then try again.", 'bot error');
+    }).finally(function () {
+      coachBusy = false;
+      renderCoachState();
+    });
+  }
+
+  var coachInputEl = document.getElementById('coach-input');
+  if (coachInputEl) coachInputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCoach(); } });
 
   document.querySelectorAll('section.view.active video[data-hero]').forEach(function (v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-hero'); if (v.getAttribute('data-poster') && !v.getAttribute('poster')) v.setAttribute('poster', v.getAttribute('data-poster')); if (!REDUCED_MOTION) { var hp = v.play(); if (hp && hp.catch) hp.catch(function () {}); } });
   document.querySelectorAll('.card[onclick], .item.locked[onclick], .plan[onclick]').forEach(function (el) {
