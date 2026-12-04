@@ -1154,6 +1154,8 @@
           <label class="switch-row"><input type="checkbox" id="acct-sync" onchange="acctSyncToggle()"> Sync my data to my account</label>
           <p>Off by default. When ON, the <strong>new</strong> workouts, weight entries, water and personal records you add are also saved to your account. Your existing on-device history is <strong>never</strong> uploaded automatically, and everything keeps working on this device either way.</p>
           <button class="btn-ghost" style="width:100%;padding:10px;flex:none" onclick="acctLogout()">Log out</button>
+          <button class="btn-ghost" style="width:100%;padding:10px;flex:none;margin-top:8px;color:#ff9a9a;border-color:#7a2e2e" onclick="acctDeleteRequest()">Delete my account</button>
+          <p style="font-size:13px;color:#9fb3a8;margin-top:6px">Deletes your account and synced data — request by email, confirmed within 30 days (Privacy Policy §5). Signing out alone does not delete your account.</p>
         </div>
         <p id="acct-msg" aria-live="polite" style="margin-top:10px"></p>
       </div>
@@ -1175,6 +1177,7 @@
       <li>The app loads exercise videos and images from public stock libraries (Mixkit, Pexels, Wikimedia Commons). Those providers may see a normal web request (like any website visit) when media loads; we do not send them any information about you.</li>
       <li>The app is hosted on GitHub Pages; GitHub may process standard server-log data (such as IP addresses) under its own privacy policy.</li>
       <li><strong>Optional account &amp; cloud sync:</strong> if you create an account and turn on "Sync my data to my account" (it is off by default), the new workout, weight, water and personal-record entries you add afterwards are also stored with our database provider (Supabase) under your account, so you can reach them on other devices. Row-level security means only you can access your rows. Your existing on-device history is never uploaded automatically, and turning sync off stops any future uploads.</li>
+      <li><strong>Account deletion:</strong> email trust28493@gmail.com with subject "Delete my FitApp account" — account and synced data deleted within 30 days. You can also start this from My Profile → Delete my account.</li>
       <li><strong>Advertising:</strong> this web version currently shows no advertising. If advertising is enabled in a future update, it will be served by Google AdSense, which may use cookies as described in Google's own privacy policy.</li>
     </ul>
     <h4>Terms of Use</h4>
@@ -2265,11 +2268,14 @@
     ch.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="#00E676" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
     ch.style.display = 'block';
   }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function savePR() {
     var n = document.getElementById('pr-name').value.trim(), v = document.getElementById('pr-val').value.trim();
     if (!n || !v) return;
     var data = loadProgress();
-    data.prs.push({ d: dayStr(new Date()), n: n.replace(/</g, "&lt;"), v: v.replace(/</g, "&lt;") });
+    data.prs.push({ d: dayStr(new Date()), n: n, v: v });
     saveProgress(data); renderProgress();
     cloudInsert('personal_records', { name: n, value: v });
   }
@@ -2278,7 +2284,7 @@
     var el = document.getElementById('pr-list'); if (!el) return;
     if (!data.prs.length) { el.innerHTML = "<p>No personal records saved yet.</p>"; return; }
     var html = "";
-    data.prs.forEach(function (pr, i) { html += '<div class="recent-row"><span>' + pr.n + ' — <strong>' + pr.v + '</strong></span><span>' + pr.d + ' <button class="goal-btn" style="font-size:13px" onclick="delPR(' + i + ')" aria-label="Delete record">✕</button></span></div>'; });
+    data.prs.forEach(function (pr, i) { html += '<div class="recent-row"><span>' + escapeHtml(pr.n) + ' — <strong>' + escapeHtml(pr.v) + '</strong></span><span>' + escapeHtml(pr.d) + ' <button class="goal-btn" style="font-size:13px" onclick="delPR(' + i + ')" aria-label="Delete record">✕</button></span></div>'; });
     el.innerHTML = html;
   }
 
@@ -2306,7 +2312,7 @@
     if (sbLoading) { var t = setInterval(function () { if (sbClient || !sbLoading) { clearInterval(t); if (sbClient) cb(); } }, 200); return; }
     sbLoading = true;
     var s = document.createElement('script');
-    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
     s.onload = function () { sbLoading = false; if (window.supabase && window.supabase.createClient) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); wireAuth(); } else { acctMsg("Sign-in could not load (network problem). Your data is safe on this device."); } cb(); };
     s.onerror = function () { sbLoading = false; acctMsg("Sign-in could not load (network problem). Your data is safe on this device."); };
     document.head.appendChild(s);
@@ -2357,6 +2363,15 @@
   function acctLogout() {
     if (!sbClient) return;
     sbClient.auth.signOut().then(function () { acctMsg("Signed out. Your on-device data is unchanged."); });
+  }
+  function acctDeleteRequest() {
+    if (!sbUser) { acctMsg("Please log in first — deletion applies to a signed-in account."); return; }
+    var email = sbUser.email || "";
+    if (!confirm("Delete your FitApp account (" + email + ")?\n\nThis sends a deletion request to trust28493@gmail.com. Your account and synced data will be deleted within 30 days, and this device will be signed out. This cannot be undone.")) return;
+    var subject = encodeURIComponent("Delete my FitApp account");
+    var body = encodeURIComponent("Please delete my FitApp account.\n\nAccount email: " + email + "\n\nI understand my synced profile and progress data will be deleted within 30 days.");
+    window.location.href = "mailto:trust28493@gmail.com?subject=" + subject + "&body=" + body;
+    acctMsg("Deletion request opened in your email app. If no email app opened, send the request yourself to trust28493@gmail.com with subject “Delete my FitApp account”.");
   }
   function acctReset() {
     var e = document.getElementById('acct-email').value.trim();
