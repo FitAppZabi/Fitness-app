@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.pexels.com https://upload.wikimedia.org https://assets.mixkit.co; media-src 'self' https://assets.mixkit.co https://videos.pexels.com; connect-src 'self' https://generativelanguage.googleapis.com https://squugdkuaqvkziqgifen.supabase.co wss://squugdkuaqvkziqgifen.supabase.co; font-src 'self' data:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FitApp Zabi — Football Training & Fitness</title>
 <meta name="theme-color" content="#06110B">
@@ -1933,14 +1935,14 @@
     if (data.bmi) {
       document.getElementById('bmi-h').value = data.bmi.h;
       document.getElementById('bmi-w').value = data.bmi.w;
-      document.getElementById('bmi-result').innerHTML = "Last saved result: BMI <strong>" + data.bmi.bmi + "</strong> (stored only on this device).";
+      document.getElementById('bmi-result').innerHTML = "Last saved result: BMI <strong>" + escapeHtml(data.bmi.bmi) + "</strong> (stored only on this device).";
     }
     var rl = document.getElementById('recent-list');
     if (!logs.length) { rl.innerHTML = "<p>No sessions logged yet — finish a guided workout and it will appear here.</p>"; return; }
     var html = "", i, l;
     for (i = logs.length - 1; i >= Math.max(0, logs.length - 5); i--) {
       l = logs[i];
-      html += '<div class="recent-row"><span>' + l.t + '</span><span>' + l.mins + ' min · ' + l.d + '</span></div>';
+      html += '<div class="recent-row"><span>' + escapeHtml(l.t) + '</span><span>' + escapeHtml(l.mins) + ' min · ' + escapeHtml(l.d) + '</span></div>';
     }
     rl.innerHTML = html;
   }
@@ -2252,12 +2254,12 @@
     var first = ws[0], last = ws[ws.length - 1], diff = Math.round((last.w - first.w) * 10) / 10;
     sum.textContent = "Latest: " + last.w + " kg (" + last.d + ")" + (ws.length > 1 ? " · Change since " + first.d + ": " + (diff > 0 ? "+" : "") + diff + " kg" : "");
     var html = "";
-    for (var i = ws.length - 1; i >= Math.max(0, ws.length - 5); i--) html += '<div class="recent-row"><span>' + ws[i].d + '</span><span>' + ws[i].w + ' kg</span></div>';
+    for (var i = ws.length - 1; i >= Math.max(0, ws.length - 5); i--) html += '<div class="recent-row"><span>' + escapeHtml(ws[i].d) + '</span><span>' + escapeHtml(ws[i].w) + ' kg</span></div>';
     list.innerHTML = html;
     if (ws.length < 2) {
       if (ws.length === 1) {
         sum.textContent += " · Log 2+ entries to see your trend line.";
-        ch.innerHTML = '<ellipse cx="150" cy="52" rx="3.2" ry="5.5" fill="#00E676"></ellipse><text x="150" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#F2F7F3">' + ws[0].w + ' kg</text><text x="150" y="94" text-anchor="middle" font-size="10.5" fill="#9DB4A6">' + ws[0].d + '</text>';
+        ch.innerHTML = '<ellipse cx="150" cy="52" rx="3.2" ry="5.5" fill="#00E676"></ellipse><text x="150" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#F2F7F3">' + escapeHtml(ws[0].w) + ' kg</text><text x="150" y="94" text-anchor="middle" font-size="10.5" fill="#9DB4A6">' + escapeHtml(ws[0].d) + '</text>';
         ch.style.display = 'block';
       } else ch.style.display = 'none';
       return;
@@ -2450,7 +2452,7 @@
     if (send) send.disabled = !has || coachBusy;
     document.querySelectorAll('#coach-chips button').forEach(function (b) { b.disabled = !has || coachBusy; });
     var ki = document.getElementById('coach-key-input');
-    if (ki && document.activeElement !== ki) ki.value = coachKey();
+    if (ki) ki.placeholder = has ? 'Key saved on this device - paste a new key to replace it' : 'Paste your key here';
     var log = document.getElementById('coach-log');
     if (log && !coachGreeted && log.children.length === 0) {
       coachGreeted = true;
@@ -2463,6 +2465,7 @@
     var v = el ? el.value.trim() : "";
     if (!v) { alert("Paste your Gemini API key first."); return; }
     try { localStorage.setItem(COACH_KEY_LS, v); } catch (e) {}
+    if (el) el.value = '';
     renderCoachState();
   }
 
@@ -2505,10 +2508,10 @@
     if (typing) typing.innerHTML = '<span class="tdots"><span></span><span></span><span></span></span>';
     renderCoachState();
     var contents = coachHistory.slice(-10).map(function (m) { return { role: m.role, parts: [{ text: m.text }] }; });
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + COACH_MODEL + ":generateContent?key=" + encodeURIComponent(key);
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + COACH_MODEL + ":generateContent";
     fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: COACH_SYSTEM }] },
         contents: contents,
